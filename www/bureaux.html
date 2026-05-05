@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bureaux Mobiles Pro - Chalet Mobile</title>
+  <style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+  .points-title,.advantages-title,.equip-title,.ideal-title{display:flex;align-items:center;gap:12px;font-size:32px;font-weight:700;margin-bottom:35px}
+  .points-title svg,.advantages-title svg,.equip-title svg,.ideal-title svg{color:#d49a00;width:30px;height:30px}
+  .points-grid,.equip-grid,.ideal-grid,.advantages-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .points-card,.equip-card,.ideal-card,.adv-card{display:flex;align-items:center;gap:14px;background:#f9fafb;border-radius:14px;padding:18px}
+  .points-card p,.equip-card p,.ideal-card p,.adv-card p{font-size:15px;color:#374151;font-weight:500}
+  .points-check,.equip-check,.ideal-check,.check{width:32px;height:32px;background:#fef3c7;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .points-check svg,.equip-check svg,.ideal-check svg,.check svg{color:#d49a00;width:16px;height:16px}
+  .hero{padding:60px 20px;background:white;border-bottom:1px solid #eee}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:#fff4cc;padding:10px 20px;border-radius:30px;font-weight:bold;color:#b78100;margin-bottom:20px}
+  .hero h1{font-size:42px;margin-bottom:20px;font-weight:800}
+  .subtitle{color:#666;margin-bottom:30px;font-size:18px}
+  .price{background:#f6edd9;padding:25px;border-radius:16px;font-size:32px;font-weight:bold}
+  .section-title{display:flex;align-items:center;gap:10px;font-size:32px;margin-bottom:30px;font-weight:700}
+  .section-title svg{color:#d49a00}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-top:40px}
+  .card{background:#f3f4f6;padding:28px;border-radius:18px;transition:0.2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 15px 35px rgba(0,0,0,0.08)}
+  .icon{font-size:26px;color:#d49a00;margin-bottom:12px}
+  .label{display:block;font-size:14px;color:#6b7280;margin-bottom:6px}
+  .card h3{font-size:22px;font-weight:700;color:#111827}
+  .description-title{display:flex;align-items:center;gap:12px;font-size:32px;font-weight:700;margin-bottom:35px}
+  .description-title svg{color:#d49a00;width:30px;height:30px}
+  .description-card{background:#f9fafb;border-radius:20px;padding:40px;font-size:16px;line-height:1.8;color:#374151;border-left:4px solid #facc15}
+  .description-card p{margin-bottom:20px}
+  .cta{background:#111827;color:white;padding:80px 20px;text-align:center}
+  .cta h2{font-size:38px;font-weight:800;margin-bottom:16px}
+  .cta p{color:#9ca3af;font-size:18px;margin-bottom:40px}
+  .cta-buttons{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+  .btn{padding:14px 30px;border-radius:30px;font-weight:700;cursor:pointer;font-size:15px;text-decoration:none;display:inline-block}
+  .btn-black{background:#374151;color:white}
+  .btn-white{background:white;color:#111827}
+  .btn-gold{background:#facc15;color:#111827}
+  .container{max-width:1100px;margin:60px auto;padding:0 24px}
+  </style>
+</head>
+<body class="bg-white">
+<header class="bg-white shadow sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-3">
+      <img src="images/logo.png" width="42" alt="Logo" onerror="this.style.display='none'">
+      <span class="text-xl font-semibold"><span class="text-black">Chalet</span> <span class="text-yellow-500">Mobile</span></span>
+    </div>
+    <nav class="hidden md:flex items-center gap-8 text-gray-600 font-medium">
+      <a href="index.html" class="hover:text-yellow-500 transition">Accueil</a>
+      <a href="chalet-m1-duo-final.html" class="hover:text-yellow-500 transition">Modèles</a>
+      <a href="index.html#contactForm" class="hover:text-yellow-500 transition">Contact</a>
+      <a href="login.html" class="hover:text-yellow-500 transition">Connexion</a>
+      <a href="simulate-quote.html" class="bg-yellow-400 hover:bg-yellow-500 text-black px-5 py-2 rounded-full font-semibold transition">Demander un devis</a>
+    </nav>
+  </div>
+</header>
+
+
+<div style="width:100%;height:380px;overflow:hidden">
+  <img src="images/wh_bureaux.jpeg" style="width:100%;height:100%;object-fit:cover" alt="Bureaux" loading="lazy">
+</div>
+
+<section class="hero container">
+  <div class="badge"><i data-lucide="briefcase"></i>💼 Bureaux Pro — Solution Professionnelle</div>
+  <h1>Bureaux Mobiles Professionnels</h1>
+  <p class="subtitle">Espaces de travail modulaires, rapidement installables pour entreprises, chantiers et administrations</p>
+  <div class="price">Prix : À partir de 269 millions DA</div>
+</section>
+
+<h2 class="section-title container"><i data-lucide="ruler"></i>Caractéristiques Techniques</h2>
+<div class="grid container">
+  <div class="card"><div class="icon">📏</div><span class="label">Surface</span><h3>50 m²</h3></div>
+  <div class="card"><div class="icon">🏢</div><span class="label">Bureaux</span><h3>3 espaces</h3></div>
+  <div class="card"><div class="icon">🚿</div><span class="label">Sanitaires</span><h3>1 bloc complet</h3></div>
+  <div class="card"><div class="icon">🚚</div><span class="label">Livraison</span><h3>10-15 jours</h3></div>
+  <div class="card"><div class="icon">🔌</div><span class="label">Électricité</span><h3>Tri-phasé 380V</h3></div>
+  <div class="card"><div class="icon">🛡</div><span class="label">Garantie</span><h3>7 ans</h3></div>
+</div>
+
+<section class="container">
+  <h2 class="description-title"><i data-lucide="sparkles"></i>Description Détaillée</h2>
+  <div class="description-card">
+    <p>Les Bureaux Mobiles Professionnels Chalet Mobile sont conçus pour répondre aux exigences des entreprises, administrations et chantiers algériens qui nécessitent des espaces de travail fonctionnels, rapidement opérationnels et facilement déplaçables.</p>
+    <p>Avec ses 50m² répartis en 3 espaces de travail distincts, ce module professionnel intègre tout ce dont vos équipes ont besoin : salle de réunion, open-space pouvant accueillir 8 à 10 postes de travail, et bureau de direction privatif. L'aménagement intérieur est pensé pour maximiser la productivité.</p>
+    <p>Le bloc sanitaire complet avec WC et coin cuisine équipé permet à vos collaborateurs de travailler dans un environnement confortable sur toute la durée du projet. La climatisation réversible assure un confort thermique optimal quelle que soit la saison algérienne.</p>
+    <p>L'alimentation électrique tri-phasée 380V garantit la compatibilité avec tous les équipements professionnels. Le câblage réseau Cat6 pré-installé et le système Wi-Fi intégré assurent une connectivité optimale dès le premier jour d'utilisation.</p>
+  </div>
+</section>
+
+<section class="container">
+  <h2 class="advantages-title"><i data-lucide="star"></i>Avantages Principaux</h2>
+  <div class="advantages-grid">
+    <div class="adv-card"><div class="check"><i data-lucide="check"></i></div><p>Opérationnel en 24h après livraison</p></div>
+    <div class="adv-card"><div class="check"><i data-lucide="check"></i></div><p>Déplaçable sur tout site sans démontage complexe</p></div>
+    <div class="adv-card"><div class="check"><i data-lucide="check"></i></div><p>Câblage réseau Cat6 et Wi-Fi professionnel intégré</p></div>
+    <div class="adv-card"><div class="check"><i data-lucide="check"></i></div><p>Climatisation réversible multi-splits incluse</p></div>
+    <div class="adv-card"><div class="check"><i data-lucide="check"></i></div><p>Conformité aux normes de travail algériennes</p></div>
+    <div class="adv-card"><div class="check"><i data-lucide="check"></i></div><p>Locationne possible sur 12/24/36 mois</p></div>
+    <div class="adv-card"><div class="check"><i data-lucide="check"></i></div><p>Personnalisable aux couleurs de votre entreprise</p></div>
+    <div class="adv-card"><div class="check"><i data-lucide="check"></i></div><p>Entretien et SAV inclus pendant 2 ans</p></div>
+  </div>
+</section>
+
+<section class="container">
+  <h2 class="equip-title"><i data-lucide="package"></i>Équipements Inclus</h2>
+  <div class="equip-grid">
+    <div class="equip-card"><div class="equip-check"><i data-lucide="check"></i></div><p>3 espaces de travail cloisonnés et insonorisés</p></div>
+    <div class="equip-card"><div class="equip-check"><i data-lucide="check"></i></div><p>Bloc sanitaire WC + vasque + coin cuisine</p></div>
+    <div class="equip-card"><div class="equip-check"><i data-lucide="check"></i></div><p>Climatisation réversible 12 000 BTU par espace</p></div>
+    <div class="equip-card"><div class="equip-check"><i data-lucide="check"></i></div><p>Câblage réseau Cat6 + routeur Wi-Fi pro</p></div>
+    <div class="equip-card"><div class="equip-check"><i data-lucide="check"></i></div><p>Alimentation électrique tri-phasée 380V</p></div>
+    <div class="equip-card"><div class="equip-check"><i data-lucide="check"></i></div><p>Éclairage LED économique 6500K bureau</p></div>
+    <div class="equip-card"><div class="equip-check"><i data-lucide="check"></i></div><p>Fenêtres double vitrage anti-effraction</p></div>
+    <div class="equip-card"><div class="equip-check"><i data-lucide="check"></i></div><p>Système de sécurité alarme + contrôle d'accès</p></div>
+    <div class="equip-card"><div class="equip-check"><i data-lucide="check"></i></div><p>Isolation acoustique renforcée (35 dB)</p></div>
+    <div class="equip-card"><div class="equip-check"><i data-lucide="check"></i></div><p>Stores vénitiens intégrés dans les doubles vitrages</p></div>
+  </div>
+</section>
+
+<section class="container">
+  <h2 class="ideal-title"><i data-lucide="target"></i>Idéal Pour</h2>
+  <div class="ideal-grid">
+    <div class="ideal-card"><div class="ideal-check"><i data-lucide="check"></i></div><p>Bureaux de chantier de construction ou BTP</p></div>
+    <div class="ideal-card"><div class="ideal-check"><i data-lucide="check"></i></div><p>Bureau de vente sur site immobilier ou lotissement</p></div>
+    <div class="ideal-card"><div class="ideal-check"><i data-lucide="check"></i></div><p>Administration temporaire de projet pétrolier/gazier</p></div>
+    <div class="ideal-card"><div class="ideal-check"><i data-lucide="check"></i></div><p>Extensions de bureaux pour entreprises en croissance</p></div>
+    <div class="ideal-card"><div class="ideal-check"><i data-lucide="check"></i></div><p>Postes de commandement ou salles de crise</p></div>
+    <div class="ideal-card"><div class="ideal-check"><i data-lucide="check"></i></div><p>Espaces de formation et salles de réunion temporaires</p></div>
+  </div>
+</section>
+
+<section class="container">
+  <h2 class="points-title"><i data-lucide="check-circle"></i>Points Forts du Modèle</h2>
+  <div class="points-grid">
+    <div class="points-card"><div class="points-check"><i data-lucide="check"></i></div><p>Opérationnel 24h après installation</p></div>
+    <div class="points-card"><div class="points-check"><i data-lucide="check"></i></div><p>Alimentation tri-phasée 380V intégrée</p></div>
+    <div class="points-card"><div class="points-check"><i data-lucide="check"></i></div><p>Réseau Cat6 et Wi-Fi professionnel</p></div>
+    <div class="points-card"><div class="points-check"><i data-lucide="check"></i></div><p>3 espaces de travail insonorisés</p></div>
+    <div class="points-card"><div class="points-check"><i data-lucide="check"></i></div><p>Personnalisable aux couleurs entreprise</p></div>
+    <div class="points-card"><div class="points-check"><i data-lucide="check"></i></div><p>Garantie 7 ans constructeur</p></div>
+    <div class="points-card"><div class="points-check"><i data-lucide="check"></i></div><p>SAV prioritaire 48h maximum</p></div>
+    <div class="points-card"><div class="points-check"><i data-lucide="check"></i></div><p>Financement et location disponibles</p></div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Optimisez votre espace de travail</h2>
+  <p>Contactez-nous pour un devis adapté à vos besoins professionnels</p>
+  <div class="cta-buttons">
+    <a href="tel:+213000000000" class="btn btn-white">📞 Appeler maintenant</a>
+    <a href="simulate-quote.html" class="btn btn-gold">💼 Demander un devis pro</a>
+    <a href="chalet-m1-duo-final.html" class="btn btn-black">Voir tous les modèles</a>
+  </div>
+</section>
+
+<script>lucide.createIcons();</script>
+<script>
+(function(){
+  var tok=localStorage.getItem('cm_token')||sessionStorage.getItem('cm_token');
+  var user=null;try{user=JSON.parse(localStorage.getItem('cm_user')||sessionStorage.getItem('cm_user'));}catch(e){}
+  if(!tok||!user) return;
+  document.addEventListener('DOMContentLoaded',function(){
+    var loginLinks=document.querySelectorAll('a[href="login.html"]');
+    loginLinks.forEach(function(link){
+      link.style.display='none';
+      var wrap=document.createElement('div');wrap.style.cssText='display:flex;align-items:center;gap:8px';
+      var dest=user.role==='admin'?'ADMIN-dashboard.html':user.role==='agent'?'AGENT.html':'index.html';
+      wrap.innerHTML='<a href="'+dest+'" style="display:flex;align-items:center;gap:6px;text-decoration:none;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:5px 10px"><div style="width:28px;height:28px;border-radius:50%;background:#facc15;color:#111;font-weight:900;font-size:12px;display:grid;place-items:center">'+((user.full_name||'?')[0].toUpperCase())+'</div><span style="font-size:13px;font-weight:700;color:#111">'+((user.full_name||'').split(' ')[0])+'</span></a><button onclick="localStorage.clear();sessionStorage.clear();location.reload()" style="background:#fee2e2;border:1px solid #fca5a5;color:#dc2626;padding:5px 10px;border-radius:8px;font-weight:700;font-size:11px;cursor:pointer;font-family:inherit">Déco.</button>';
+      link.parentNode.insertBefore(wrap, link.nextSibling);
+    });
+  });
+})();
+</script>
+</body>
+</html>

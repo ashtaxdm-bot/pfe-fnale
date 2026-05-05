@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chalet Luxe Montagne - Chalet Mobile</title>
+  <style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+  .points-title,.advantages-title,.equip-title,.ideal-title{display:flex;align-items:center;gap:12px;font-size:32px;font-weight:700;margin-bottom:35px}
+  .points-title svg,.advantages-title svg,.equip-title svg,.ideal-title svg{color:#d49a00;width:30px;height:30px}
+  .points-grid,.equip-grid,.ideal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .points-card,.equip-card,.ideal-card{display:flex;align-items:center;gap:14px;background:#f9fafb;border-radius:14px;padding:18px}
+  .points-card p,.equip-card p,.ideal-card p{font-size:15px;color:#374151;font-weight:500}
+  .points-check,.equip-check,.ideal-check,.check{width:32px;height:32px;background:#fef3c7;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .points-check svg,.equip-check svg,.ideal-check svg,.check svg{color:#d49a00;width:16px;height:16px}
+  .advantages-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .adv-card{display:flex;align-items:center;gap:14px;background:#f9fafb;border-radius:14px;padding:18px}
+  .adv-card p{font-size:15px;color:#374151;font-weight:500}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;max-width:1200px;margin:auto}
+  .hero{padding:60px 20px;background:white;border-bottom:1px solid #eee}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:#fff4cc;padding:10px 20px;border-radius:30px;font-weight:bold;color:#b78100;margin-bottom:20px}
+  .hero h1{font-size:42px;margin-bottom:20px;font-weight:800}
+  .subtitle{color:#666;margin-bottom:30px;font-size:18px}
+  .price{background:#f6edd9;padding:25px;border-radius:16px;font-size:32px;font-weight:bold}
+  .section-title{display:flex;align-items:center;gap:10px;font-size:32px;margin-bottom:30px;font-weight:700}
+  .section-title svg{color:#d49a00}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-top:40px}
+  .card{background:#f3f4f6;padding:28px;border-radius:18px;transition:0.2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 15px 35px rgba(0,0,0,0.08)}
+  .icon{font-size:26px;color:#d49a00;margin-bottom:12px}
+  .label{display:block;font-size:14px;color:#6b7280;margin-bottom:6px}
+  .card h3{font-size:22px;font-weight:700;color:#111827}
+  .description-title{display:flex;align-items:center;gap:12px;font-size:32px;font-weight:700;margin-bottom:35px}
+  .description-title svg{color:#d49a00;width:30px;height:30px}
+  .description-card{background:#f9fafb;border-radius:20px;padding:40px;font-size:16px;line-height:1.8;color:#374151;border-left:4px solid #facc15}
+  .description-card p{margin-bottom:20px}
+  .cta{background:#111827;color:white;padding:80px 20px;text-align:center}
+  .cta h2{font-size:38px;font-weight:800;margin-bottom:16px}
+  .cta p{color:#9ca3af;font-size:18px;margin-bottom:40px}
+  .cta-buttons{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+  .btn{padding:14px 30px;border-radius:30px;font-weight:700;cursor:pointer;font-size:15px}
+  .btn-black{background:#374151;color:white}
+  .btn-white{background:white;color:#111827}
+  .btn-gold{background:#facc15;color:#111827}
+  .container{max-width:1100px;margin:60px auto;padding:0 24px}
+  </style>
+</head>
+<body class="bg-white">
+
+<header class="bg-white shadow sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-3">
+      <img src="images/logo.png" width="42" alt="Logo" onerror="this.style.display='none'">
+      <span class="text-xl font-semibold"><span class="text-black">Chalet</span> <span class="text-yellow-500">Mobile</span></span>
+    </div>
+    <nav class="hidden md:flex items-center gap-8 text-gray-600 font-medium">
+      <a href="index.html" class="hover:text-yellow-500 transition">Accueil</a>
+      <a href="chalet-m1-duo-final.html" class="hover:text-yellow-500 transition">Modèles</a>
+      <a href="index.html#contactForm" class="hover:text-yellow-500 transition">Contact</a>
+      <a href="login.html" class="hover:text-yellow-500 transition">Connexion</a>
+      <a href="simulate-quote.html" class="bg-yellow-400 hover:bg-yellow-500 text-black px-5 py-2 rounded-full font-semibold transition">Demander un devis</a>
+    </nav>
+  </div>
+</header>
+
+
+<div style="width:100%;height:380px;overflow:hidden">
+  <img src="images/wh_luxe.jpeg" style="width:100%;height:100%;object-fit:cover" alt="Luxe" loading="lazy">
+</div>
+
+<section class="hero container">
+  <div class="badge"><i data-lucide="crown"></i>👑 Excellence Premium — Haut de gamme</div>
+  <h1>Chalet Luxe Montagne</h1>
+  <p class="subtitle">Le summum du raffinement et du confort pour une expérience de vie exceptionnelle en altitude</p>
+  <div class="price">Prix : À partir de 450 millions DA</div>
+</section>
+
+<h2 class="section-title container"><i data-lucide="ruler"></i>Caractéristiques Techniques</h2>
+<div class="grid container">
+  <div class="card"><div class="icon">📏</div><span class="label">Surface</span><h3>120 m²</h3></div>
+  <div class="card"><div class="icon">🛏</div><span class="label">Chambres</span><h3>4 chambres</h3></div>
+  <div class="card"><div class="icon">🛁</div><span class="label">Salles de bain</span><h3>2 salles de bain</h3></div>
+  <div class="card"><div class="icon">🚚</div><span class="label">Livraison</span><h3>25-35 jours</h3></div>
+  <div class="card"><div class="icon">👨‍🍳</div><span class="label">Cuisine</span><h3>Cuisine équipée premium</h3></div>
+  <div class="card"><div class="icon">🛡</div><span class="label">Garantie</span><h3>10 ans</h3></div>
+</div>
+
+<section class="container">
+  <h2 class="description-title"><i data-lucide="sparkles"></i>Description Détaillée</h2>
+  <div class="description-card">
+    <p>Le Chalet Luxe Montagne représente l'aboutissement de l'art de vivre à la montagne. Avec ses 120m² entièrement pensés pour le confort et l'esthétique, ce chalet haut de gamme redéfinit les standards de l'habitat modulaire de luxe en Algérie.</p>
+    <p>Les 4 chambres spacieuses sont conçues pour offrir une intimité maximale, chacune dotée d'une vue panoramique sur les sommets environnants. Les 2 salles de bain en marbre naturel combinent modernité et élégance, avec douche à l'italienne, baignoire balnéo et vanités sur mesure.</p>
+    <p>La cuisine ouverte haut de gamme intègre des équipements électroménagers de marque, des plans de travail en quartz et une cave à vin intégrée. Le salon-séjour généreux avec cheminée suspendue crée une atmosphère chaleureuse et raffinée pour les soirées en altitude.</p>
+    <p>Les matériaux nobles sélectionnés — bois massif de cèdre, pierre de taille, acier brossé — assurent à la fois durabilité et magnificence visuelle. L'isolation renforcée triple vitrage garantit un confort thermique parfait même par -15°C.</p>
+    <p>Production premium 100% algérienne avec finitions à la main par des artisans certifiés. Chaque détail est travaillé pour créer une expérience unique qui dépasse les attentes les plus exigeantes.</p>
+  </div>
+</section>
+
+<section class="container">
+  <h2 class="advantages-title"><i data-lucide="star"></i>Avantages Principaux</h2>
+  <div class="advantages-grid">
+    <div class="adv-card"><div class="check"><i data-lucide="check"></i></div><p>Matériaux nobles et finitions artisanales haut de gamme</p></div>
+    <div class="adv-card"><div class="check"><i data-lucide="check"></i></div><p>4 chambres avec vues panoramiques sur la montagne</p></div>
+    <div class="adv-card"><div class="check"><i data-lucide="check"></i></div><p>Cheminée suspendue design et poêle à bois inclus</p></div>
+    <div class="adv-card"><div class="check"><i data-lucide="check"></i></div><p>Système domotique complet (éclairage, sécurité, chauffage)</p></div>
+    <div class="adv-card"><div class="check"><i data-lucide="check"></i></div><p>Terrasse panoramique en bois massif traité</p></div>
+    <div class="adv-card"><div class="check"><i data-lucide="check"></i></div><p>Triple vitrage pour isolation thermique maximale</p></div>
+    <div class="adv-card"><div class="check"><i data-lucide="check"></i></div><p>Garantie constructeur 10 ans toutes pièces</p></div>
+    <div class="adv-card"><div class="check"><i data-lucide="check"></i></div><p>Service après-vente dédié 24/7</p></div>
+  </div>
+</section>
+
+<section class="container">
+  <h2 class="equip-title"><i data-lucide="package"></i>Équipements Inclus</h2>
+  <div class="equip-grid">
+    <div class="equip-card"><div class="equip-check"><i data-lucide="check"></i></div><p>Cuisine premium avec électroménager intégré de marque</p></div>
+    <div class="equip-card"><div class="equip-check"><i data-lucide="check"></i></div><p>2 salles de bain en marbre avec baignoire balnéo</p></div>
+    <div class="equip-card"><div class="equip-check"><i data-lucide="check"></i></div><p>Cheminée design suspendue avec installation complète</p></div>
+    <div class="equip-card"><div class="equip-check"><i data-lucide="check"></i></div><p>Système domotique Legrand complet</p></div>
+    <div class="equip-card"><div class="equip-check"><i data-lucide="check"></i></div><p>Triple vitrage argon avec menuiseries aluminium premium</p></div>
+    <div class="equip-card"><div class="equip-check"><i data-lucide="check"></i></div><p>Plancher chauffant hydraulique dans toutes les pièces</p></div>
+    <div class="equip-card"><div class="equip-check"><i data-lucide="check"></i></div><p>Panneau solaire 5 KWc + batterie de stockage</p></div>
+    <div class="equip-card"><div class="equip-check"><i data-lucide="check"></i></div><p>Terrasse couverte en bois de cèdre traité 30m²</p></div>
+    <div class="equip-card"><div class="equip-check"><i data-lucide="check"></i></div><p>Système d'alarme et vidéosurveillance intégré</p></div>
+    <div class="equip-card"><div class="equip-check"><i data-lucide="check"></i></div><p>Jacuzzi extérieur chauffé inclus</p></div>
+    <div class="equip-card"><div class="equip-check"><i data-lucide="check"></i></div><p>Éclairage LED architectural extérieur scénique</p></div>
+    <div class="equip-card"><div class="equip-check"><i data-lucide="check"></i></div><p>Bardage bois naturel huilé + isolation 20cm</p></div>
+  </div>
+</section>
+
+<section class="container">
+  <h2 class="ideal-title"><i data-lucide="target"></i>Idéal Pour</h2>
+  <div class="ideal-grid">
+    <div class="ideal-card"><div class="ideal-check"><i data-lucide="check"></i></div><p>Résidence principale haut de gamme en zone montagneuse</p></div>
+    <div class="ideal-card"><div class="ideal-check"><i data-lucide="check"></i></div><p>Chalet de vacances premium pour familles aisées</p></div>
+    <div class="ideal-card"><div class="ideal-check"><i data-lucide="check"></i></div><p>Investissement locatif touristique haut de gamme</p></div>
+    <div class="ideal-card"><div class="ideal-check"><i data-lucide="check"></i></div><p>Résidence secondaire de représentation</p></div>
+    <div class="ideal-card"><div class="ideal-check"><i data-lucide="check"></i></div><p>Projet de lodge hôtelier boutique</p></div>
+    <div class="ideal-card"><div class="ideal-check"><i data-lucide="check"></i></div><p>Cadre exclusif pour réceptions et événements privés</p></div>
+  </div>
+</section>
+
+<section class="container">
+  <h2 class="points-title"><i data-lucide="check-circle"></i>Points Forts du Modèle</h2>
+  <div class="points-grid">
+    <div class="points-card"><div class="points-check"><i data-lucide="check"></i></div><p>Bois massif de cèdre 100% naturel</p></div>
+    <div class="points-card"><div class="points-check"><i data-lucide="check"></i></div><p>Domotique intégrée pilotable par smartphone</p></div>
+    <div class="points-card"><div class="points-check"><i data-lucide="check"></i></div><p>Panneaux solaires autonomie 80% énergie</p></div>
+    <div class="points-card"><div class="points-check"><i data-lucide="check"></i></div><p>Finitions artisanales sur mesure</p></div>
+    <div class="points-card"><div class="points-check"><i data-lucide="check"></i></div><p>4 chambres avec vue montagne garantie</p></div>
+    <div class="points-card"><div class="points-check"><i data-lucide="check"></i></div><p>Jacuzzi extérieur panoramique</p></div>
+    <div class="points-card"><div class="points-check"><i data-lucide="check"></i></div><p>Terrasse 30m² avec pergola</p></div>
+    <div class="points-card"><div class="points-check"><i data-lucide="check"></i></div><p>Garantie 10 ans constructeur</p></div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Vivez l'excellence au sommet</h2>
+  <p>Contactez-nous pour une visite exclusive et un devis personnalisé</p>
+  <div class="cta-buttons">
+    <a href="tel:+213000000000" class="btn btn-white">📞 Appeler maintenant</a>
+    <a href="simulate-quote.html" class="btn btn-gold">✨ Demander un devis premium</a>
+    <a href="chalet-m1-duo-final.html" class="btn btn-black">Voir tous les modèles</a>
+  </div>
+</section>
+
+<script>lucide.createIcons();</script>
+<script>
+(function(){
+  var tok=localStorage.getItem('cm_token')||sessionStorage.getItem('cm_token');
+  var user=null;try{user=JSON.parse(localStorage.getItem('cm_user')||sessionStorage.getItem('cm_user'));}catch(e){}
+  if(!tok||!user) return;
+  document.addEventListener('DOMContentLoaded',function(){
+    var loginLinks=document.querySelectorAll('a[href="login.html"]');
+    loginLinks.forEach(function(link){
+      link.style.display='none';
+      var wrap=document.createElement('div');wrap.style.cssText='display:flex;align-items:center;gap:8px';
+      var dest=user.role==='admin'?'ADMIN-dashboard.html':user.role==='agent'?'AGENT.html':'index.html';
+      wrap.innerHTML='<a href="'+dest+'" style="display:flex;align-items:center;gap:6px;text-decoration:none;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:5px 10px"><div style="width:28px;height:28px;border-radius:50%;background:#facc15;color:#111;font-weight:900;font-size:12px;display:grid;place-items:center">'+((user.full_name||'?')[0].toUpperCase())+'</div><span style="font-size:13px;font-weight:700;color:#111">'+((user.full_name||'').split(' ')[0])+'</span></a><button onclick="localStorage.clear();sessionStorage.clear();location.reload()" style="background:#fee2e2;border:1px solid #fca5a5;color:#dc2626;padding:5px 10px;border-radius:8px;font-weight:700;font-size:11px;cursor:pointer;font-family:inherit">Déco.</button>';
+      link.parentNode.insertBefore(wrap, link.nextSibling);
+    });
+  });
+})();
+</script>
+</body>
+</html>

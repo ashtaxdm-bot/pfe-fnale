@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chalet Mobile - Accueil</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FFC107',
+                        darktext: '#1E1E1E',
+                        muted: '#6B7280',
+                        softbg: '#F8F8F8',
+                        sand: '#F6F1E8'
+                    },
+                    boxShadow: {
+                        soft: '0 10px 30px rgba(0,0,0,0.08)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #F8F8F8;
+            color: #1E1E1E;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .input-field {
+            width: 100%;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 14px 16px;
+            outline: none;
+            transition: 0.25s;
+        }
+
+        .input-field:focus {
+            border-color: #FFC107;
+            box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.12);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6B7280;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .testimonial-card {
+            min-width: calc(33.333% - 24px);
+            background: white;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        @media (max-width: 1024px) {
+            .testimonial-card {
+                min-width: calc(50% - 20px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .testimonial-card {
+                min-width: 100%;
+            }
+        }
+
+
+        /* ═══════════════════════════════════════
+           CHATBOT NLP — PFE M2 Data Science
+           Version Finale Professionnelle
+        ═══════════════════════════════════════ */
+        #chatbotButton {
+            position: fixed; bottom: 28px; right: 28px;
+            width: 64px; height: 64px; border-radius: 50%;
+            border: none; background: linear-gradient(135deg, #facc15, #eab308);
+            color: #111; font-size: 26px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 8px 32px rgba(234,179,8,.45); z-index: 9999;
+            transition: .25s; animation: pulse-btn 2.5s infinite;
+        }
+        @keyframes pulse-btn { 0%,100%{box-shadow:0 8px 32px rgba(234,179,8,.45)} 50%{box-shadow:0 8px 48px rgba(234,179,8,.7)} }
+        #chatbotButton:hover { transform: scale(1.08); }
+        #chatbotWindow {
+            position: fixed; bottom: 104px; right: 28px;
+            width: 420px; max-width: calc(100vw - 32px);
+            background: #fff; border-radius: 24px;
+            box-shadow: 0 30px 80px rgba(0,0,0,.22);
+            overflow: hidden; display: none; flex-direction: column;
+            z-index: 9999; border: 1px solid rgba(0,0,0,.06);
+            animation: slideUp .3s ease;
+        }
+        @keyframes slideUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+        #chatHeader {
+            background: linear-gradient(135deg, #111827, #1e3a5f);
+            color: white; padding: 14px 18px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .ch-avatar {
+            width: 40px; height: 40px; border-radius: 12px;
+            background: linear-gradient(135deg,#facc15,#eab308);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; flex-shrink: 0;
+        }
+        .ch-info { flex: 1; margin: 0 10px; }
+        .ch-name { font-weight: 800; font-size: 15px; }
+        .ch-status { font-size: 11px; color: #86efac; display: flex; align-items: center; gap: 4px; }
+        .ch-status::before { content:''; width:7px; height:7px; border-radius:50%; background:#22c55e; display:inline-block; animation:blink 1.5s infinite; }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+        #chatClose { background: rgba(255,255,255,.12); color: white; border: none;
+            width: 32px; height: 32px; border-radius: 10px; cursor: pointer; font-size: 15px; }
+        #chatBody {
+            height: 400px; overflow-y: auto; padding: 16px;
+            background: #f8fafc; scroll-behavior: smooth;
+        }
+        #chatBody::-webkit-scrollbar { width: 4px; }
+        #chatBody::-webkit-scrollbar-track { background: transparent; }
+        #chatBody::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 4px; }
+        .msg-row { display: flex; margin: 8px 0; align-items: flex-end; gap: 8px; }
+        .msg-row.user-row { flex-direction: row-reverse; }
+        .msg-avatar { width: 28px; height: 28px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; flex-shrink: 0; }
+        .bot-av { background: #111827; color: #facc15; }
+        .user-av { background: #facc15; color: #111; }
+        .msg-col { display: flex; flex-direction: column; max-width: 82%; }
+        .user-row .msg-col { align-items: flex-end; }
+        .msg-bubble {
+            padding: 11px 14px; border-radius: 18px;
+            font-size: 13.5px; line-height: 1.55; word-break: break-word;
+        }
+        .bot-bubble {
+            background: #ffffff; color: #111827;
+            border: 1px solid #e8ecf0; border-bottom-left-radius: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,.06);
+        }
+        .user-bubble {
+            background: linear-gradient(135deg,#facc15,#eab308);
+            color: #111827; font-weight: 600; border-bottom-right-radius: 5px;
+        }
+        .msg-time { font-size: 10px; color: #94a3b8; margin-top: 3px; }
+        .nlp-intent-badge {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 3px 9px; border-radius: 20px; font-size: 10px;
+            font-weight: 700; margin-bottom: 6px;
+            backdrop-filter: blur(4px);
+        }
+        .sugg-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        .sugg-chip {
+            border: 1.5px solid #e2e8f0; background: #fff; color: #374151;
+            padding: 6px 12px; border-radius: 999px; cursor: pointer;
+            font-size: 12px; font-weight: 600; transition: .15s; font-family: inherit;
+        }
+        .sugg-chip:hover { border-color: #facc15; background: #fefce8; color: #111; }
+        .chalet-card-nlp {
+            border: 1.5px solid #e8ecf0; border-radius: 14px; overflow: hidden;
+            background: white; margin-top: 8px; cursor: pointer;
+            transition: .2s; text-decoration: none; display: block;
+        }
+        .chalet-card-nlp:hover { border-color: #facc15; transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,.1); }
+        .chalet-card-nlp img { width: 100%; height: 110px; object-fit: cover; display: block; }
+        .cc-body { padding: 10px 12px; }
+        .cc-title { font-weight: 800; font-size: 13px; color: #111; }
+        .cc-price { font-size: 12px; color: #d97706; font-weight: 700; margin-top: 3px; }
+        .cc-tags { display: flex; gap: 5px; margin-top: 6px; flex-wrap: wrap; }
+        .cc-tag { background: #fef9c3; color: #92400e; font-size: 10px; font-weight: 700;
+            padding: 2px 8px; border-radius: 20px; }
+        #chatInputArea { border-top: 1px solid #e8ecf0; background: #fff; padding: 12px; }
+        #chatInputBox {
+            display: flex; align-items: center; gap: 8px;
+            background: #f1f5f9; border: 1.5px solid #e2e8f0;
+            border-radius: 16px; padding: 6px 6px 6px 12px; transition: .2s;
+        }
+        #chatInputBox:focus-within { border-color: #facc15; background: #fff; }
+        #chatInput { flex: 1; border: none; background: transparent; outline: none;
+            font-size: 13.5px; color: #111; }
+        #chatInput::placeholder { color: #94a3b8; }
+        #sendBtn { border: none; background: linear-gradient(135deg,#facc15,#eab308);
+            color: #111; width: 40px; height: 40px; border-radius: 12px;
+            cursor: pointer; font-size: 17px; font-weight: 900; flex-shrink: 0; }
+        .typing-dots { display: inline-flex; align-items: center; gap: 4px; padding: 4px 0; }
+        .typing-dot { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8;
+            animation: bounce-dot 1.2s infinite ease-in-out; }
+        .typing-dot:nth-child(2){animation-delay:.2s} .typing-dot:nth-child(3){animation-delay:.4s}
+        @keyframes bounce-dot { 0%,80%,100%{transform:scale(.7);opacity:.5} 40%{transform:scale(1);opacity:1} }
+        .divider-date { text-align: center; font-size: 10px; color: #94a3b8; margin: 10px 0;
+            display: flex; align-items: center; gap: 8px; }
+        .divider-date::before,.divider-date::after { content:''; flex: 1; height: 1px; background: #e2e8f0; }
+        @media(max-width:640px){ #chatbotWindow{right:8px;bottom:90px;width:calc(100vw - 16px)} #chatbotButton{right:16px;bottom:16px} }
+
+    </style>
+</head>
+
+<body class="bg-softbg text-darktext">
+
+    <!-- ================= NAVBAR ================= -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 bg-white shadow-sm" style="height:64px">
+        <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between gap-4">
+
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center gap-2 flex-shrink-0 text-decoration-none" style="text-decoration:none">
+                <img src="images/logo.png" alt="Logo Chalet Mobile" class="h-9" onerror="this.style.display='none'">
+                <span style="font-size:20px;font-weight:900;color:#111;white-space:nowrap">Chalet <span style="color:#d97706">Mobile</span></span>
+            </a>
+
+            <!-- Nav links -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-semibold flex-1 justify-center">
+                <a href="#home"     style="color:#374151;text-decoration:none" onmouseover="this.style.color='#d97706'" onmouseout="this.style.color='#374151'">Accueil</a>
+                <a href="#properties" style="color:#374151;text-decoration:none" onmouseover="this.style.color='#d97706'" onmouseout="this.style.color='#374151'">Équipements</a>
+                <a href="models.html" style="color:#374151;text-decoration:none" onmouseover="this.style.color='#d97706'" onmouseout="this.style.color='#374151'">Modèles</a>
+                <a href="#featured"   style="color:#374151;text-decoration:none" onmouseover="this.style.color='#d97706'" onmouseout="this.style.color='#374151'">Chalet vedette</a>
+                <a href="#contact"    style="color:#374151;text-decoration:none" onmouseover="this.style.color='#d97706'" onmouseout="this.style.color='#374151'">Contact</a>
+                <a href="login.html" id="navLoginLink" style="color:#374151;text-decoration:none" onmouseover="this.style.color='#d97706'" onmouseout="this.style.color='#374151'">Connexion</a>
+            </nav>
+
+            <!-- Right zone: bell + user + CTA — all on same line -->
+            <div class="hidden md:flex items-center gap-2 flex-shrink-0">
+                <!-- 🔔 Bell -->
+                <div id="notifBell" onclick="toggleNotifPanel()" style="position:relative;cursor:pointer;width:36px;height:36px;border-radius:10px;background:#f9fafb;border:1px solid #e5e7eb;display:flex;align-items:center;justify-content:center" onmouseover="this.style.background='#fef3c7'" onmouseout="this.style.background='#f9fafb'">
+                    <svg style="width:18px;height:18px;color:#374151" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                    <span id="notifCount" style="display:none;position:absolute;top:-4px;right:-4px;background:#ef4444;color:#fff;border-radius:50%;min-width:16px;height:16px;font-size:9px;font-weight:900;align-items:center;justify-content:center;padding:0 3px;line-height:16px;text-align:center">0</span>
+                    <!-- Notif panel -->
+                    <div id="notifPanel" onclick="event.stopPropagation()" style="display:none;position:absolute;top:44px;right:-8px;width:320px;background:#fff;border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,.18);z-index:9999;border:1px solid #e5e7eb;overflow:hidden">
+                        <div style="background:#111827;padding:10px 14px;display:flex;justify-content:space-between;align-items:center">
+                            <span style="color:#facc15;font-weight:700;font-size:13px">🔔 Mes notifications</span>
+                            <button onclick="toggleNotifPanel()" style="background:none;border:none;color:#9ca3af;cursor:pointer;font-size:16px;line-height:1">×</button>
+                        </div>
+                        <div id="notifList" style="max-height:300px;overflow-y:auto;padding:6px">
+                            <div style="text-align:center;color:#9ca3af;padding:20px;font-size:13px">Aucune notification.</div>
+                        </div>
+                        <div style="padding:10px 14px;border-top:1px solid #f0f0f0;text-align:center">
+                            <a href="suivi-client.html" onclick="toggleNotifPanel()" style="color:#d97706;font-weight:700;font-size:12px;text-decoration:none">📦 Mes devis & suivi →</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- User badge + suivi link (affiché si connecté) -->
+                <div id="navUserZone" style="display:none;align-items:center;gap:6px">
+                    <a id="navUserLink" href="suivi-client.html" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:#f9fafb;border:1px solid #e5e7eb;border-radius:99px;padding:4px 12px 4px 4px">
+                        <div id="navUserAv" style="width:28px;height:28px;border-radius:50%;background:#facc15;color:#111;font-weight:900;font-size:12px;display:grid;place-items:center;flex-shrink:0">?</div>
+                        <span id="navUserName" style="font-size:13px;font-weight:700;color:#111;white-space:nowrap">—</span>
+                    </a>
+                    <button onclick="doLogoutIndex()" style="background:#fee2e2;border:1px solid #fca5a5;color:#dc2626;padding:4px 12px;border-radius:99px;font-weight:700;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap">Déconnexion</button>
+                </div>
+                <!-- CTA -->
+                <a href="simulate-quote.html" onclick="checkAuthDevis(event)" style="background:#facc15;color:#111;padding:8px 16px;border-radius:99px;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap">Demander un devis</a>
+            </div>
+
+            <button id="menuBtn" class="md:hidden text-xl" style="background:none;border:none;cursor:pointer;padding:6px"><i class="fa-solid fa-bars"></i></button>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t" style="border-color:#f0f0f0">
+            <nav style="display:flex;flex-direction:column;padding:8px 0">
+                <a href="#home"       style="padding:11px 24px;font-size:14px;font-weight:600;color:#374151;text-decoration:none">Accueil</a>
+                <a href="#properties" style="padding:11px 24px;font-size:14px;font-weight:600;color:#374151;text-decoration:none">Équipements</a>
+                <a href="models.html" style="padding:11px 24px;font-size:14px;font-weight:600;color:#374151;text-decoration:none">Modèles</a>
+                <a href="#featured"   style="padding:11px 24px;font-size:14px;font-weight:600;color:#374151;text-decoration:none">Chalet vedette</a>
+                <a href="#contact"    style="padding:11px 24px;font-size:14px;font-weight:600;color:#374151;text-decoration:none">Contact</a>
+                <a href="suivi-client.html" style="padding:11px 24px;font-size:14px;font-weight:600;color:#d97706;text-decoration:none">📦 Mes devis</a>
+                <a href="login.html" id="mobileLoginLink" style="padding:11px 24px;font-size:14px;font-weight:600;color:#374151;text-decoration:none">Connexion</a>
+                <div style="padding:12px 24px">
+                    <a href="simulate-quote.html" onclick="checkAuthDevis(event)" style="background:#facc15;color:#111;padding:10px;border-radius:99px;font-weight:700;font-size:13px;text-decoration:none;display:block;text-align:center">Demander un devis</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section id="home" class="relative min-h-screen pt-32 overflow-hidden">
+        <div class="absolute inset-0">
+            <img id="heroBg" src="images/k.jpeg" class="w-full h-full object-cover transition-opacity duration-1000" />
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-14 items-center min-h-[80vh]">
+            <div id="heroText" class="opacity-100 text-white">
+                <h1 class="text-4xl md:text-6xl font-bold leading-tight">
+                    Trouvez le chalet <br />
+                    qui vous ressemble <span class="text-primary">en Algérie</span>
+                </h1>
+
+                <p class="mt-6 max-w-md text-gray-200">
+                    Chalets fixes et mobiles modernes, conçus pour le confort,
+                    l’investissement et la résidence principale.
+                </p>
+
+                <div class="mt-10 flex flex-wrap gap-5">
+                    <a href="#featured"
+                        class="bg-primary text-white px-8 py-3 rounded-full text-sm hover:scale-105 transition">
+                        Découvrir nos chalets
+                    </a>
+                    <a href="#contact"
+                        class="border border-white/40 text-white px-8 py-3 rounded-full text-sm hover:bg-white hover:text-black transition">
+                        Contacter un conseiller
+                    </a>
+                </div>
+            </div>
+
+            <div id="heroCard" class="opacity-100 bg-white/90 backdrop-blur-xl rounded-3xl shadow-soft p-6">
+                <div class="relative flex gap-8 mb-6 text-sm font-medium">
+                    <span id="tabIndicator"
+                        class="absolute bottom-0 left-0 h-[2px] bg-primary transition-all duration-300"></span>
+                    <button data-type="buy" class="tab-btn text-primary">Acheter</button>
+                    <button data-type="rent" class="tab-btn text-muted">Louer</button>
+                    <button data-type="invest" class="tab-btn text-muted">Investir</button>
+                </div>
+
+                <div class="grid gap-4">
+                    <div class="relative">
+                        <i class="fa-solid fa-location-dot input-icon"></i>
+                        <input id="locationInput" class="input-field pl-12" placeholder="Entrez la wilaya" />
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <select class="input-field pl-4">
+                            <option>Type de chalet</option>
+                            <option>Chalet mobile</option>
+                            <option>Chalet fixe</option>
+                            <option>Chalet familial</option>
+                        </select>
+
+                        <select class="input-field pl-4">
+                            <option>Budget</option>
+                            <option>Moins de 10 000 000 DA</option>
+                            <option>10 000 000 à 30 000 000 DA</option>
+                            <option>Plus de 30 000 000 DA</option>
+                        </select>
+                    </div>
+
+                    <button class="bg-primary text-white py-3 rounded-xl font-medium hover:scale-[1.03] transition">
+                        Rechercher
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= EQUIPEMENTS ================= -->
+    <section id="properties" class="py-32 bg-softbg overflow-hidden">
+        <div class="max-w-5xl mx-auto px-6 text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                Équipements & Caractéristiques
+            </h2>
+            <p class="text-muted text-lg">
+                Tous les équipements nécessaires pour votre confort au quotidien
+            </p>
+        </div>
+
+        <div class="relative max-w-6xl mx-auto">
+            <button id="scrollPrev"
+                class="absolute -left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white shadow-soft flex items-center justify-center hover:scale-110 transition">
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+
+            <button id="scrollNext"
+                class="absolute -right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white shadow-soft flex items-center justify-center hover:scale-110 transition">
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <div id="propertyScroller"
+                class="flex gap-8 px-10 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar">
+                <div class="snap-start bg-white p-8 rounded-3xl shadow-soft min-w-[320px] hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                    <div class="bg-primary w-14 h-14 flex items-center justify-center rounded-xl mb-6">
+                        <i class="fa-solid fa-mountain text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">Vue panoramique</h3>
+                    <p class="text-muted">Vues imprenables sur les montagnes depuis chaque fenêtre.</p>
+                </div>
+
+                <div class="snap-start bg-white p-8 rounded-3xl shadow-soft min-w-[320px] hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                    <div class="bg-primary w-14 h-14 flex items-center justify-center rounded-xl mb-6">
+                        <i class="fa-solid fa-fire text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">Chauffage premium</h3>
+                    <p class="text-muted">Système de chauffage moderne avec cheminée intégrée.</p>
+                </div>
+
+                <div class="snap-start bg-white p-8 rounded-3xl shadow-soft min-w-[320px] hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                    <div class="bg-primary w-14 h-14 flex items-center justify-center rounded-xl mb-6">
+                        <i class="fa-solid fa-utensils text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">Cuisine équipée</h3>
+                    <p class="text-muted">Cuisine moderne avec équipements haut de gamme.</p>
+                </div>
+
+                <div class="snap-start bg-white p-8 rounded-3xl shadow-soft min-w-[320px] hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                    <div class="bg-primary w-14 h-14 flex items-center justify-center rounded-xl mb-6">
+                        <i class="fa-solid fa-wifi text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">WiFi haute vitesse</h3>
+                    <p class="text-muted">Connexion rapide et stable dans tout le chalet.</p>
+                </div>
+
+                <div class="snap-start bg-white p-8 rounded-3xl shadow-soft min-w-[320px] hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                    <div class="bg-primary w-14 h-14 flex items-center justify-center rounded-xl mb-6">
+                        <i class="fa-solid fa-shield-halved text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">Sécurité maximale</h3>
+                    <p class="text-muted">Isolation renforcée et sécurité avancée.</p>
+                </div>
+
+                <div class="snap-start bg-white p-8 rounded-3xl shadow-soft min-w-[320px] hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                    <div class="bg-primary w-14 h-14 flex items-center justify-center rounded-xl mb-6">
+                        <i class="fa-solid fa-screwdriver-wrench text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">Installation clé en main</h3>
+                    <p class="text-muted">Service complet de la conception à la livraison.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= STORY ================= -->
+    <section id="story" class="py-32 bg-white overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="mb-20">
+                <span class="text-primary text-sm font-semibold uppercase tracking-wide">
+                    Notre philosophie
+                </span>
+                <h2 class="text-3xl md:text-5xl font-bold mt-4 leading-tight max-w-3xl">
+                    L’immobilier doit sembler simple, transparent et humain.
+                </h2>
+            </div>
+
+            <div class="space-y-20">
+                <div class="story-line opacity-100">
+                    <p class="text-2xl md:text-4xl font-semibold max-w-4xl">
+                        Nous ne listons pas des milliers de chalets au hasard.
+                    </p>
+                </div>
+
+                <div class="story-line opacity-100">
+                    <p class="text-2xl md:text-4xl font-semibold max-w-4xl">
+                        Nous sélectionnons des solutions qui correspondent à de vrais modes de vie, à de vrais budgets et à de vraies attentes.
+                    </p>
+                </div>
+
+                <div class="story-line opacity-100">
+                    <p class="text-2xl md:text-4xl font-semibold max-w-4xl">
+                        Chaque modèle est étudié avec soin pour offrir confort, qualité et confiance.
+                    </p>
+                </div>
+
+                <div class="story-line opacity-100">
+                    <p class="text-2xl md:text-4xl font-semibold max-w-4xl">
+                        Vous pouvez ainsi vous concentrer sur votre projet, sans stress ni complications.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FEATURED ================= -->
+    <section id="featured" class="py-32 bg-sand overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-20 max-w-3xl">
+                <span class="text-primary text-sm font-semibold uppercase tracking-wide">
+                    Chalet vedette
+                </span>
+                <h2 class="text-3xl md:text-5xl font-bold mt-4 leading-tight">
+                    Un espace conçu pour le confort et la vie moderne.
+                </h2>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative group overflow-hidden rounded-[2rem] shadow-soft">
+                    <img src="images/bb.jpeg" alt="Chalet Mobile Premium"
+                        class="w-full h-[520px] object-cover transition-transform duration-700 group-hover:scale-110" />
+                    <div class="absolute top-6 left-6 bg-white/90 backdrop-blur px-5 py-3 rounded-full font-semibold shadow">
+                        À partir de 6 800 000 DA
+                    </div>
+                </div>
+
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-3xl font-bold">Chalet Mobile Premium 90m²</h3>
+                        <p class="text-muted mt-2">
+                            <i class="fa-solid fa-location-dot mr-1"></i>
+                            Disponible dans toute l’Algérie
+                        </p>
+                    </div>
+
+                    <p class="text-muted leading-relaxed max-w-xl">
+                        Chalet moderne prêt à installer, idéal pour une résidence principale
+                        ou un investissement locatif. Structure renforcée, isolation thermique
+                        avancée et finitions haut de gamme.
+                    </p>
+
+                    <div class="flex flex-wrap gap-6 text-sm text-muted">
+                        <span><i class="fa-solid fa-bed mr-2"></i> 3 chambres</span>
+                        <span><i class="fa-solid fa-bath mr-2"></i> 1 salle de bain</span>
+                        <span><i class="fa-solid fa-ruler-combined mr-2"></i> 80 m²</span>
+                        <span><i class="fa-solid fa-truck mr-2"></i> Installation rapide</span>
+                    </div>
+
+                    <div class="flex flex-wrap gap-5 pt-4">
+                        <a href="simulate-quote.html" onclick="checkAuthDevis(event)"
+                            class="bg-primary text-white px-8 py-3 rounded-full text-sm font-medium hover:scale-105 transition">
+                            Demander un devis
+                        </a>
+
+                        <a href="chalet-m1-duo-final.html"
+                            class="border border-gray-300 px-8 py-3 rounded-full text-sm font-medium hover:bg-white transition">
+                            Découvrir les modèles
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TEMOIGNAGES ================= -->
+    <section id="testimonials" class="py-24 bg-white">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <span class="text-primary text-sm font-semibold uppercase tracking-wide">Témoignages</span>
+      <h2 class="text-4xl font-black text-gray-900 mt-2 mb-4">La confiance de nos clients et investisseurs</h2>
+      <p class="text-gray-500">Des retours authentiques de clients qui ont trouvé la solution idéale avec Chalet Mobile.</p>
+      <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-top:20px;flex-wrap:wrap">
+        <div style="background:#fef9c3;border:1px solid #fde68a;border-radius:99px;padding:8px 20px;font-weight:800;color:#92400e;font-size:15px" id="avgRating">5.0★</div>
+        <div style="color:#9ca3af;font-size:14px" id="totalReviews">3 avis</div>
+        <button onclick="openTestimonialModal()" style="background:#facc15;color:#111;border:none;padding:10px 24px;border-radius:99px;font-weight:700;font-size:14px;cursor:pointer;transition:.15s" onmouseover="this.style.background='#f59e0b'" onmouseout="this.style.background='#facc15'">✏️ Laisser un avis</button>
+      </div>
+    </div>
+    <div id="dynamicTestimonials" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px"></div>
+  </div>
+</section>
+
+    <!-- ================= CTA ================= -->
+    <section id="contact" class="py-32 bg-sand relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-tr from-white/40 to-transparent pointer-events-none"></div>
+
+        <div class="relative max-w-6xl mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-5xl font-bold leading-tight">
+                Votre prochain projet <br class="hidden md:block" />
+                commence ici.
+            </h2>
+
+            <p class="text-muted mt-6 max-w-2xl mx-auto text-lg">
+                Que vous souhaitiez acheter, louer ou investir, nos experts vous accompagnent pour trouver la solution adaptée.
+            </p>
+
+            <div class="mt-12 flex flex-col sm:flex-row justify-center gap-6">
+                <a href="chalet-m1-duo-final.html"
+                    class="bg-primary text-white px-10 py-4 rounded-full text-sm font-semibold hover:scale-105 transition">
+                    Voir les modèles
+                </a>
+
+                <a href="#contactForm"
+                    class="bg-white border border-gray-300 px-10 py-4 rounded-full text-sm font-semibold hover:bg-gray-50 transition">
+                    Contacter un conseiller
+                </a>
+            </div>
+
+            <p class="mt-10 text-sm text-muted">
+                Déjà choisi par <strong>de nombreux clients</strong> à travers l’Algérie
+            </p>
+        </div>
+    </section>
+
+    <!-- ================= FORMULAIRE ================= -->
+    <section id="contactForm" class="py-32 bg-softbg">
+        <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+                <span class="text-primary text-sm font-semibold uppercase tracking-wide">
+                    Contactez-nous
+                </span>
+                <h2 class="text-3xl md:text-5xl font-bold mt-4">
+                    Parlons de votre prochain projet.
+                </h2>
+                <p class="text-muted mt-6 max-w-md">
+                    Vous avez des questions ou souhaitez obtenir plus d’informations ? Notre équipe est là pour vous accompagner à chaque étape.
+                </p>
+            </div>
+
+            <form id="contactForm" class="bg-white p-10 rounded-3xl shadow-soft space-y-6" onsubmit="sendContact(event)">
+                <div id="contactAlert" class="hidden p-4 rounded-xl text-sm font-semibold"></div>
+                <input type="text" id="cf-name" placeholder="Votre nom complet *"
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-primary" required/>
+                <input type="email" id="cf-email" placeholder="Adresse email *"
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-primary" required/>
+                <div class="grid grid-cols-2 gap-4">
+                  <input type="tel" id="cf-phone" placeholder="Téléphone (optionnel)"
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-primary"/>
+                  <select id="cf-wilaya" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-primary bg-white">
+                    <option value="">Wilaya (optionnel)</option>
+                    <option>Alger</option><option>Oran</option><option>Constantine</option><option>Annaba</option>
+                    <option>Blida</option><option>Sétif</option><option>Tizi Ouzou</option><option>Béjaïa</option>
+                    <option>Tlemcen</option><option>Batna</option><option>Sidi Bel Abbès</option><option>Biskra</option>
+                    <option>Médéa</option><option>Mostaganem</option><option>Autre wilaya</option>
+                  </select>
+                </div>
+                <textarea id="cf-message" rows="4" placeholder="Votre message *"
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-primary" required></textarea>
+                <button type="submit" id="cf-btn"
+                    class="bg-primary text-white w-full py-3 rounded-xl font-semibold hover:scale-105 transition">
+                    <i class="fa-solid fa-paper-plane mr-2"></i>Envoyer le message
+                </button>
+                <p class="text-xs text-gray-400 text-center">Un agent vous répondra dans les plus brefs délais.</p>
+            </form>
+<script>
+async function sendContact(e){
+  e.preventDefault();
+  const al=document.getElementById('contactAlert');
+  const btn=document.getElementById('cf-btn');
+  const name=document.getElementById('cf-name').value.trim();
+  const email=document.getElementById('cf-email').value.trim();
+  const phone=document.getElementById('cf-phone').value.trim();
+  const wilaya=document.getElementById('cf-wilaya').value;
+  const message=document.getElementById('cf-message').value.trim();
+  if(!name||!email||!message){
+    al.className='p-4 rounded-xl text-sm font-semibold bg-red-100 border border-red-300 text-red-700';
+    al.textContent='⚠️ Veuillez remplir votre nom, email et message.';
+    al.classList.remove('hidden');
+    return;
+  }
+  al.classList.add('hidden');
+  btn.disabled=true;
+  btn.innerHTML='<i class="fa-solid fa-spinner fa-spin mr-2"></i>Envoi en cours...';
+  try{
+    const r=await fetch('http://127.0.0.1:5000/api/contact',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name,email,phone,wilaya,message})
+    });
+    const d=await r.json();
+    if(!d.success)throw new Error(d.message||'Erreur serveur');
+    al.className='p-4 rounded-xl text-sm font-semibold bg-green-100 border border-green-300 text-green-700';
+    al.innerHTML='✅ <strong>Message envoyé avec succès !</strong> Un agent Chalet Mobile vous contactera'
+      +(phone?' par téléphone au <strong>'+phone+'</strong> ou':'')+' par email à <strong>'+email+'</strong> dans les plus brefs délais.';
+    al.classList.remove('hidden');
+    const frm=document.getElementById('contactForm'); if(frm&&frm.reset) frm.reset(); else {['cf-name','cf-email','cf-phone','cf-message'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});document.getElementById('cf-wilaya').selectedIndex=0;}
+  }catch(err){
+    al.className='p-4 rounded-xl text-sm font-semibold bg-red-100 border border-red-300 text-red-700';
+    al.innerHTML='❌ <strong>Erreur :</strong> '+(err.message.includes('fetch')?'Serveur non accessible. Vérifiez que le backend est démarré.':err.message);
+    al.classList.remove('hidden');
+  }finally{
+    btn.disabled=false;
+    btn.innerHTML='<i class="fa-solid fa-paper-plane mr-2"></i>Envoyer le message';
+  }
+}
+// Pre-fill if logged in
+(function(){
+  let user=null;try{user=JSON.parse(localStorage.getItem('cm_user')||sessionStorage.getItem('cm_user'));}catch(e){}
+  if(!user)return;
+  document.addEventListener('DOMContentLoaded',()=>{
+    const n=document.getElementById('cf-name'),em=document.getElementById('cf-email');
+    if(n&&user.full_name)n.value=user.full_name;
+    if(em&&user.email)em.value=user.email;
+  });
+})();
+</script>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-white border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 py-20">
+            <div class="grid md:grid-cols-4 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold text-black">
+                        Chalet <span class="text-primary">Mobile</span>
+                    </h3>
+                    <p class="text-muted mt-4 text-sm leading-relaxed">
+                        Chalet Mobile conçoit et propose des solutions de chalets modernes, élégantes et fonctionnelles pour un mode de vie confortable.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">Explorer</h4>
+                    <ul class="space-y-3 text-sm text-muted">
+                        <li><a href="#home" class="hover:text-primary">Accueil</a></li>
+                        <li><a href="#properties" class="hover:text-primary">Équipements</a></li>
+                        <li><a href="chalet-m1-duo-final.html" class="hover:text-primary">Modèles</a></li>
+                        <li><a href="#featured" class="hover:text-primary">Chalet vedette</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">Services</h4>
+                    <ul class="space-y-3 text-sm text-muted">
+                        <li>Achat de chalet</li>
+                        <li>Location de chalet</li>
+                        <li>Conseil en investissement</li>
+                        <li>Demande de devis</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-3 text-sm text-muted">
+                        <li><i class="fa-solid fa-phone mr-2"></i> +213 XX XX XX XX XX</li>
+                        <li><i class="fa-solid fa-envelope mr-2"></i> contact@chaletmobile.dz</li>
+                        <li><i class="fa-solid fa-location-dot mr-2"></i> Algérie</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted">
+                <p>© 2026 Chalet Mobile. Tous droits réservés.</p>
+
+                <div class="flex gap-4 text-lg">
+                    <a href="#" class="hover:text-primary"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="hover:text-primary"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-primary"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="hover:text-primary"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= CHATBOT ================= -->
+
+
+
+
+<script>
+// ── Initialisation navbar connecté ──
+document.addEventListener('DOMContentLoaded', function(){
+  const tok  = localStorage.getItem('cm_token')||sessionStorage.getItem('cm_token');
+  let user=null;
+  try{ user=JSON.parse(localStorage.getItem('cm_user')||sessionStorage.getItem('cm_user')); }catch(e){}
+  
+  const bell       = document.getElementById('notifBell');
+  const userZone   = document.getElementById('navUserZone');
+  const loginLink  = document.getElementById('navLoginLink');
+  const mobileLink = document.getElementById('mobileLoginLink');
+  
+  if(tok && user){
+    // Connecté
+    if(loginLink)  loginLink.style.display='none';
+    if(mobileLink) mobileLink.style.display='none';
+    if(bell)       bell.style.display='flex';
+    if(userZone)   userZone.style.display='flex';
+    
+    // Set avatar + name
+    const name = user.full_name||user.email||'Moi';
+    const init = name[0].toUpperCase();
+    const av = document.getElementById('navUserAv');
+    const nm = document.getElementById('navUserName');
+    const lk = document.getElementById('navUserLink');
+    if(av) av.textContent = init;
+    if(nm) nm.textContent = name.split(' ')[0];
+    
+    // Set destination link based on role
+    const dest = user.role==='admin'?'ADMIN-dashboard.html':user.role==='agent'?'AGENT.html':'suivi-client.html';
+    if(lk) lk.href = dest;
+    
+    // Load notifications
+    setTimeout(loadClientNotifications, 600);
+    setInterval(loadClientNotifications, 30000);
+  } else {
+    // Non connecté
+    if(bell) bell.style.display='none';
+    if(userZone) userZone.style.display='none';
+  }
+});
+</script>
+
+<script>
+function checkAuthDevis(e){
+  const tok=localStorage.getItem('cm_token')||sessionStorage.getItem('cm_token');
+  let user=null;try{user=JSON.parse(localStorage.getItem('cm_user')||sessionStorage.getItem('cm_user'));}catch(ex){}
+  if(tok && user){ return true; } // logged in, proceed
+  e.preventDefault();
+  // Show login prompt
+  const modal=document.createElement('div');
+  modal.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+  modal.innerHTML=`<div style="background:#fff;border-radius:24px;padding:40px;max-width:440px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.2)">
+    <div style="font-size:48px;margin-bottom:16px">🏡</div>
+    <h3 style="font-size:22px;font-weight:800;margin-bottom:8px;color:#111827">Connexion requise</h3>
+    <p style="color:#6b7280;margin-bottom:24px;font-size:14px">Connectez-vous pour accéder au simulateur de devis et voir les tarifs complets.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="login.html" style="background:#facc15;color:#111;padding:12px 24px;border-radius:12px;font-weight:700;text-decoration:none;font-size:14px">Se connecter</a>
+      <a href="simulate-quote.html" style="background:#f3f4f6;color:#374151;padding:12px 24px;border-radius:12px;font-weight:700;text-decoration:none;font-size:14px">Continuer en invité</a>
+    </div>
+    <button onclick="this.closest('[style*=fixed]').remove()" style="margin-top:16px;background:none;border:none;color:#9ca3af;cursor:pointer;font-size:13px">Annuler</button>
+  </div>`;
+  document.body.appendChild(modal);
+  modal.addEventListener('click',e=>{if(e.target===modal)modal.remove();});
+}
+</script>
+
+
+<script>
+function doLogoutIndex(){
+  localStorage.clear(); sessionStorage.clear();
+  window.location.reload();
+}
+</script>
+
+<style>
+.testimonial-card { background:#fff; border-radius:20px; padding:28px; box-shadow:0 4px 20px rgba(0,0,0,.06); border:1px solid #f0f0f0; transition:.2s; }
+.testimonial-card:hover { box-shadow:0 8px 32px rgba(0,0,0,.1); transform:translateY(-2px); }
+.star-btn { font-size:24px; cursor:pointer; transition:.1s; filter:grayscale(1); }
+.star-btn.active { filter:grayscale(0); }
+#testimonialModal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); backdrop-filter:blur(4px); z-index:9999; align-items:center; justify-content:center; padding:16px; }
+#testimonialModal.open { display:flex; }
+</style>
+
+<script>
+// ── NOTIFICATIONS CLIENT ──
+const API_URL = 'http://127.0.0.1:5000';
+let notifPanelOpen = false;
+
+function toggleNotifPanel() {
+  const p = document.getElementById('notifPanel');
+  if(!p) return;
+  notifPanelOpen = !notifPanelOpen;
+  p.style.display = notifPanelOpen ? 'block' : 'none';
+  if(notifPanelOpen) loadClientNotifications();
+}
+
+document.addEventListener('click', (e) => {
+  if(!document.getElementById('notifBell')?.contains(e.target)) {
+    const p = document.getElementById('notifPanel');
+    if(p) p.style.display='none';
+    notifPanelOpen = false;
+  }
+});
+
+async function loadClientNotifications() {
+  let user=null; try{user=JSON.parse(localStorage.getItem('cm_user')||sessionStorage.getItem('cm_user'));}catch(e){}
+  const tok = localStorage.getItem('cm_token')||sessionStorage.getItem('cm_token');
+  if(!user||!tok) return;
+  const cnt = document.getElementById('notifCount');
+  const lst = document.getElementById('notifList');
+  if(!cnt||!lst) return;
+
+  const notifs = [];
+  function fmtP(n){return n?Number(n).toLocaleString('fr-FR')+' DA':'—';}
+  function stLabel(s){const m={Nouveau:'📥 Nouveau',Contacte:'📞 Contacté','En attente':'⏳ En attente','Visite programmee':'🏠 Visite prog.','En construction':'🏗️ En construction',Livre:'🚚 Livré',Paye:'✅ Payé',Ferme:'🔒 Fermé'};return m[s]||s;}
+
+  // ── Lire depuis localStorage (fonctionne sans backend) ──
+  const myQuotes = JSON.parse(localStorage.getItem('cm_my_quotes_'+(user.email||''))||'[]');
+  myQuotes.forEach(q => {
+    const extra = JSON.parse(localStorage.getItem('cm_q_extra_'+q.id)||'{}');
+    const curStatus = extra.status||q.status||'Nouveau';
+    const dvNum = 'DV-'+String(q.id).padStart(4,'0');
+    // Changement de statut
+    if(extra.status && extra.status !== q.status) {
+      notifs.push({icon:'📦',title:`${dvNum} — Statut mis à jour`,text:`Nouveau statut : ${stLabel(curStatus)}`,bg:'#fffbeb',link:'suivi-client.html'});
+    }
+    // Versements reçus
+    const vers = extra.versements||[];
+    if(vers.length > 0) {
+      const last = vers[vers.length-1];
+      notifs.push({icon:'💳',title:dvNum+' — Versement confirmé',text:'Montant reçu : '+fmtP(last.montant),bg:'#f0fdf4',link:'suivi-client.html'});
+    }
+    // Construction démarrée
+    if(extra.date_debut_construction) {
+      notifs.push({icon:'🏗️',title:dvNum+' — Construction démarrée',text:'Avancement : '+(extra.construction_progress||0)+'%',bg:'#e0f2fe',link:'suivi-client.html'});
+    }
+    // Messages agent
+    const msgs = JSON.parse(localStorage.getItem('cm_q_msgs_'+q.id)||'[]');
+    msgs.filter(m=>m.from==='agent').forEach(m=>{
+      const qNum='DV-'+String(q.id).padStart(4,'0');
+      notifs.push({icon:'💬',title:`${qNum} — Message de votre agent`,text:(m.text||'').substring(0,70),bg:'#ede9fe',link:'suivi-client.html'});
+    });
+  });
+
+  // ── Aussi essayer l'API (si backend lancé) ──
+  try {
+    const r = await fetch(API_URL+'/api/contact/my-replies?email='+encodeURIComponent(user.email||''));
+    if(r.ok){
+      const d = await r.json();
+      (d.messages||[]).filter(m=>m.agent_reply).forEach(m=>{
+        notifs.push({icon:'💬',title:'Réponse agent',text:m.agent_reply.substring(0,70),bg:'#f0fdf4',link:'suivi-client.html'});
+      });
+    }
+  } catch(e) {}
+
+  if(notifs.length > 0) {
+    cnt.textContent = notifs.length;
+    cnt.style.display = 'flex';
+    lst.innerHTML = notifs.map(n=>`
+      <a href="${n.link||'#'}" onclick="toggleNotifPanel()" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;margin-bottom:4px;background:${n.bg||'#f9fafb'};text-decoration:none;border:1px solid #f0f0f0">
+        <span style="font-size:18px;flex-shrink:0">${n.icon}</span>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:#111827">${n.title}</div>
+          <div style="font-size:11px;color:#6b7280;margin-top:1px">${n.text}</div>
+        </div>
+      </a>`).join('');
+    // Also update link to suivi-client
+    const footer = lst.parentElement.querySelector('[href="#contactForm"]');
+    if(footer) { footer.href='suivi-client.html'; footer.textContent='📦 Voir mes devis & suivi'; }
+  } else {
+    cnt.style.display = 'none';
+    lst.innerHTML = `<div style="text-align:center;color:#9ca3af;padding:16px;font-size:13px">
+      <div style="font-size:28px;margin-bottom:8px">🔔</div>
+      Aucune notification pour l'instant.
+      <br><a href="suivi-client.html" style="color:#d97706;font-weight:700;font-size:12px;text-decoration:none;margin-top:8px;display:block">📦 Voir mes devis →</a>
+    </div>`;
+  }
+}
+
+// ── TEMOIGNAGES DYNAMIQUES ──
+let testimonialStorage = JSON.parse(localStorage.getItem('cm_testimonials')||'[]');
+
+function renderTestimonials() {
+  const container = document.getElementById('dynamicTestimonials');
+  if(!container) return;
+  
+  const combined = [
+    {name:"Sonia B.",role:"Cliente",text:"Nous avons trouvé rapidement le chalet adapté à notre famille. Le processus était clair, fluide et rassurant.",rating:5,avatar:"S",date:"Mars 2026"},
+    {name:"Karim M.",role:"Investisseur",text:"J'ai pu investir dans un chalet moderne avec un excellent accompagnement. Très bonne expérience du début à la fin.",rating:5,avatar:"K",date:"Fév. 2026"},
+    {name:"Nadia A.",role:"Propriétaire",text:"Design moderne, service sérieux et réponse rapide. Je recommande vraiment Chalet Mobile.",rating:4,avatar:"N",date:"Janv. 2026"},
+    ...testimonialStorage
+  ];
+
+  const avgRating = combined.reduce((s,t)=>s+t.rating,0)/combined.length;
+  const totalRev = combined.length;
+  
+  // Update stats
+  const avgEl = document.getElementById('avgRating');
+  const cntEl = document.getElementById('totalReviews');
+  if(avgEl) avgEl.textContent = avgRating.toFixed(1)+'★';
+  if(cntEl) cntEl.textContent = totalRev+' avis';
+  
+  container.innerHTML = combined.map(t=>`
+    <div class="testimonial-card">
+      <div style="display:flex;gap:3px;margin-bottom:10px">
+        ${'★'.repeat(t.rating)+'☆'.repeat(5-t.rating)}
+      </div>
+      <p style="color:#374151;font-style:italic;line-height:1.6;margin-bottom:14px">"${t.text}"</p>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:40px;height:40px;border-radius:50%;background:#facc15;color:#111;font-weight:900;font-size:16px;display:grid;place-items:center;flex-shrink:0">${t.avatar||t.name[0].toUpperCase()}</div>
+        <div>
+          <div style="font-weight:700;color:#111827">${t.name}</div>
+          <div style="font-size:12px;color:#9ca3af">${t.role||'Client'} · ${t.date||''}</div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function openTestimonialModal() {
+  let user=null; try{user=JSON.parse(localStorage.getItem('cm_user')||sessionStorage.getItem('cm_user'));}catch(e){}
+  if(!user) { alert('Connectez-vous pour laisser un avis.'); location.href='login.html'; return; }
+  document.getElementById('testimonialModal').classList.add('open');
+}
+
+function closeTestimonialModal() {
+  document.getElementById('testimonialModal').classList.remove('open');
+  selectedRating = 0; updateStars(0);
+  document.getElementById('testimonialText').value='';
+}
+
+let selectedRating = 0;
+function setRating(r) { selectedRating=r; updateStars(r); }
+function updateStars(r) {
+  document.querySelectorAll('.star-btn').forEach((s,i)=>{ s.classList.toggle('active', i<r); });
+}
+
+function submitTestimonial() {
+  let user=null; try{user=JSON.parse(localStorage.getItem('cm_user')||sessionStorage.getItem('cm_user'));}catch(e){}
+  const txt = document.getElementById('testimonialText').value.trim();
+  if(!selectedRating) { alert('Choisissez une note.'); return; }
+  if(!txt || txt.length < 10) { alert('Écrivez au moins 10 caractères.'); return; }
+  
+  const now = new Date();
+  const months = ['Jan.','Fév.','Mars','Avr.','Mai','Juin','Juil.','Août','Sep.','Oct.','Nov.','Déc.'];
+  const t = {
+    name: user ? (user.full_name||'Client anonyme') : 'Client anonyme',
+    role: 'Client vérifié',
+    avatar: user ? (user.full_name||'C')[0].toUpperCase() : 'C',
+    text: txt,
+    rating: selectedRating,
+    date: months[now.getMonth()]+' '+now.getFullYear(),
+  };
+  testimonialStorage.push(t);
+  localStorage.setItem('cm_testimonials', JSON.stringify(testimonialStorage));
+  closeTestimonialModal();
+  renderTestimonials();
+  // Scroll to testimonials
+  document.getElementById('testimonialSection')?.scrollIntoView({behavior:'smooth'});
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  renderTestimonials();
+  if(localStorage.getItem('cm_token')||sessionStorage.getItem('cm_token')) {
+    setTimeout(loadClientNotifications, 1000);
+    setInterval(loadClientNotifications, 30000);
+  }
+});
+</script>
+
+<!-- TESTIMONIAL MODAL -->
+<div id="testimonialModal">
+  <div style="background:#fff;border-radius:24px;padding:32px;max-width:480px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.2)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <h3 style="font-size:20px;font-weight:800;color:#111827">⭐ Laisser un avis</h3>
+      <button onclick="closeTestimonialModal()" style="background:none;border:none;font-size:24px;cursor:pointer;color:#9ca3af">×</button>
+    </div>
+    <div style="text-align:center;margin-bottom:16px">
+      <p style="color:#6b7280;margin-bottom:12px;font-size:14px">Notez votre expérience avec Chalet Mobile</p>
+      <div style="display:flex;justify-content:center;gap:8px">
+        <span class="star-btn" onclick="setRating(1)">⭐</span>
+        <span class="star-btn" onclick="setRating(2)">⭐</span>
+        <span class="star-btn" onclick="setRating(3)">⭐</span>
+        <span class="star-btn" onclick="setRating(4)">⭐</span>
+        <span class="star-btn" onclick="setRating(5)">⭐</span>
+      </div>
+    </div>
+    <textarea id="testimonialText" rows="4" placeholder="Partagez votre expérience avec Chalet Mobile..." style="width:100%;border:1.5px solid #e5e7eb;border-radius:12px;padding:12px;font-size:14px;resize:none;font-family:inherit;margin-bottom:16px;box-sizing:border-box"></textarea>
+    <div style="display:flex;gap:10px">
+      <button onclick="closeTestimonialModal()" style="flex:1;background:#f3f4f6;color:#374151;border:none;padding:12px;border-radius:12px;font-weight:700;cursor:pointer;font-size:14px">Annuler</button>
+      <button onclick="submitTestimonial()" style="flex:2;background:#facc15;color:#111;border:none;padding:12px;border-radius:12px;font-weight:700;cursor:pointer;font-size:14px">✅ Publier mon avis</button>
+    </div>
+  </div>
+</div>
+
+    <script>
+
+        /* ═══════════════════════════════════════════════════════════════════
+           CHATBOT NLP PROFESSIONNEL — PFE M2 DATA SCIENCE — VERSION FINALE
+           Moteur : TF-IDF + Cosine Similarity + Mémoire Contextuelle
+           Fallback : Claude API (claude-sonnet-4-20250514)
+        ═══════════════════════════════════════════════════════════════════ */
+
+        const CATALOG = [
+            { id:"compact",   name:"Chalet Compact 40m²",           price:135, type:"habitation", surface:40,  page:"compact.html",   image:"images/wh_compact.jpeg",     tags:["studio","économique","seul","jeune","premier achat"] },
+            { id:"classique", name:"Chalet Mobile Classique 60m²",  price:180, type:"habitation", surface:60,  page:"classique.html", image:"images/wh_collection.jpeg",  tags:["classique","standard","couple","confort","résidence"] },
+            { id:"mer",       name:"Chalet Bord de Mer 55m²",       price:269, type:"vacances",   surface:55,  page:"mer.html",       image:"images/wh_mer.jpeg",         tags:["mer","plage","été","tourisme","saisonnier","détente"] },
+            { id:"familial",  name:"Chalet Familial 80m²",          price:315, type:"habitation", surface:80,  page:"fam.html",       image:"images/wh_collection2.jpeg", tags:["famille","enfants","grand","spacieux","logement","foyer"] },
+            { id:"luxe",      name:"Chalet Luxe Montagne 100m²",    price:450, type:"vacances",   surface:100, page:"luxe.html",      image:"images/wh_luxe.jpeg",        tags:["luxe","montagne","premium","prestige","haut-de-gamme"] },
+            { id:"bureau",    name:"Bureau Modulaire Pro 50m²",     price:220, type:"bureau",     surface:50,  page:"bureaux.html",   image:"images/wh_bureaux.jpeg",     tags:["bureau","entreprise","professionnel","commerce","agence"] }
+        ];
+
+        const INTENTS = {
+            greeting:   ["bonjour","bonsoir","salut","coucou","hello","hi","hey","bjr","bsr","slt","cc","salam","marhba","wesh","ahla","good morning","good evening","yo"],
+            thanks:     ["merci","merci beaucoup","merci bien","thanks","thank you","thx","mrc","cimer","shukran","barak allahou"],
+            bye:        ["au revoir","bye","goodbye","a bientot","ciao","a plus","bonne journee","bonne soiree","tchao","à la prochaine"],
+            price:      ["prix","combien","tarif","cout","budget","cher","coute","estimation","fourchette","grille","devis","montant"],
+            recommend:  ["recommande","conseil","propose","suggere","aide","cherche","besoin","trouver","recherche","meilleur","adapte","convient","correspond","ideal"],
+            visit:      ["visite","voir","deplacer","rendez-vous","rdv","venir","decouvrir","visiter","prendre rdv","vouloir voir","passage"],
+            contact:    ["contact","appeler","telephone","email","joindre","parler","representant","commercial","numero","whatsapp","message"],
+            delivery:   ["delai","livraison","quand pret","combien de temps","duree","fabrication","installation","montage","expedier","reception"],
+            compare:    ["difference","comparer","versus","vs","lequel","mieux","avantage","inconvenient","choisir entre","preferable","distingue"],
+            finance:    ["financement","credit","mensualite","payer","acompte","versement","facilite","paiement","echelonne","traite"],
+            habitation: ["habitation","logement","maison","residence","vivre","famille","enfants","domicile","foyer","habiter","vivre","emmenager"],
+            vacation:   ["vacances","mer","montagne","tourisme","location","saisonnier","weekend","repos","detente","plage","estival","estivaux"],
+            bureau:     ["bureau","travail","professionnel","entreprise","commerce","agence","local","societe","activite","freelance","startup"],
+            options:    ["option","equipement","climatiseur","tv","television","cuisine","sanitaire","bain","barreaudage","fenetre","porte","rideau","moustiquaire","cumulus","plaque"],
+            garantie:   ["garantie","sav","service apres vente","qualite","materiau","panneaux","structure","durabilite","solide"],
+            surface:    ["surface","taille","metres","m2","grand","petit","superficie","espace","dimension"],
+            devis:      ["devis","simuler","calculer","estimer","formulaire","demande","commande","acheter","acquerir"]
+        };
+
+        /* ── Tokenizer & Normalizer ── */
+        const tokenize = text => text.toLowerCase()
+            .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+            .replace(/[^\w\s]/g," ").replace(/\s+/g," ").trim()
+            .split(" ").filter(w => w.length > 1);
+
+        const normalize = text => tokenize(text.replace(/(.)\1{2,}/g,"$1")).join(" ");
+
+        /* ── TF-IDF Vectorizer ── */
+        function tfidf(tokens, corpus) {
+            const tf = {};
+            tokens.forEach(t => tf[t] = (tf[t]||0) + 1/tokens.length);
+            const allDocs = Object.values(corpus).flat();
+            const N = allDocs.length + 1;
+            const idf = {};
+            [...new Set(allDocs.flatMap(d => tokenize(d)))].forEach(w => {
+                const df = Object.values(corpus).filter(docs => docs.some(d => tokenize(d).includes(w))).length;
+                idf[w] = Math.log((N+1)/(df+1)) + 1;
+            });
+            const v = {};
+            tokens.forEach(t => { v[t] = (tf[t]||0)*(idf[t]||1); });
+            return v;
+        }
+
+        /* ── Cosine Similarity ── */
+        function cosine(a, b) {
+            const keys = new Set([...Object.keys(a),...Object.keys(b)]);
+            let dot=0, nA=0, nB=0;
+            keys.forEach(k => { const x=a[k]||0,y=b[k]||0; dot+=x*y; nA+=x*x; nB+=y*y; });
+            return nA&&nB ? dot/Math.sqrt(nA*nB) : 0;
+        }
+
+        /* ── Intent Classifier ── */
+        function classify(message) {
+            const tokens = tokenize(message.replace(/(.)\1{2,}/g,"$1"));
+            if (!tokens.length) return { intent:"unknown", confidence:0 };
+            const mv = tfidf(tokens, INTENTS);
+            let best="unknown", score=0;
+            Object.entries(INTENTS).forEach(([intent, examples]) => {
+                const iv = tfidf(examples.flatMap(e => tokenize(e)), INTENTS);
+                const s = cosine(mv, iv);
+                if (s > score) { score=s; best=intent; }
+            });
+            // Hard rules (high precision)
+            const t = tokens.join(" ");
+            if (/\b(bonjour|salut|hello|bonsoir|coucou|hey|hi)\b/.test(t) && tokens.length<=3) return {intent:"greeting", confidence:0.99};
+            if (/\b(merci|thanks|thank)\b/.test(t)) return {intent:"thanks", confidence:0.99};
+            if (/\b(bye|revoir|bientot|ciao)\b/.test(t)) return {intent:"bye", confidence:0.99};
+            if (/\b(prix|tarif|cout|budget|combien)\b/.test(t)) score=Math.max(score,0.85);
+            if (/\b(devis|simuler|calculer|formulaire)\b/.test(t)) return {intent:"devis", confidence:0.92};
+            if (/\b(visite|rdv|rendez.vous)\b/.test(t)) return {intent:"visit", confidence:0.90};
+            return { intent:best, confidence: Math.round(score*100)/100 };
+        }
+
+        /* ── Entity Extractor ── */
+        function extract(text) {
+            const t = normalize(text);
+            // Budget
+            let budget = null;
+            const bm = t.match(/\b(\d{2,4})\b/g);
+            if (bm) budget = Math.max(...bm.map(Number).filter(n => n>=100&&n<=500)) || parseInt(bm[0]);
+            if (budget>500||budget<50) budget=null;
+            // Type
+            let type = null;
+            if (/\b(vacance|mer|tourisme|weekend|detente|montagne|plage|saisonnier|estiv)\b/.test(t)) type="vacances";
+            else if (/\b(bureau|entreprise|travail|professionnel|commerce|agence|startup|freelance)\b/.test(t)) type="bureau";
+            else if (/\b(famille|maison|habitation|logement|residence|vivre|familial|enfant|foyer|domicile)\b/.test(t)) type="habitation";
+            // Surface
+            const sm = t.match(/\b(\d{2,3})\s*m/);
+            const surface = sm ? parseInt(sm[1]) : null;
+            // Wilaya
+            const WILAYAS = ["alger","oran","constantine","annaba","blida","setif","tlemcen","batna","bejaia","tizi ouzou","biskra","jijel","skikda","msila","medea","chlef","tiaret","bouira","boumerdes","tipaza","khenchela","guelma","souk ahras","bordj bou arreridj","bejaia"];
+            const wilaya = WILAYAS.find(w => t.includes(w)) || null;
+            // Adjectives
+            const luxe = /\b(luxe|premium|haut de gamme|prestige)\b/.test(t);
+            const eco = /\b(economique|pas cher|petit prix|accessible|abordable)\b/.test(t);
+            const grand = /\b(grand|spacieux|large|vaste)\b/.test(t);
+            const urgent = /\b(urgent|vite|rapidement|maintenant|asap|bientot|pressé)\b/.test(t);
+            return { budget, type, surface, wilaya, luxe, eco, grand, urgent };
+        }
+
+        /* ── Smart Recommender ── */
+        function recommend(entities) {
+            const { type, budget, surface, luxe, eco, grand } = entities;
+            return CATALOG.map(c => {
+                let score = 0;
+                if (type && c.type === type) score += 12;
+                if (!type) score += 1;
+                if (budget !== null) {
+                    if (c.price <= budget) { score += 10; score += Math.max(0, 6-(Math.abs(budget-c.price)/40)); }
+                    else score -= Math.abs(c.price-budget)/25;
+                }
+                if (surface && c.surface) score += Math.max(0, 6-(Math.abs(c.surface-surface)/20));
+                if (luxe && c.id==="luxe") score += 8;
+                if (eco && c.price <= 180) score += 6;
+                if (grand && c.surface >= 80) score += 5;
+                return { ...c, score };
+            })
+            .sort((a,b) => b.score-a.score)
+            .filter(c => budget===null || c.price <= budget+70)
+            .slice(0,3);
+        }
+
+        /* ── Conversation Memory ── */
+        let historyNLP = [];
+        let ctx = { budget:null, type:null, turns:0, lastIntent:null };
+
+        function mergeCtx(e) {
+            return {
+                ...e,
+                budget: e.budget || ctx.budget,
+                type: e.type || ctx.type
+            };
+        }
+        function saveCtx(intent, e) {
+            ctx.turns++; ctx.lastIntent=intent;
+            if (e.budget) ctx.budget=e.budget;
+            if (e.type) ctx.type=e.type;
+        }
+
+        /* ── Claude API Fallback ── */
+        async function askClaude(message) {
+            try {
+                const r = await fetch("https://api.anthropic.com/v1/messages", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        model: "claude-sonnet-4-20250514",
+                        max_tokens: 450,
+                        system: `Tu es l'assistant commercial expert de Chalet Mobile, entreprise algérienne leader en chalets modulaires et maisons préfabriquées.
+
+CATALOGUE COMPLET:
+• Chalet Compact 40m² → 135 millions DA (habitation, économique, studio)
+• Chalet Classique 60m² → 180 millions DA (habitation, standard, couple/famille)
+• Chalet Bord de Mer 55m² → 269 millions DA (vacances, tourisme, été)
+• Chalet Familial 80m² → 315 millions DA (habitation, grande famille, spacieux)
+• Chalet Luxe Montagne 100m² → 450 millions DA (vacances, premium, prestige)
+• Bureau Modulaire Pro 50m² → 220 millions DA (professionnel, commerce, agence)
+
+OPTIONS DISPONIBLES: Climatiseur 9000/12000 BTU, TV 43", cuisine équipée (plaques 4 feux, micro-ondes, réfrigérateur 360L), bloc sanitaire complet (bain huile 13 éléments), barreaudage acier renforcé/basique, fenêtres ouvrantes/coulissantes avec/sans rideau, moustiquaire 1x1, revêtement sol jerflex, habillage extérieur décoratif, casquette métallique, changement couleur effet bois.
+
+DÉLAIS: 4 à 8 semaines selon modèle et options. Livraison sur tout le territoire algérien.
+FINANCEMENT: Facilités de paiement disponibles, contactez notre service commercial.
+
+RÈGLES DE RÉPONSE:
+- Réponds en français (ou arabe si l'utilisateur écrit en arabe)
+- Sois chaleureux, professionnel et précis
+- Maximum 4 phrases claires
+- Si tu ne sais pas, oriente vers le formulaire de devis
+- Ne donne jamais de fausses informations`,
+                        messages: [
+                            ...historyNLP.slice(-8).map(m=>({role:m.role,content:m.content})),
+                            {role:"user", content:message}
+                        ]
+                    })
+                });
+                if (!r.ok) return null;
+                const d = await r.json();
+                return d.content?.[0]?.text || null;
+            } catch(e) { return null; }
+        }
+
+        /* ── UI Helpers ── */
+        const $ = id => document.getElementById(id);
+        const esc = s => String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+        const now = () => new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+
+        function badge(intent, conf) {
+            const MAP = {
+                greeting:"#8b5cf6",thanks:"#10b981",bye:"#64748b",price:"#f59e0b",
+                recommend:"#3b82f6",visit:"#ec4899",contact:"#14b8a6",delivery:"#f97316",
+                compare:"#7c3aed",finance:"#0ea5e9",habitation:"#22c55e",vacation:"#ef4444",
+                bureau:"#6366f1",options:"#8b5cf6",garantie:"#059669",surface:"#0284c7",
+                devis:"#d97706","ia":"#dc2626"
+            };
+            const c = MAP[intent] || "#94a3b8";
+            return `<span class="nlp-intent-badge" style="background:${c}15;color:${c};border:1px solid ${c}30">🧠 ${intent} · ${Math.round(conf*100)}%</span><br>`;
+        }
+
+        function chips(list) {
+            return `<div class="sugg-wrap">${list.map(q=>`<button class="sugg-chip" data-q="${esc(q)}">${q}</button>`).join("")}</div>`;
+        }
+
+        function chaletCard(c) {
+            return `<a href="${c.page}" class="chalet-card-nlp">
+                <img src="${c.image}" alt="${esc(c.name)}" onerror="this.src='images/wh_collection.jpeg'">
+                <div class="cc-body">
+                    <div class="cc-title">🏡 ${esc(c.name)}</div>
+                    <div class="cc-price">💰 ${c.price} millions DA · 📐 ${c.surface}m²</div>
+                    <div class="cc-tags">
+                        <span class="cc-tag">${esc(c.type)}</span>
+                        ${c.tags.slice(0,2).map(t=>`<span class="cc-tag">${t}</span>`).join("")}
+                    </div>
+                </div>
+            </a>`;
+        }
+
+        function addMsg(html, sender="bot", isHtml=false) {
+            const chatBody = $("chatBody");
+            const row = document.createElement("div");
+            row.className = `msg-row ${sender==="user"?"user-row":"bot-row"}`;
+            const av = document.createElement("div");
+            av.className = `msg-avatar ${sender==="user"?"user-av":"bot-av"}`;
+            av.textContent = sender==="user"?"👤":"🤖";
+            const col = document.createElement("div");
+            col.className = "msg-col";
+            const bub = document.createElement("div");
+            bub.className = `msg-bubble ${sender==="user"?"user-bubble":"bot-bubble"}`;
+            bub.innerHTML = isHtml ? html : esc(html).replace(/\n/g,"<br>");
+            const time = document.createElement("div");
+            time.className = "msg-time";
+            time.textContent = now();
+            col.appendChild(bub); col.appendChild(time);
+            if (sender==="user") { row.appendChild(col); row.appendChild(av); }
+            else { row.appendChild(av); row.appendChild(col); }
+            chatBody.appendChild(row);
+            chatBody.scrollTop = chatBody.scrollHeight;
+            // Wire chips
+            bub.querySelectorAll(".sugg-chip").forEach(btn => {
+                btn.addEventListener("click", () => chat(btn.dataset.q));
+            });
+        }
+
+        function showTyping() {
+            const chatBody = $("chatBody");
+            const row = document.createElement("div");
+            row.className = "msg-row bot-row"; row.id = "nlp-typing";
+            row.innerHTML = `<div class="msg-avatar bot-av">🤖</div>
+                <div class="msg-col"><div class="msg-bubble bot-bubble">
+                    <div class="typing-dots">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div></div>`;
+            chatBody.appendChild(row);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+        function hideTyping() { $("nlp-typing")?.remove(); }
+
+        /* ── Response Builder ── */
+        function respond(intent, entities, conf) {
+            const { budget, type, wilaya, urgent, luxe, eco } = entities;
+            const B = badge(intent, conf);
+
+            const RESPONSES = {
+                greeting: () => {
+                    const gs = ["Bonjour 👋","Bonsoir 🌙","Salut 😊","Bienvenue chez nous 🏡"];
+                    const g = gs[Math.floor(Math.random()*gs.length)];
+                    return B+`${g} Je suis l'assistant <b>Chalet Mobile IA</b>.<br>
+                    Spécialiste des chalets modulaires en Algérie, je peux vous aider à :<br>
+                    • Trouver le modèle adapté à votre <b>budget et usage</b><br>
+                    • Obtenir un devis personnalisé<br>
+                    • Organiser une visite
+                    ${chips(["J'ai un budget de 200M","Chalet pour ma famille","Chalet vacances bord de mer","Voir tous les prix"])}`;
+                },
+                thanks: () => B+`Avec plaisir 😊 N'hésitez pas si vous avez d'autres questions sur nos chalets ou pour demander un devis !`,
+                bye: () => B+`Au revoir 👋 Bonne journée ! Nous restons disponibles pour votre projet chalet.`,
+                price: () => B+`💰 <b>Grille tarifaire 2025 — Chalet Mobile :</b><br>
+                    <table style="width:100%;font-size:12px;margin-top:6px;border-collapse:collapse">
+                    <tr style="background:#f8fafc"><td style="padding:5px 6px;font-weight:700">Compact 40m²</td><td style="padding:5px 6px;color:#d97706;font-weight:800;text-align:right">135 M DA</td></tr>
+                    <tr><td style="padding:5px 6px;font-weight:700">Classique 60m²</td><td style="padding:5px 6px;color:#d97706;font-weight:800;text-align:right">180 M DA</td></tr>
+                    <tr style="background:#f8fafc"><td style="padding:5px 6px;font-weight:700">Bord de Mer 55m²</td><td style="padding:5px 6px;color:#d97706;font-weight:800;text-align:right">269 M DA</td></tr>
+                    <tr><td style="padding:5px 6px;font-weight:700">Familial 80m²</td><td style="padding:5px 6px;color:#d97706;font-weight:800;text-align:right">315 M DA</td></tr>
+                    <tr style="background:#f8fafc"><td style="padding:5px 6px;font-weight:700">Luxe Montagne 100m²</td><td style="padding:5px 6px;color:#d97706;font-weight:800;text-align:right">450 M DA</td></tr>
+                    <tr><td style="padding:5px 6px;font-weight:700">Bureau Pro 50m²</td><td style="padding:5px 6px;color:#d97706;font-weight:800;text-align:right">220 M DA</td></tr>
+                    </table>
+                    ${chips(["Simuler mon devis","Chalet famille 315M","Budget 200 millions","Demander une visite"])}`,
+                visit: () => B+`🏠 <b>Organiser une visite :</b><br>
+                    Cliquez sur <a href="simulate-quote.html" style="color:#d97706;font-weight:700">Simuler mon devis</a> et cochez "Visite demandée".<br>
+                    Un agent commercial vous rappellera sous <b>24h</b> pour confirmer la date et l'heure.
+                    ${chips(["Simuler un devis","Contacter un agent","Voir les modèles"])}`,
+                contact: () => B+`📞 <b>Nous contacter :</b><br>
+                    → Formulaire de <a href="simulate-quote.html" style="color:#d97706;font-weight:700">devis en ligne</a><br>
+                    → Section <a href="#contact" style="color:#d97706;font-weight:700">"Nous contacter"</a> en bas de la page
+                    ${chips(["Remplir un devis","Voir les modèles"])}`,
+                delivery: () => B+`🚚 <b>Délais de fabrication & livraison :</b><br>
+                    • Modèle standard : <b>4 à 6 semaines</b><br>
+                    • Avec options sur mesure : <b>6 à 8 semaines</b><br>
+                    Livraison assurée sur <b>tout le territoire algérien</b>. Montage inclus.
+                    ${chips(["Demander un devis","Voir les options"])}`,
+                compare: () => B+`⚖️ <b>Comparatif des gammes :</b><br>
+                    <b>🏠 Habitation</b> : Compact(135M) · Classique(180M) · Familial(315M)<br>
+                    <b>🏖️ Vacances</b> : Bord de Mer(269M) · Luxe Montagne(450M)<br>
+                    <b>💼 Bureau</b> : Modulaire Pro(220M)<br>
+                    Donnez-moi votre usage pour une recommandation précise !
+                    ${chips(["Chalet habitation","Chalet vacances","Bureau professionnel"])}`,
+                finance: () => B+`💳 <b>Financement & paiement :</b><br>
+                    Nous proposons des <b>facilités de paiement</b> adaptées à votre situation.<br>
+                    Contactez notre service commercial pour un plan personnalisé.
+                    ${chips(["Contacter un agent","Simuler un devis"])}`,
+                options: () => B+`🔧 <b>Options disponibles :</b><br>
+                    • Climatiseur 9000 / 12000 BTU<br>
+                    • TV 43 pouces<br>
+                    • Cuisine : plaques 4 feux · micro-ondes · réfrigérateur 360L<br>
+                    • Bloc sanitaire complet (bain huile 13 éléments)<br>
+                    • Barreaudage acier renforcé ou basique<br>
+                    • Fenêtres ouvrantes/coulissantes + rideaux + moustiquaires<br>
+                    • Revêtement sol jerflex · Casquette métallique
+                    ${chips(["Simuler avec options","Voir les prix","Demander un devis"])}`,
+                garantie: () => B+`🛡️ <b>Qualité & Garantie :</b><br>
+                    Nos chalets sont construits en <b>panneaux de 18mm</b> haute densité.<br>
+                    Structure certifiée, matériaux durables adaptés au climat algérien.<br>
+                    Renseignements garantie : contactez notre service commercial.
+                    ${chips(["Voir les modèles","Demander un devis"])}`,
+                devis: () => B+`📋 <b>Demander un devis :</b><br>
+                    Cliquez sur le bouton ci-dessous pour accéder au simulateur complet.<br>
+                    Vous pourrez choisir votre modèle, vos options, et recevoir un devis détaillé.
+                    <div style="margin-top:10px"><a href="simulate-quote.html" style="display:inline-block;background:linear-gradient(135deg,#facc15,#eab308);color:#111;font-weight:800;padding:10px 20px;border-radius:12px;text-decoration:none;font-size:13px">📄 Simuler mon devis →</a></div>
+                    ${chips(["Voir les prix","Choisir un modèle","Planifier une visite"])}`,
+            };
+
+            if (RESPONSES[intent]) return RESPONSES[intent]();
+
+            // Recommandation intelligente
+            if (["recommend","habitation","vacation","bureau","surface"].includes(intent) || budget || type) {
+                const effType = type || (intent==="habitation"?"habitation":intent==="vacation"?"vacances":intent==="bureau"?"bureau":null);
+                const eff = { ...entities, type:effType };
+                const results = recommend(eff);
+                if (!results.length) return B+`Aucun modèle ne correspond exactement.<br>Essayez un budget plus large ou précisez l'usage.`+chips(["Budget 300M","Tous les modèles","Habitation","Vacances"]);
+                let intro = B;
+                if (urgent) intro += `⚡ <b>Traitement prioritaire</b> pour votre demande<br>`;
+                if (effType && budget) intro += `🎯 Meilleurs chalets <b>${effType}</b> · budget <b>${budget}M DA</b> :<br>`;
+                else if (effType) intro += `🏡 Nos chalets <b>${effType}</b> recommandés :<br>`;
+                else if (budget) intro += `💰 Chalets dans votre budget <b>${budget}M DA</b> :<br>`;
+                else intro += `Voici nos meilleures recommandations :<br>`;
+                if (wilaya) intro += `📍 Livraison possible à <b>${wilaya}</b><br>`;
+                return intro + results.map(chaletCard).join("") + chips(["Simuler un devis","Planifier une visite","Voir toutes les options"]);
+            }
+
+            return B+`Je suis là pour vous aider ! Précisez votre <b>budget</b>, <b>usage</b> ou <b>question</b> pour une réponse personnalisée.`+chips(["Voir les prix 2025","Budget 200M habitation","Chalet vacances","Bureau professionnel"]);
+        }
+
+        /* ── Main Chat Function ── */
+        async function chat(customText=null) {
+            const input = $("chatInput");
+            const text = (customText || input.value).trim();
+            if (!text) return;
+            addMsg(text, "user", false);
+            historyNLP.push({ role:"user", content:text });
+            input.value = "";
+            showTyping();
+            await new Promise(r => setTimeout(r, 380));
+            // NLP Classification
+            const { intent, confidence } = classify(text);
+            const rawE = extract(text);
+            const entities = mergeCtx(rawE);
+            saveCtx(intent, entities);
+            if (confidence >= 0.22 && intent !== "unknown") {
+                hideTyping();
+                const reply = respond(intent, entities, confidence);
+                addMsg(reply, "bot", true);
+                historyNLP.push({ role:"assistant", content:reply.replace(/<[^>]*>/g," ") });
+                return;
+            }
+            // Claude API Fallback
+            hideTyping(); showTyping();
+            const aiReply = await askClaude(text);
+            hideTyping();
+            if (aiReply && aiReply.trim()) {
+                addMsg(badge("ia",1.0)+aiReply, "bot", true);
+                historyNLP.push({ role:"assistant", content:aiReply });
+                return;
+            }
+            const fallback = respond("unknown", entities, 0);
+            addMsg(fallback, "bot", true);
+            historyNLP.push({ role:"assistant", content:fallback.replace(/<[^>]*>/g," ") });
+        }
+
+        /* ── Chatbot Init ── */
+        const chatBtn = $("chatbotButton"), chatWin = $("chatbotWindow"), chatCloseBtn = $("chatClose");
+        const chatInput_ = $("chatInput"), sendBtn_ = $("sendBtn");
+
+        chatBtn.addEventListener("click", () => {
+            const open = chatWin.style.display==="flex";
+            chatWin.style.display = open ? "none" : "flex";
+            if (!open) chatInput_.focus();
+        });
+        chatCloseBtn.addEventListener("click", () => { chatWin.style.display="none"; });
+        sendBtn_.addEventListener("click", () => chat());
+        chatInput_.addEventListener("keypress", e => { if (e.key==="Enter") chat(); });
+
+        window.addEventListener("load", () => {
+            addMsg(`Bonjour 👋 Je suis l'assistant <b>Chalet Mobile IA</b>.<br>
+            Moteur NLP TF-IDF · M2 Data Science — Version Finale PFE<br>
+            Dites-moi votre <b>budget</b>, votre <b>usage</b> ou votre <b>région</b> !`+chips(["J'ai un budget de 200M","Chalet pour ma famille","Chalet vacances mer","Voir tous les prix"]), "bot", true);
+        });
+
+    </script>
+</body>
+
+</html>

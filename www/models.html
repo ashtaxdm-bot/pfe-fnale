@@ -1,0 +1,873 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Modèles - Chalet Mobile</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+
+body{
+background:#f3f4f6;
+font-family:system-ui;
+}
+
+
+/* CARD */
+
+.model-card{
+background:white;
+border-radius:20px;
+overflow:hidden;
+border:1px solid #e5e7eb;
+transition:0.3s;
+}
+
+.model-card:hover{
+transform:translateY(-6px);
+box-shadow:0 20px 40px rgba(0,0,0,0.1);
+}
+
+
+/* badge */
+
+.badge{
+position:absolute;
+top:15px;
+left:15px;
+background:#facc15;
+padding:5px 14px;
+border-radius:20px;
+font-size:12px;
+font-weight:600;
+}
+
+
+/* icon */
+
+.icon-box{
+background:#facc15;
+width:50px;
+height:50px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:12px;
+margin-bottom:12px;
+}
+
+
+/* price */
+
+.price{
+font-size:24px;
+font-weight:700;
+margin-top:10px;
+}
+
+
+/* button */
+
+.btn{
+background:#facc15;
+padding:12px;
+width:100%;
+border-radius:10px;
+font-weight:600;
+margin-top:15px;
+}
+
+.btn:hover{
+background:#fbbf24;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+
+<!-- HEADER -->
+
+<header class="bg-white border-b">
+
+<div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+<div class="flex items-center gap-3">
+
+<img src="images/logo.png" width="45">
+
+<h1 class="text-xl font-semibold text-yellow-600">
+Chalet Mobile
+</h1>
+
+</div>
+
+<div class="flex items-center gap-6">
+
+<button class="bg-gray-100 p-3 rounded-xl">☀</button>
+<button class="text-xl">☰</button>
+
+</div>
+
+</div>
+
+</header>
+
+
+
+<!-- TITLE -->
+
+<section class="text-center py-16">
+
+<div class="inline-block px-5 py-2 border rounded-full text-yellow-600 border-yellow-300 mb-6">
+Nos Solutions
+</div>
+
+<h2 class="text-5xl font-bold mb-4">
+Nos Modèles de Chalets
+</h2>
+
+<p class="text-gray-500 text-lg">
+Choisissez le chalet qui correspond parfaitement à vos besoins et à votre projet
+</p>
+
+</section>
+
+
+
+<!-- GRID -->
+
+<section class="max-w-7xl mx-auto px-6 pb-20">
+
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+
+
+<!-- CARD 1 -->
+
+<div class="model-card">
+
+<div class="relative">
+
+<img src="images/wh_collection.jpeg"
+class="w-full h-56 object-cover">
+
+<span class="badge">Location saisonnière</span>
+
+</div>
+
+<div class="p-6">
+
+<div class="icon-box">🌊</div>
+
+<p class="text-yellow-600 text-sm font-semibold">
+AU BORD DE LA MER
+</p>
+
+<h3 class="text-2xl font-bold mb-2">
+Location Saisonnière Bord de Mer
+</h3>
+
+<p class="text-gray-500 mb-4">
+Investissez et générez des revenus avec ce chalet touristique clé en main
+</p>
+
+<div class="inline-block bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-sm mb-4">
+🚀 Investissement Locatif
+</div>
+
+<ul class="text-gray-600 space-y-2">
+
+<li>✔ 3 chambres spacieuses</li>
+<li>✔ Cuisine & salle de bain équipées</li>
+<li>✔ Production algérienne certifiée</li>
+
+</ul>
+
+<div class="price">
+269 millions DA
+</div>
+
+<a href="mer.html" class="btn" style="display:block;text-align:center;text-decoration:none">Voir les détails →</a>
+
+</div>
+
+</div>
+
+
+
+<!-- CARD 2 -->
+
+<div class="model-card">
+
+<div class="relative">
+
+<img src="images/wh_collection.jpeg"
+class="w-full h-56 object-cover">
+
+<span class="badge">Solution Mobile</span>
+
+</div>
+
+<div class="p-6">
+
+<div class="icon-box">🏠</div>
+
+<p class="text-yellow-600 text-sm font-semibold">
+DESIGN ÉPURÉ
+</p>
+
+<h3 class="text-2xl font-bold mb-2">
+Chalet Mobile Classique
+</h3>
+
+<p class="text-gray-500 mb-4">
+Solution mobile élégante et fonctionnelle pour tous vos projets
+</p>
+
+<div class="inline-block bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-sm mb-4">
+🚚 Facilement Transportable
+</div>
+
+<ul class="text-gray-600 space-y-2">
+
+<li>✔ Structure modulaire transportable</li>
+<li>✔ Installation rapide</li>
+<li>✔ Finitions modernes</li>
+
+</ul>
+
+<div class="price">
+À partir de 180 millions DA
+</div>
+
+<a href="classique.html" class="btn" style="display:block;text-align:center;text-decoration:none">Voir les détails →</a>
+
+</div>
+
+</div>
+
+
+
+<!-- CARD 3 -->
+
+<div class="model-card">
+
+<div class="relative">
+
+<img src="images/wh_collection.jpeg"
+class="w-full h-56 object-cover">
+
+<span class="badge">Best Seller</span>
+
+</div>
+
+<div class="p-6">
+
+<div class="icon-box">✨</div>
+
+<p class="text-yellow-600 text-sm font-semibold">
+HABITAT MODERNE
+</p>
+
+<h3 class="text-2xl font-bold mb-2">
+Habitat Modulaire Nouvelle Génération
+</h3>
+
+<p class="text-gray-500 mb-4">
+Habitat moderne avec plan 3D et aménagement optimisé
+</p>
+
+<div class="inline-block bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-sm mb-4">
+🏡 Nouvelle Génération
+</div>
+
+<ul class="text-gray-600 space-y-2">
+
+<li>✔ 2 chambres</li>
+<li>✔ Installation rapide</li>
+<li>✔ Structure transportable</li>
+
+</ul>
+
+<div class="price">
+À partir de 200 millions DA
+</div>
+
+<a href="habitation.html" class="btn" style="display:block;text-align:center;text-decoration:none">Voir les détails →</a>
+
+</div>
+
+</div>
+
+
+
+<!-- CARD 4 -->
+
+<div class="model-card">
+
+<div class="relative">
+
+<img src="images/wh_collection.jpeg"
+class="w-full h-56 object-cover">
+
+<span class="badge">Meilleur prix</span>
+
+</div>
+
+<div class="p-6">
+
+<div class="icon-box">⚡</div>
+
+<p class="text-yellow-600 text-sm font-semibold">
+INVESTISSEMENT INTELLIGENT
+</p>
+
+<h3 class="text-2xl font-bold mb-2">
+Chalet Compact 40m²
+</h3>
+
+<p class="text-gray-500 mb-4">
+Solution économique et rentable pour débuter dans l'immobilier
+</p>
+
+<div class="price">
+135 millions DA
+</div>
+
+<a href="compact.html" class="btn" style="display:block;text-align:center;text-decoration:none">Voir les détails →</a>
+
+</div>
+
+</div>
+
+
+
+<!-- CARD 5 -->
+
+<div class="model-card">
+
+<div class="relative">
+
+<img src="images/wh_collection.jpeg"
+class="w-full h-56 object-cover">
+
+<span class="badge">Populaire</span>
+
+</div>
+
+<div class="p-6">
+
+<div class="icon-box">👨‍👩‍👧</div>
+
+<p class="text-yellow-600 text-sm font-semibold">
+CONFORT FAMILIAL
+</p>
+
+<h3 class="text-2xl font-bold mb-2">
+Chalet Familial 80m²
+</h3>
+
+<p class="text-gray-500 mb-4">
+Espace généreux pour toute la famille avec confort optimal
+</p>
+
+<div class="price">
+315 millions DA
+</div>
+
+<a href="fam.html" class="btn" style="display:block;text-align:center;text-decoration:none">Voir les détails →</a>
+
+</div>
+
+</div>
+
+
+
+<!-- CARD 6 -->
+
+<div class="model-card">
+
+<div class="relative">
+
+<img src="images/wh_collection.jpeg"
+class="w-full h-56 object-cover">
+
+<span class="badge">Haut de gamme</span>
+
+</div>
+
+<div class="p-6">
+
+<div class="icon-box">👑</div>
+
+<p class="text-yellow-600 text-sm font-semibold">
+EXCELLENCE
+</p>
+
+<h3 class="text-2xl font-bold mb-2">
+Chalet Luxe Montagne
+</h3>
+
+<p class="text-gray-500 mb-4">
+Le summum du raffinement pour une expérience exceptionnelle
+</p>
+
+<div class="price">
+À partir de 450 millions DA
+</div>
+
+<a href="luxe.html" class="btn" style="display:block;text-align:center;text-decoration:none">Voir les détails →</a>
+
+</div>
+
+</div>
+
+
+
+<!-- CARD 7 -->
+
+<div class="model-card">
+
+<div class="relative">
+
+<img src="images/wh_collection.jpeg"
+class="w-full h-56 object-cover">
+
+<span class="badge">Bureaux Pro</span>
+
+</div>
+
+<div class="p-6">
+
+<div class="icon-box">💼</div>
+
+<p class="text-yellow-600 text-sm font-semibold">
+ENTREPRISES
+</p>
+
+<h3 class="text-2xl font-bold mb-2">
+Bureaux Mobiles pour Entreprises
+</h3>
+
+<p class="text-gray-500 mb-4">
+Espaces de travail modulables et transportables
+</p>
+
+<div class="price">
+269 millions DA
+</div>
+
+<a href="bureaux.html" class="btn" style="display:block;text-align:center;text-decoration:none">Voir les détails →</a>
+
+</div>
+
+</div>
+
+
+
+<!-- CARD 8 -->
+
+<div class="model-card">
+
+<div class="relative">
+
+<img src="images/wh_collection.jpeg"
+class="w-full h-56 object-cover">
+
+<span class="badge">Solution Pro</span>
+
+</div>
+
+<div class="p-6">
+
+<div class="icon-box">🏢</div>
+
+<p class="text-yellow-600 text-sm font-semibold">
+MODULAIRE DZ
+</p>
+
+<h3 class="text-2xl font-bold mb-2">
+Solution Modulaire pour Entreprise
+</h3>
+
+<p class="text-gray-500 mb-4">
+Bureaux modulaires avec cuisine et salle de bain
+</p>
+
+<div class="price">
+269 millions DA
+</div>
+
+<a href="modulaire.html" class="btn" style="display:block;text-align:center;text-decoration:none">Voir les détails →</a>
+
+</div>
+
+</div>
+
+
+
+</div>
+
+</section>
+
+
+
+</script>
+
+
+<!-- CHATBOT IA PFE -->
+
+<style>
+
+#chatbotButton{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#facc15;
+width:65px;
+height:65px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+cursor:pointer;
+box-shadow:0 10px 30px rgba(0,0,0,0.25);
+z-index:9999;
+}
+
+#chatbotWindow{
+position:fixed;
+bottom:100px;
+right:25px;
+width:380px;
+background:white;
+border-radius:16px;
+box-shadow:0 20px 60px rgba(0,0,0,0.35);
+display:none;
+flex-direction:column;
+overflow:hidden;
+font-family:system-ui;
+}
+
+#chatHeader{
+background:#facc15;
+padding:14px;
+font-weight:700;
+}
+
+#chatBody{
+height:340px;
+overflow:auto;
+padding:12px;
+font-size:14px;
+}
+
+#chatInputBox{
+display:flex;
+border-top:1px solid #eee;
+}
+
+#chatInput{
+flex:1;
+border:none;
+padding:12px;
+outline:none;
+}
+
+#sendBtn{
+background:#facc15;
+border:none;
+padding:12px 16px;
+cursor:pointer;
+}
+
+.user{
+text-align:right;
+margin:8px 0;
+}
+
+.bot{
+text-align:left;
+margin:8px 0;
+}
+
+</style>
+
+
+
+<div id="chatbotButton">💬</div>
+
+<div id="chatbotWindow">
+
+<div id="chatHeader">
+Assistant Chalet IA
+</div>
+
+<div id="chatBody">
+
+<div class="bot">
+Bonjour 👋 je suis l'assistant Chalet Mobile.  
+Je peux vous aider à choisir un chalet selon votre **budget ou vos besoins**.
+</div>
+
+</div>
+
+<div id="chatInputBox">
+
+<input id="chatInput" placeholder="Posez votre question...">
+
+<button id="sendBtn" onclick="chat()">➤</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* ══ CHATBOT NLP — PFE M2 Data Science ══ */
+
+const modelsData = [
+    { name:"Chalet Compact 40m²", price:135, type:"habitation", surface:40, image:"images/wh_compact.jpeg", page:"compact.html" },
+    { name:"Chalet Mobile Classique", price:180, type:"habitation", surface:60, image:"images/wh_collection.jpeg", page:"classique.html" },
+    { name:"Location Saisonnière Bord de Mer", price:269, type:"vacances", surface:55, image:"images/wh_mer.jpeg", page:"mer.html" },
+    { name:"Chalet Familial 80m²", price:315, type:"habitation", surface:80, image:"images/wh_collection2.jpeg", page:"fam.html" },
+    { name:"Chalet Luxe Montagne", price:450, type:"vacances", surface:100, image:"images/wh_luxe.jpeg", page:"luxe.html" },
+    { name:"Bureau Modulaire Pro", price:220, type:"bureau", surface:50, image:"images/wh_bureaux.jpeg", page:"bureaux.html" }
+];
+
+const intentCorpusM = {
+    greeting: ["bonjour","bonsoir","salut","coucou","hello","hi","hey","bjr","slt","salam","marhba","wesh"],
+    thanks: ["merci","thanks","thank you","thx","mrc","cimer","shukran"],
+    bye: ["au revoir","bye","goodbye","a bientot","ciao","a plus","bonne journee"],
+    price: ["prix","combien","tarif","cout","budget","cher","estimation"],
+    recommend: ["recommande","conseil","propose","aide","cherche","besoin","trouver","quel modele","meilleur"],
+    visit: ["visite","voir","rendez-vous","rdv","venir","decouvrir","visiter"],
+    contact: ["contact","appeler","telephone","email","joindre","parler agent","numero"],
+    habitation: ["habitation","logement","maison","residence","vivre","famille","enfants","domicile"],
+    vacation: ["vacances","mer","montagne","tourisme","location","saisonnier","weekend","plage","detente"],
+    bureau: ["bureau","travail","professionnel","entreprise","commerce","agence","societe"],
+    compare: ["difference","comparer","versus","vs","lequel","mieux","avantage","choisir entre"],
+    option: ["option","equipement","climatiseur","tv","cuisine","sanitaire","barreaudage","fenetre","porte"]
+};
+
+function tokenizeM(text){return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\w\s]/g," ").replace(/\s+/g," ").trim().split(" ").filter(w=>w.length>1);}
+function normM(text){return tokenizeM(text.replace(/(.)\1{2,}/g,"$1")).join(" ");}
+
+function computeTFM(tokens,corpus){
+    const tf={};tokens.forEach(t=>tf[t]=(tf[t]||0)+1/tokens.length);
+    const allDocs=Object.values(corpus).flat();const N=allDocs.length;
+    const allW=new Set(allDocs.flatMap(d=>tokenizeM(d)));const idf={};
+    allW.forEach(w=>{const df=Object.values(corpus).filter(docs=>docs.some(d=>tokenizeM(d).includes(w))).length;idf[w]=Math.log((N+1)/(df+1))+1;});
+    const vec={};tokens.forEach(t=>{vec[t]=(tf[t]||0)*(idf[t]||1);});return vec;
+}
+function cosSimM(a,b){const keys=new Set([...Object.keys(a),...Object.keys(b)]);let dot=0,nA=0,nB=0;keys.forEach(k=>{const av=a[k]||0,bv=b[k]||0;dot+=av*bv;nA+=av*av;nB+=bv*bv;});return nA&&nB?dot/(Math.sqrt(nA)*Math.sqrt(nB)):0;}
+
+function classifyM(msg){
+    const tokens=tokenizeM(msg.replace(/(.)\1{2,}/g,"$1"));
+    if(!tokens.length)return{intent:"unknown",conf:0};
+    const mv=computeTFM(tokens,intentCorpusM);
+    let bI="unknown",bS=0;
+    Object.entries(intentCorpusM).forEach(([i,ex])=>{const iv=computeTFM(ex.flatMap(e=>tokenizeM(e)),intentCorpusM);const s=cosSimM(mv,iv);if(s>bS){bS=s;bI=i;}});
+    const t=tokens.join(" ");
+    if(/\b(bonjour|salut|hello|bonsoir|coucou|hey|hi)\b/.test(t)&&tokens.length<=3){bI="greeting";bS=0.99;}
+    if(/\b(merci|thanks|thank)\b/.test(t)){bI="thanks";bS=0.99;}
+    if(/\b(bye|revoir|bientot)\b/.test(t)){bI="bye";bS=0.99;}
+    if(/\b(prix|tarif|cout|budget|combien)\b/.test(t))bS=Math.max(bS,0.85);
+    return{intent:bI,conf:Math.round(bS*100)/100};
+}
+
+function extractM(text){
+    const t=normM(text);
+    const bm=t.match(/\b(\d{2,4})\b/);const budget=bm?parseInt(bm[1]):null;
+    let type=null;
+    if(/\b(vacance|mer|tourisme|weekend|detente|montagne|plage|saisonnier)\b/.test(t))type="vacances";
+    else if(/\b(bureau|entreprise|travail|professionnel|commerce|agence)\b/.test(t))type="bureau";
+    else if(/\b(famille|maison|habitation|logement|residence|vivre|enfant)\b/.test(t))type="habitation";
+    const sm=t.match(/(\d{2,3})\s*m/);const surface=sm?parseInt(sm[1]):null;
+    return{budget,type,surface};
+}
+
+function recommendM(entities){
+    const{type,budget,surface}=entities;
+    return modelsData.map(c=>{
+        let score=0;
+        if(type&&c.type===type)score+=10;if(!type)score+=1;
+        if(budget!==null){if(c.price<=budget){score+=8;score+=Math.max(0,5-Math.abs(budget-c.price)/40);}else score-=Math.abs(c.price-budget)/30;}
+        if(surface&&c.surface)score+=Math.max(0,5-Math.abs(c.surface-surface)/20);
+        return{...c,score};
+    }).sort((a,b)=>b.score-a.score).filter(c=>budget===null||c.price<=budget+60).slice(0,3);
+}
+
+let chHistory=[];
+let chCtx={mentionedBudget:null,mentionedType:null};
+function mergeChCtx(e){const m={...e};if(!m.budget&&chCtx.mentionedBudget)m.budget=chCtx.mentionedBudget;if(!m.type&&chCtx.mentionedType)m.type=chCtx.mentionedType;return m;}
+function updateChCtx(e){if(e.budget)chCtx.mentionedBudget=e.budget;if(e.type)chCtx.mentionedType=e.type;}
+
+function escM(t){return t.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");}
+function timeM(){return new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});}
+
+const chatBodyM=document.getElementById("chatBody");
+const chatInputM=document.getElementById("chatInput");
+
+function addMsgM(text,sender="bot",html=false){
+    const row=document.createElement("div");row.style.cssText=`display:flex;flex-direction:column;align-items:${sender==="user"?"flex-end":"flex-start"};margin:6px 0`;
+    const bub=document.createElement("div");
+    bub.style.cssText=`max-width:85%;padding:10px 14px;border-radius:${sender==="user"?"18px 18px 4px 18px":"18px 18px 18px 4px"};font-size:13.5px;line-height:1.5;${sender==="user"?"background:#facc15;color:#111":"background:#f3f4f6;color:#111"}`;
+    bub.innerHTML=html?text:escM(text).replace(/\n/g,"<br>");
+    const meta=document.createElement("div");meta.style.cssText="font-size:10px;color:#9ca3af;margin-top:3px";
+    meta.textContent=sender==="user"?`Vous • ${timeM()}`:`Assistant IA • ${timeM()}`;
+    row.appendChild(bub);row.appendChild(meta);chatBodyM.appendChild(row);chatBodyM.scrollTop=chatBodyM.scrollHeight;
+}
+
+function addTypingM(){
+    const row=document.createElement("div");row.id="typingM";row.style.cssText="display:flex;flex-direction:column;align-items:flex-start;margin:6px 0";
+    const b=document.createElement("div");b.style.cssText="background:#f3f4f6;padding:10px 14px;border-radius:18px 18px 18px 4px";
+    b.innerHTML='<div style="display:flex;gap:4px"><div style="width:7px;height:7px;background:#9ca3af;border-radius:50%;animation:bounce 1s infinite"></div><div style="width:7px;height:7px;background:#9ca3af;border-radius:50%;animation:bounce 1s infinite .2s"></div><div style="width:7px;height:7px;background:#9ca3af;border-radius:50%;animation:bounce 1s infinite .4s"></div></div>';
+    row.appendChild(b);chatBodyM.appendChild(row);chatBodyM.scrollTop=chatBodyM.scrollHeight;
+}
+function removeTypingM(){document.getElementById("typingM")?.remove();}
+
+function modelCard(c){
+    return `<a href="${c.page}" style="display:block;border:1.5px solid #e5e7eb;border-radius:14px;overflow:hidden;text-decoration:none;margin:4px 0;transition:.2s;background:#fff" onmouseover="this.style.borderColor='#facc15'" onmouseout="this.style.borderColor='#e5e7eb'">
+        <img src="${c.image}" style="width:100%;height:80px;object-fit:cover" onerror="this.src='images/wh_collection.jpeg'">
+        <div style="padding:8px 10px">
+            <div style="font-weight:700;font-size:13px;color:#111">🏡 ${escM(c.name)}</div>
+            <div style="font-size:12px;color:#d97706;font-weight:700">💰 ${c.price}M DA${c.surface?` · 📐 ${c.surface}m²`:""}</div>
+            <span style="background:#fef3c7;color:#92400e;font-size:10px;font-weight:700;padding:1px 7px;border-radius:10px">${escM(c.type)}</span>
+        </div>
+    </a>`;
+}
+
+function renderChipM(list){
+    return '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">'+list.map(q=>`<button onclick="chatM(${JSON.stringify(q)})" style="background:#fff;border:1.5px solid #e5e7eb;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;color:#374151" onmouseover="this.style.borderColor='#facc15'" onmouseout="this.style.borderColor='#e5e7eb'">${q}</button>`).join('')+'</div>';
+}
+
+function nlpBadgeM(intent,conf){
+    const c={greeting:"#8b5cf6",thanks:"#10b981",bye:"#6b7280",price:"#f59e0b",recommend:"#3b82f6",visit:"#ec4899",contact:"#14b8a6",habitation:"#84cc16",vacation:"#f43f5e",bureau:"#6366f1",compare:"#8b5cf6",option:"#f97316","ia-gen":"#ef4444"}[intent]||"#9ca3af";
+    return `<span style="background:${c}18;color:${c};border:1px solid ${c}33;padding:2px 7px;border-radius:10px;font-size:10px;font-weight:700;display:inline-block;margin-bottom:5px">🧠 ${intent} • ${Math.round(conf*100)}%</span><br>`;
+}
+
+function buildRespM(intent,entities,conf){
+    const{budget,type}=entities;
+    const badge=nlpBadgeM(intent,conf);
+    if(intent==="greeting")return badge+`Bonjour 👋 Je suis l'assistant <b>Chalet Mobile</b>.<br>Consultez nos modèles ci-dessus ou posez-moi votre question !`+renderChipM(["Modèles vacances","Budget 200 millions","Comparer les modèles","Prix"]);
+    if(intent==="thanks")return badge+`Avec plaisir 😊 Consultez nos modèles ou demandez un devis !`;
+    if(intent==="bye")return badge+`Au revoir 👋 Bonne journée !`;
+    if(intent==="price")return badge+`💰 <b>Tarifs 2025 :</b><br>• Compact 40m² → 135 M DA<br>• Classique 60m² → 180 M DA<br>• Mer 55m² → 269 M DA<br>• Familial 80m² → 315 M DA<br>• Luxe 100m² → 450 M DA<br>• Bureau Pro → 220 M DA`+renderChipM(["Voir modèle Compact","Budget 250","Demander un devis"]);
+    if(intent==="visit")return badge+`🏠 Pour organiser une visite, cliquez sur le modèle qui vous intéresse puis remplissez le formulaire de devis.`+renderChipM(["Demander un devis","Voir les modèles"]);
+    if(intent==="contact")return badge+`📞 Retrouvez nos coordonnées sur la <a href="index.html#contact" style="color:#d97706;font-weight:700">page d'accueil</a> ou via le formulaire de devis.`;
+    if(intent==="compare")return badge+`⚖️ <b>Comparatif :</b><br><b>Habitation</b> → Compact(135M), Classique(180M), Familial(315M)<br><b>Vacances</b> → Mer(269M), Luxe(450M)<br><b>Bureau</b> → Pro(220M)`+renderChipM(["Chalet famille","Chalet vacances","Bureau pro"]);
+    if(intent==="option")return badge+`🔧 Nos options incluent :<br>• Climatiseur 9000/12000 BTU<br>• TV 43 pouces<br>• Cuisine équipée (plaques, micro-ondes, réfrigérateur)<br>• Bloc sanitaire complet<br>• Barreaudage renforcé<br>• Fenêtres ouvrantes/coulissantes<br>Sélectionnez un modèle pour voir les options disponibles.`+renderChipM(["Voir Compact","Voir Classique","Demander un devis"]);
+    if(["recommend","habitation","vacation","bureau"].includes(intent)){
+        const effType=type||(intent==="habitation"?"habitation":intent==="vacation"?"vacances":intent==="bureau"?"bureau":null);
+        const results=recommendM({...entities,type:effType});
+        if(!results.length)return badge+`Aucun modèle trouvé. Essayez un budget plus large ou précisez l'usage.`+renderChipM(["Budget 300","Tous modèles"]);
+        let intro=badge;
+        if(effType&&budget)intro+=`🎯 Modèles <b>${effType}</b> pour <b>${budget}M DA</b> :<br>`;
+        else if(effType)intro+=`🏡 Modèles <b>${effType}</b> :<br>`;
+        else if(budget)intro+=`💰 Dans votre budget <b>${budget}M DA</b> :<br>`;
+        else intro+=`Notre sélection :<br>`;
+        return intro+results.map(modelCard).join("")+renderChipM(["Demander un devis","Voir tous les modèles","Planifier une visite"]);
+    }
+    return badge+`Je peux vous aider à choisir parmi nos modèles.<br>Précisez votre <b>budget</b> ou votre <b>usage</b>.`+renderChipM(["Budget 200","Chalet vacances","Chalet famille","Bureau pro"]);
+}
+
+async function askAIM(message){
+    try{
+        const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+            model:"claude-sonnet-4-20250514",max_tokens:350,
+            system:"Tu es l'assistant commercial de Chalet Mobile, entreprise algérienne. Modèles: Compact 40m²(135M DA), Classique 60m²(180M DA), Mer 55m²(269M DA), Familial 80m²(315M DA), Luxe 100m²(450M DA), Bureau 50m²(220M DA). Réponds en français ou arabe. Max 3 phrases.",
+            messages:[...chHistory.slice(-4).map(m=>({role:m.role,content:m.content})),{role:"user",content:message}]
+        })});
+        if(!res.ok)return null;
+        const data=await res.json();return data.content?.[0]?.text||null;
+    }catch(e){return null;}
+}
+
+async function chatM(customText=null){
+    const text=(customText||chatInputM.value).trim();if(!text)return;
+    addMsgM(text,"user",false);
+    chHistory.push({role:"user",content:text});
+    chatInputM.value="";addTypingM();
+    await new Promise(r=>setTimeout(r,300));
+    const{intent,conf}=classifyM(text);
+    const rawE=extractM(text);
+    const entities=mergeChCtx(rawE);
+    updateChCtx(entities);
+    if(conf>=0.22&&intent!=="unknown"){
+        removeTypingM();
+        const reply=buildRespM(intent,entities,conf);
+        addMsgM(reply,"bot",true);
+        chHistory.push({role:"assistant",content:reply.replace(/<[^>]*>/g," ")});
+        return;
+    }
+    removeTypingM();addTypingM();
+    const aiReply=await askAIM(text);
+    removeTypingM();
+    if(aiReply&&aiReply.trim()){
+        addMsgM(nlpBadgeM("ia-gen",1.0)+aiReply,"bot",true);
+        chHistory.push({role:"assistant",content:aiReply});
+        return;
+    }
+    const fallback=buildRespM("unknown",entities,0);
+    addMsgM(fallback,"bot",true);
+    chHistory.push({role:"assistant",content:fallback.replace(/<[^>]*>/g," ")});
+}
+
+// Wire up button + Enter
+document.getElementById("sendBtn").onclick=()=>chatM();
+chatInputM.addEventListener("keypress",e=>{if(e.key==="Enter")chatM();});
+
+// Toggle chatbot window
+const cbBtn=document.getElementById("chatbotButton");
+const cbWin=document.getElementById("chatbotWindow");
+const cbClose=document.querySelector("#chatHeader button, #chatClose");
+if(cbBtn)cbBtn.addEventListener("click",()=>{cbWin.style.display=cbWin.style.display==="flex"?"none":"flex";});
+if(cbClose)cbClose.addEventListener("click",()=>{cbWin.style.display="none";});
+
+// Welcome message
+window.addEventListener("load",()=>{
+    addMsgM("Bonjour 👋 Je suis l'assistant <b>Chalet Mobile IA</b>.<br>Consultez nos modèles ci-dessus ou posez-moi votre question !"+"<br>"+renderChipM(["Budget 200 millions","Chalet pour famille","Modèles vacances","Comparer les prix"]),"bot",true);
+});
+
+</script>
+
+
+<script>
+// Smart nav — affiche nom + déconnexion si connecté
+(function(){
+  var tok=localStorage.getItem('cm_token')||sessionStorage.getItem('cm_token');
+  var user=null;try{user=JSON.parse(localStorage.getItem('cm_user')||sessionStorage.getItem('cm_user'));}catch(e){}
+  if(!tok||!user) return;
+  document.addEventListener('DOMContentLoaded',function(){
+    // Hide login links, show user badge + logout
+    var loginLinks=document.querySelectorAll('a[href="login.html"]');
+    loginLinks.forEach(function(link){
+      link.style.display='none';
+      var wrap=document.createElement('div');
+      wrap.style.cssText='display:flex;align-items:center;gap:8px';
+      var dest=user.role==='admin'?'ADMIN-dashboard.html':user.role==='agent'?'AGENT.html':'index.html';
+      wrap.innerHTML='<a href="'+dest+'" style="display:flex;align-items:center;gap:6px;text-decoration:none;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:5px 10px">'
+        +'<div style="width:28px;height:28px;border-radius:50%;background:#facc15;color:#111;font-weight:900;font-size:12px;display:grid;place-items:center">'+((user.full_name||'?')[0].toUpperCase())+'</div>'
+        +'<span style="font-size:13px;font-weight:700;color:#111">'+((user.full_name||'').split(' ')[0])+'</span></a>'
+        +'<button onclick="localStorage.clear();sessionStorage.clear();location.reload()" style="background:#fee2e2;border:1px solid #fca5a5;color:#dc2626;padding:5px 10px;border-radius:8px;font-weight:700;font-size:11px;cursor:pointer;font-family:inherit">Déco.</button>';
+      link.parentNode.insertBefore(wrap, link.nextSibling);
+    });
+  });
+})();
+</script>
+</body>
+</html>
