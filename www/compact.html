@@ -536,43 +536,54 @@ color:#374151;
 margin-bottom:20px;
 }
 </style>
+<script src="js/auth.js"></script>
 </head>
 
-<body>
+<body style="padding-top:72px">
 
-<header class="bg-white shadow-sm">
-
-<div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-
-<!-- LOGO -->
-
-<div class="flex items-center gap-3">
-
-<img src="images/logo.png" width="42">
-
-<h1 class="text-xl font-semibold">
-
-<span class="text-black">Chalet</span>
-<span class="text-yellow-500">Mobile</span>
-
-</h1>
-
-</div>
-
-
-<!-- MENU -->
-
-    <nav class="hidden md:flex items-center gap-8 text-gray-600 font-medium">
-      <a href="index.html" class="hover:text-yellow-500 transition">Accueil</a>
-      <a href="chalet-m1-duo-final.html" class="hover:text-yellow-500 transition">Modèles</a>
-      <a href="index.html#contactForm" class="hover:text-yellow-500 transition">Contact</a>
-      <a href="login.html" class="hover:text-yellow-500 transition">Connexion</a>
-      <a href="simulate-quote.html" class="bg-yellow-400 hover:bg-yellow-500 text-black px-5 py-2 rounded-full font-semibold transition">Demander un devis</a>
-    </nav>
-
-</div>
-
+<header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <img src="images/logo.png" alt="Logo Chalet Mobile" class="h-10" onerror="this.style.display='none'">
+            <span class="text-2xl font-bold text-black">Chalet <span class="text-primary">Mobile</span></span>
+        </div>
+        <nav class="hidden md:flex gap-8 text-sm font-medium">
+            <a href="index.html" class="hover:text-primary transition">Accueil</a>
+            <a href="chalet-m1-duo-final.html" class="text-primary font-bold">Modèles</a>
+            <a href="index.html#contactForm" class="hover:text-primary transition">Contact</a>
+        </nav>
+        <div class="hidden md:flex items-center gap-3">
+            <!-- Auth: shown when logged in -->
+            <div id="navUser" style="display:none" class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-primary text-white font-bold text-sm flex items-center justify-center" id="navInitial">?</div>
+                <span class="text-sm font-semibold text-gray-800" id="navName"></span>
+                <button onclick="Auth.logout()" class="text-xs bg-red-50 border border-red-200 text-red-600 px-3 py-1 rounded-full font-bold hover:bg-red-100 transition cursor-pointer">Déco.</button>
+            </div>
+            <!-- Auth: shown when logged out -->
+            <a id="navLogin" href="login.html" class="text-sm font-medium text-gray-600 hover:text-primary transition">Connexion</a>
+            <a href="simulate-quote.html" class="bg-primary text-white px-5 py-2 rounded-full text-sm font-semibold hover:scale-105 transition">Demander un devis</a>
+        </div>
+        <button id="menuBtn" class="md:hidden text-xl border-0 bg-transparent cursor-pointer">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-white shadow border-t">
+        <nav class="flex flex-col gap-4 px-6 py-5 text-sm font-medium">
+            <a href="index.html">Accueil</a>
+            <a href="chalet-m1-duo-final.html" class="text-primary font-bold">Modèles</a>
+            <a href="index.html#contactForm">Contact</a>
+            <div id="navUserMobile" style="display:none" class="flex items-center gap-2 py-1">
+                <div class="w-7 h-7 rounded-full bg-primary text-white font-bold text-xs flex items-center justify-center" id="navInitialMobile">?</div>
+                <span class="text-sm font-semibold" id="navNameMobile"></span>
+                <button onclick="Auth.logout()" class="text-xs bg-red-50 border border-red-200 text-red-600 px-3 py-1 rounded-full font-bold">Déco.</button>
+            </div>
+            <a id="navLoginMobile" href="login.html">Connexion</a>
+            <a href="simulate-quote.html" class="bg-primary text-white text-center py-2 rounded-full font-semibold">Demander un devis</a>
+        </nav>
+    </div>
 </header>
+
+
 
 
 <div style="width:100%;height:380px;overflow:hidden">
@@ -919,23 +930,13 @@ Points Forts du Modèle
 </section>
 
 <section class="cta">
-
-<h2>Prêt à concrétiser votre projet ?</h2>
-
-<p>Contactez-nous dès aujourd'hui pour obtenir un devis personnalisé et gratuit</p>
-
-<div class="cta-buttons">
-
-<div class="btn btn-black">Appeler maintenant</div>
-
-<div class="btn btn-white">Envoyer un email</div>
-
-<div class="btn btn-gold">
-    <a href="xx.html">
-Voir tous les modèles</div>
-
-</div>
-
+  <h2>Petit budget, grand confort</h2>
+  <p>Le chalet compact idéal pour démarrer votre projet</p>
+  <div class="cta-buttons">
+    <a href="tel:+213000000000" class="btn btn-white">📞 Appeler maintenant</a>
+    <a href="simulate-quote.html" class="btn btn-gold">⚡ Demander un devis</a>
+    <a href="chalet-m1-duo-final.html" class="btn btn-black">Voir tous les modèles</a>
+  </div>
 </section>
 
 <script>
@@ -945,7 +946,7 @@ lucide.createIcons();
 <script>
 // Smart nav — affiche nom + déconnexion si connecté
 (function(){
-  var tok=localStorage.getItem('cm_token')||sessionStorage.getItem('cm_token');
+  const tok = Auth.getToken();
   var user=null;try{user=JSON.parse(localStorage.getItem('cm_user')||sessionStorage.getItem('cm_user'));}catch(e){}
   if(!tok||!user) return;
   document.addEventListener('DOMContentLoaded',function(){
@@ -959,11 +960,12 @@ lucide.createIcons();
       wrap.innerHTML='<a href="'+dest+'" style="display:flex;align-items:center;gap:6px;text-decoration:none;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:5px 10px">'
         +'<div style="width:28px;height:28px;border-radius:50%;background:#facc15;color:#111;font-weight:900;font-size:12px;display:grid;place-items:center">'+((user.full_name||'?')[0].toUpperCase())+'</div>'
         +'<span style="font-size:13px;font-weight:700;color:#111">'+((user.full_name||'').split(' ')[0])+'</span></a>'
-        +'<button onclick="localStorage.clear();sessionStorage.clear();location.reload()" style="background:#fee2e2;border:1px solid #fca5a5;color:#dc2626;padding:5px 10px;border-radius:8px;font-weight:700;font-size:11px;cursor:pointer;font-family:inherit">Déco.</button>';
+        +'<button onclick="doLogout()" style="background:#fee2e2;border:1px solid #fca5a5;color:#dc2626;padding:5px 10px;border-radius:8px;font-weight:700;font-size:11px;cursor:pointer;font-family:inherit">Déco.</button>';
       link.parentNode.insertBefore(wrap, link.nextSibling);
     });
   });
 })();
 </script>
+<script src="js/chatbot.js"></script>
 </body>
 </html>

@@ -89,6 +89,7 @@ background:#fbbf24;
 
 </style>
 
+<script src="js/auth.js"></script>
 </head>
 
 
@@ -849,7 +850,7 @@ window.addEventListener("load",()=>{
 <script>
 // Smart nav — affiche nom + déconnexion si connecté
 (function(){
-  var tok=localStorage.getItem('cm_token')||sessionStorage.getItem('cm_token');
+  const tok = Auth.getToken();
   var user=null;try{user=JSON.parse(localStorage.getItem('cm_user')||sessionStorage.getItem('cm_user'));}catch(e){}
   if(!tok||!user) return;
   document.addEventListener('DOMContentLoaded',function(){
@@ -863,11 +864,12 @@ window.addEventListener("load",()=>{
       wrap.innerHTML='<a href="'+dest+'" style="display:flex;align-items:center;gap:6px;text-decoration:none;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:5px 10px">'
         +'<div style="width:28px;height:28px;border-radius:50%;background:#facc15;color:#111;font-weight:900;font-size:12px;display:grid;place-items:center">'+((user.full_name||'?')[0].toUpperCase())+'</div>'
         +'<span style="font-size:13px;font-weight:700;color:#111">'+((user.full_name||'').split(' ')[0])+'</span></a>'
-        +'<button onclick="localStorage.clear();sessionStorage.clear();location.reload()" style="background:#fee2e2;border:1px solid #fca5a5;color:#dc2626;padding:5px 10px;border-radius:8px;font-weight:700;font-size:11px;cursor:pointer;font-family:inherit">Déco.</button>';
+        +'<button onclick="doLogout()" style="background:#fee2e2;border:1px solid #fca5a5;color:#dc2626;padding:5px 10px;border-radius:8px;font-weight:700;font-size:11px;cursor:pointer;font-family:inherit">Déco.</button>';
       link.parentNode.insertBefore(wrap, link.nextSibling);
     });
   });
 })();
 </script>
+<script src="js/chatbot.js"></script>
 </body>
 </html>

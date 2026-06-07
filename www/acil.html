@@ -91,29 +91,80 @@
     @media (max-width: 1100px){ .smart-grid{ grid-template-columns:1fr; } }
     @media (max-width: 768px){ .smart-controls{ grid-template-columns:1fr; } .option-card{ flex-direction:column; align-items:flex-start; } .option-right{ width:100%; justify-content:space-between; } .option-card.recommended::after{ right:18px; top:14px; } }
   </style>
+<script src="js/auth.js"></script>
 </head>
-<body class="font-sans text-gray-800">
-<header class="bg-white shadow fixed w-full z-50">
-  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center gap-4">
-    <div class="flex items-center gap-3">
-      <img src="images/logo.png" class="w-12 h-12 rounded-lg object-cover" alt="Logo Chalet Mobile" onerror="this.style.display='none'">
-      <a href="index.html" class="text-2xl font-extrabold text-gray-900 no-underline">Chalet <span class="text-yellow-500">Mobile</span></a>
+<body class="font-sans text-gray-800" style="padding-top:72px">
+<header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <img src="images/logo.png" alt="Logo Chalet Mobile" class="h-10" onerror="this.style.display='none'">
+            <span class="text-2xl font-bold text-black">Chalet <span class="text-primary">Mobile</span></span>
+        </div>
+        <nav class="hidden md:flex gap-8 text-sm font-medium">
+            <a href="index.html" class="hover:text-primary transition">Accueil</a>
+            <a href="chalet-m1-duo-final.html" class="text-primary font-bold">Modèles</a>
+            <a href="index.html#contactForm" class="hover:text-primary transition">Contact</a>
+        </nav>
+        <div class="hidden md:flex items-center gap-3">
+            <div id="navUser" style="display:none" class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-primary text-white font-bold text-sm flex items-center justify-center" id="navInitial">?</div>
+                <span class="text-sm font-semibold text-gray-800" id="navName"></span>
+                <button onclick="Auth.logout()" class="text-xs bg-red-50 border border-red-200 text-red-600 px-3 py-1 rounded-full font-bold hover:bg-red-100 transition cursor-pointer">Déco.</button>
+            </div>
+            <a id="navLogin" href="login.html" class="text-sm font-medium text-gray-600 hover:text-primary transition">Connexion</a>
+            <a href="simulate-quote.html" class="bg-primary text-white px-5 py-2 rounded-full text-sm font-semibold hover:scale-105 transition">Demander un devis</a>
+        </div>
+        <button id="menuBtn" class="md:hidden text-xl border-0 bg-transparent cursor-pointer">
+            <i class="fa-solid fa-bars"></i>
+        </button>
     </div>
-    <div class="flex items-center gap-3">
-      <a href="index.html" class="text-gray-600 hover:text-yellow-600 font-semibold text-sm transition">🏠 Accueil</a>
-      <div id="acilNavUser" class="hidden items-center gap-2">
-        <div id="acilAvatar" class="w-9 h-9 rounded-full bg-yellow-400 flex items-center justify-center font-bold text-sm text-gray-900">?</div>
-        <span id="acilName" class="font-bold text-sm text-gray-900"></span>
-        <button onclick="localStorage.clear();sessionStorage.clear();window.location.href='login.html'" class="bg-red-100 text-red-600 border border-red-200 px-3 py-1.5 rounded-lg font-bold text-xs cursor-pointer">Déconnexion</button>
-      </div>
-      <a id="acilLoginBtn" href="login.html" class="bg-yellow-500 text-white px-5 py-2.5 rounded-full font-bold hover:bg-yellow-400 transition text-sm">Connexion</a>
+    <div id="mobileMenu" class="hidden md:hidden bg-white shadow border-t">
+        <nav class="flex flex-col gap-4 px-6 py-5 text-sm font-medium">
+            <a href="index.html">Accueil</a>
+            <a href="chalet-m1-duo-final.html" class="text-primary font-bold">Modèles</a>
+            <a href="index.html#contactForm">Contact</a>
+            <div id="navUserMobile" style="display:none" class="flex items-center gap-2 py-1">
+                <div class="w-7 h-7 rounded-full bg-primary text-white font-bold text-xs flex items-center justify-center" id="navInitialMobile">?</div>
+                <span class="text-sm font-semibold" id="navNameMobile"></span>
+                <button onclick="Auth.logout()" class="text-xs bg-red-50 border border-red-200 text-red-600 px-3 py-1 rounded-full font-bold">Déco.</button>
+            </div>
+            <a id="navLoginMobile" href="login.html">Connexion</a>
+            <a href="simulate-quote.html" class="bg-primary text-white text-center py-2 rounded-full font-semibold">Demander un devis</a>
+        </nav>
     </div>
-  </div>
 </header>
+
 <script>
 (function(){
-  const tok=localStorage.getItem('cm_token')||sessionStorage.getItem('cm_token');
-  let user=null;try{user=JSON.parse(localStorage.getItem('cm_user')||sessionStorage.getItem('cm_user'));}catch(e){}
+  const user = Auth.getUser();
+  const loggedIn = Auth.isLoggedIn();
+  ['navUser','navLogin','navInitial','navName','navUserMobile','navLoginMobile','navInitialMobile','navNameMobile'].forEach(id=>{});
+  const $ = id => document.getElementById(id);
+  if(loggedIn && user){
+    if($('navUser')) $('navUser').style.display='flex';
+    if($('navLogin')) $('navLogin').style.display='none';
+    if($('navUserMobile')) $('navUserMobile').style.display='flex';
+    if($('navLoginMobile')) $('navLoginMobile').style.display='none';
+    const initial=(user.full_name||user.email||'?')[0].toUpperCase();
+    const name=(user.full_name||user.email||'').split(' ')[0];
+    if($('navInitial')) $('navInitial').textContent=initial;
+    if($('navName')) $('navName').textContent=name;
+    if($('navInitialMobile')) $('navInitialMobile').textContent=initial;
+    if($('navNameMobile')) $('navNameMobile').textContent=name;
+  }
+  const btn=$('menuBtn'), menu=$('mobileMenu');
+  if(btn&&menu) btn.addEventListener('click',()=>menu.classList.toggle('hidden'));
+  window.addEventListener('scroll',()=>{
+    const nav=$('navbar');
+    if(nav) nav.style.boxShadow=window.scrollY>10?'0 2px 20px rgba(0,0,0,.1)':'';
+  });
+})();
+</script>
+
+<script>
+(function(){
+  const tok = Auth.getToken();
+  const user = Auth.getUser();
   if(tok&&user){
     document.addEventListener('DOMContentLoaded',function(){
       const nu=document.getElementById('acilNavUser');
@@ -800,5 +851,6 @@ function validateAndGeneratePremiumPDF(){
 updateTotal();
 initMap();
 </script>
+<script src="js/chatbot.js"></script>
 </body>
 </html>

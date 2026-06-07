@@ -102,6 +102,7 @@ body {
     color: #facc15;
 }
 </style>
+<script src="js/auth.js"></script>
 </head>
 
 <body>
@@ -223,9 +224,22 @@ document.getElementById("registerForm").addEventListener("submit", async functio
         window.location.href = "login.html";
 
     } catch (error) {
-        alert("Erreur serveur");
+        // Fallback local
+        const email = document.getElementById('email')?.value.trim()||'';
+        const name  = document.getElementById('name')?.value.trim()||'';
+        const pw    = document.getElementById('password')?.value||'';
+        if(!email||!name||!pw){alert('Veuillez remplir tous les champs.');return;}
+        const users = JSON.parse(localStorage.getItem('cm_registered_users')||'[]');
+        if(users.find(u=>u.email===email)){alert('Email déjà utilisé.');return;}
+        const nu = {id:Date.now(),full_name:name,email,password_hash:btoa(pw),role:'client',created_at:new Date().toISOString()};
+        users.push(nu);
+        localStorage.setItem('cm_registered_users', JSON.stringify(users));
+        Auth.saveSession('local_'+Date.now(), nu, true);
+        alert('✅ Compte créé ! Bienvenue '+name);
+        Auth.redirectAfterLogin('client');
     }
 });
 </script>
+<script src="js/chatbot.js"></script>
 </body>
 </html>

@@ -50,6 +50,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#facc15!import
 .progress-fill{height:100%;border-radius:6px;transition:width .5s ease}
 
 </style>
+<script src="js/auth.js"></script>
 </head>
 <body>
 <div class="flex min-h-screen">
@@ -115,6 +116,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#facc15!import
       <button onclick="toggleSB()" class="lg:hidden w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center border-0 cursor-pointer">☰</button>
     </div>
     <div class="flex items-center gap-3">
+      <button id="agentRefreshBtn" onclick="agentRefresh(this)" title="Actualiser les données" style="width:40px;height:40px;border-radius:12px;background:#f9fafb;border:1px solid #e5e7eb;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s" onmouseover="this.style.background='#f3f4f6'" onmouseout="this.style.background='#f9fafb'">
+        <i class="fa-solid fa-rotate-right refresh-icon" style="font-size:15px;color:#6b7280"></i>
+      </button>
       <div class="relative" style="position:relative">
         <button onclick="toggleNotifPanel()" style="position:relative;background:none;border:none;cursor:pointer;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#f9fafb;border:1px solid #e5e7eb;transition:.2s" onmouseover="this.style.background='#f3f4f6'" onmouseout="this.style.background='#f9fafb'">
           <i class="fa-solid fa-bell" style="font-size:17px;color:#6b7280"></i>
@@ -762,9 +766,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#facc15!import
 
 <script>
 const API='http://127.0.0.1:5000';
-const tok=localStorage.getItem('cm_token')||sessionStorage.getItem('cm_token');
-let user=null;
-try{user=JSON.parse(localStorage.getItem('cm_user')||sessionStorage.getItem('cm_user'));}catch(e){}
+const tok = Auth.getToken();
+const user = Auth.getUser();
 if(!tok||!user||!['admin','agent'].includes(user.role)){location.href='login.html';}
 
 // Set user info
@@ -817,6 +820,91 @@ async function apiFetch(path,opts={}){
 }
 
 let allQ=[],allC=[],curQ=null,curC=null;
+
+// ══════════════════════════════════════════════════════
+// CHARGEMENT IMMÉDIAT DES DONNÉES (synchrone, avant API)
+// ══════════════════════════════════════════════════════
+(function initDataImmediat(){
+  // 1. Injecter données démo si localStorage vide
+  var hasData = Object.keys(localStorage).some(function(k){ return k.startsWith('cm_my_quotes_'); });
+  if(!hasData){
+    var d = function(n){ var dt=new Date(); dt.setDate(dt.getDate()-n); return dt.toISOString(); };
+    var CL=[
+      {name:'Ahmed Benali',    email:'ahmed.benali@gmail.com',    phone:'0555 123 456'},
+      {name:'Sara Moussaoui',  email:'sara.m@hotmail.com',        phone:'0661 234 567'},
+      {name:'Karim Boukhadra', email:'k.boukhadra@gmail.com',     phone:'0770 345 678'},
+      {name:'Nadia Ferhat',    email:'nadia.ferhat@yahoo.fr',     phone:'0550 456 789'},
+      {name:'Youcef Mammeri',  email:'y.mammeri@outlook.com',     phone:'0666 567 890'},
+      {name:'Amina Cherif',    email:'amina.c@gmail.com',         phone:'0770 678 901'},
+      {name:'Omar Bensaid',    email:'o.bensaid@gmail.com',       phone:'0555 789 012'},
+      {name:'Leila Rahmani',   email:'l.rahmani@hotmail.com',     phone:'0661 890 123'},
+      {name:'Djamel Hadj',     email:'djamel.h@gmail.com',        phone:'0550 901 234'},
+      {name:'Fatima Zerrouki', email:'fatima.z@yahoo.fr',         phone:'0770 012 345'},
+      {name:'Sofiane Ait',     email:'sofiane.ait@gmail.com',     phone:'0666 123 456'},
+      {name:'Rania Bouzidi',   email:'rania.b@gmail.com',         phone:'0555 234 567'},
+    ];
+    var MOD=['Chalet Compact','Chalet Classique','Chalet Bord de Mer','Chalet Familial','Chalet Luxe','Bureau Modulaire Pro'];
+    var WIL=['Alger','Oran','Blida','Constantine','Annaba','Setif','Batna','Tizi Ouzou','Bejaia','Medea','Mostaganem','Skikda'];
+    var ST=['Nouveau','Nouveau','Nouveau','Contacte','En attente','Visite programmee','En construction','Ferme','Ferme','Nouveau','Contacte','Nouveau'];
+    var PX=[135,180,269,315,450,220,135,180,269,315,450,220];
+    var notifs=[];
+    CL.forEach(function(cl,i){
+      var prix=PX[i]*1000000; var id=1700000000000+(i*86400000); var st=ST[i]; var created=d(i*4+1);
+      var q={id:id,client_name:cl.name,email:cl.email,phone:cl.phone,wilaya:WIL[i],model:MOD[i%MOD.length],chalet_type:'mobile',status:st,total_price:prix,source:i<5?'chatbot':'direct',created_at:created};
+      try{var k='cm_my_quotes_'+cl.email;var ex=JSON.parse(localStorage.getItem(k)||'[]');ex.push(q);localStorage.setItem(k,JSON.stringify(ex));}catch(e){}
+      if(['En attente','Visite programmee','En construction','Ferme'].includes(st)){
+        var ex2={status:st,facture_finale:prix};
+        if(st==='Ferme'){ex2.construction_progress=100;ex2.paiement_complet=true;ex2.facture_validee=true;ex2.versements=[{montant:Math.round(prix*.3),date:'2026-04-01',note:'Virement CCP'},{montant:Math.round(prix*.4),date:'2026-04-20',note:'Virement BADR'},{montant:Math.round(prix*.3),date:'2026-05-10',note:'Cheque'}];}
+        else if(st==='En construction'){ex2.construction_progress=65;}
+        try{localStorage.setItem('cm_q_extra_'+id,JSON.stringify(ex2));}catch(e){}
+      }
+      notifs.push({type:'new_quote',id:id,dv:'DV-'+String(id).slice(-4).padStart(4,'0'),client:cl.name,email:cl.email,model:MOD[i%MOD.length],wilaya:WIL[i],source:q.source,date:created,read:i>4});
+    });
+    var contacts=[
+      {id:Date.now()+1,name:'Riad Khelifi',email:'riad@gmail.com',phone:'0555 111 222',subject:'Renseignements',message:'Informations sur le Chalet Familial.',source:'formulaire',status:'non_lu',created_at:d(2)},
+      {id:Date.now()+2,name:'Meriem Boudali',email:'meriem@hotmail.com',phone:'0661 333 444',subject:'Visite',message:'Je veux visiter le showroom.',source:'chatbot',status:'non_lu',created_at:d(4)},
+      {id:Date.now()+3,name:'Tarek Hamdani',email:'tarek@yahoo.fr',phone:'0770 555 666',subject:'Financement',message:'Facilites de paiement ?',source:'formulaire',status:'lu',created_at:d(8)},
+    ];
+    try{localStorage.setItem('cm_contacts',JSON.stringify(contacts));}catch(e){}
+    try{localStorage.setItem('cm_agent_notifs',JSON.stringify(notifs));}catch(e){}
+    console.log('[ChaletMobile] Donnees demo initialisees');
+  }
+
+  // 2. Charger IMMÉDIATEMENT depuis localStorage dans allQ/allC
+  var qmap={};
+  Object.keys(localStorage).filter(function(k){return k.startsWith('cm_my_quotes_');}).forEach(function(k){
+    try{JSON.parse(localStorage.getItem(k)||'[]').forEach(function(q){if(q&&q.id)qmap[q.id]=q;});}catch(e){}
+  });
+  try{
+    JSON.parse(localStorage.getItem('cm_agent_notifs')||'[]')
+      .filter(function(n){return n.type==='new_quote'&&n.id&&!qmap[n.id];})
+      .forEach(function(n){qmap[n.id]={id:n.id,client_name:n.client||'—',email:n.email||'',phone:'—',wilaya:n.wilaya||'—',model:n.model||'—',status:'Nouveau',total_price:0,created_at:n.date||new Date().toISOString()};});
+  }catch(e){}
+  Object.keys(localStorage).filter(function(k){return k.startsWith('cm_q_extra_');}).forEach(function(k){
+    try{var id=parseInt(k.replace('cm_q_extra_',''));var ex=JSON.parse(localStorage.getItem(k)||'{}');if(qmap[id])qmap[id]=Object.assign({},qmap[id],ex);}catch(e){}
+  });
+  allQ=Object.values(qmap).filter(function(q){return q&&q.id;}).sort(function(a,b){return new Date(b.created_at||0)-new Date(a.created_at||0);});
+  try{allC=JSON.parse(localStorage.getItem('cm_contacts')||'[]');}catch(e){allC=[];}
+
+  // 3. Mettre à jour les KPIs IMMÉDIATEMENT (avant tout appel réseau)
+  var n=allQ.length;
+  var nv=allQ.filter(function(q){return (q.status||'Nouveau')==='Nouveau';}).length;
+  var nc=allQ.filter(function(q){return q.status==='Contacte';}).length;
+  var nvis=allQ.filter(function(q){return q.status==='Visite programmee';}).length;
+  var nf=allQ.filter(function(q){return ['Ferme','Paye','Livre'].includes(q.status||'');}).length;
+  var unread=allC.filter(function(c){return !c.status||c.status==='non_lu';}).length;
+
+  // Mettre à jour les éléments directement (sans attendre DOMContentLoaded car le script est après le DOM)
+  function setTxt(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
+  setTxt('ov-total',n); setTxt('ov-traiter',nv); setTxt('ov-visites',nvis);
+  setTxt('ag-total',n); setTxt('ag-new',nv); setTxt('ag-vis',nvis);
+  setTxt('kpi-total',n); setTxt('kpi-cont',nc); setTxt('kpi-vis',nvis); setTxt('kpi-ferme',nf);
+  setTxt('objCount',nf);
+  var ob=document.getElementById('objBar');
+  if(ob)ob.style.width=Math.min(100,Math.round(nf/Math.max(n,12)*100))+'%';
+
+  console.log('[ChaletMobile] Init immédiate: '+n+' devis, '+nv+' nouveaux, '+nc+' contactés');
+})();
 
 // ══ SUIVI COMMANDES PROFESSIONNEL ══
 const SUIVI_STAGES=[
@@ -1084,45 +1172,112 @@ async function sendIntMsg(){
 document.getElementById('intInput')?.addEventListener('keypress',e=>{if(e.key==='Enter')sendIntMsg();});
 
 async function loadAll(){
+  // ── Recharger la vue active après chargement ──
+  function refreshActiveView(){
+    const v=document.querySelector('.view.active')?.id?.replace('v-','');
+    if(v==='suivi'){renderSuiviKanban();renderSuiviKPIs();}
+    else if(v==='commissions')renderCommissions();
+    else if(v==='stats')renderAgentStats();
+    else if(v==='quotes')renderQ(allQ);
+    else if(v==='visites')renderVisites();
+  }
+
+  // ── Fallback localStorage (sans Flask) ──
+  function fromLS(){
+    const qmap={};
+    // Source 1 : devis clients
+    Object.keys(localStorage).filter(k=>k.startsWith('cm_my_quotes_')).forEach(k=>{
+      try{JSON.parse(localStorage.getItem(k)||'[]').forEach(q=>{if(q&&q.id)qmap[q.id]=q;});}catch(e){}
+    });
+    // Source 2 : notifications agent (devis chatbot)
+    try{
+      JSON.parse(localStorage.getItem('cm_agent_notifs')||'[]')
+        .filter(n=>n.type==='new_quote'&&n.id&&!qmap[n.id])
+        .forEach(n=>{ qmap[n.id]={id:n.id,client_name:n.client||'—',email:n.email||'',phone:'—',wilaya:n.wilaya||'—',model:n.model||'—',chalet_type:'mobile',status:'Nouveau',total_price:0,source:n.source||'chatbot',created_at:n.date||new Date().toISOString()}; });
+    }catch(e){}
+    // Source 3 : extras statuts agent
+    Object.keys(localStorage).filter(k=>k.startsWith('cm_q_extra_')).forEach(k=>{
+      try{
+        const id=parseInt(k.replace('cm_q_extra_',''));
+        const ex=JSON.parse(localStorage.getItem(k)||'{}');
+        if(qmap[id])qmap[id]={...qmap[id],...ex};
+        else if(ex.status)qmap[id]={id,...ex};
+      }catch(e){}
+    });
+    allQ=Object.values(qmap).filter(q=>q&&q.id).sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+    try{allC=JSON.parse(localStorage.getItem('cm_contacts')||'[]');}catch(e){allC=[];}
+    const n=allQ.length;
+    const nv=allQ.filter(q=>(loadQExtra(q.id).status||q.status||'Nouveau')==='Nouveau').length;
+    const nc=allQ.filter(q=>(loadQExtra(q.id).status||q.status||'')==='Contacte').length;
+    const nvis=allQ.filter(q=>['Visite programmee'].includes(loadQExtra(q.id).status||q.status||'')).length;
+    const nf=allQ.filter(q=>['Ferme','Paye','Livre'].includes(loadQExtra(q.id).status||q.status||'')).length;
+    const unread=allC.filter(c=>!c.status||c.status==='non_lu').length;
+    updateOv({quotes:{total:n,nouveau:nv,contacte:nc,visite_demandee:nvis,ferme:nf},contacts:{non_lu:unread}});
+    renderNLPStats();renderWilayaStats();
+    refreshActiveView();
+  }
+
   try{
     const[qs,cs,st]=await Promise.all([
       apiFetch('/api/quotes'),apiFetch('/api/contact'),apiFetch('/api/auth/agent-stats')
     ]);
     allQ=qs.quotes||[];allC=cs.messages||[];
-    updateOv(st);renderNLPStats();renderWilayaStats();
+    // Merge localStorage extras (statuts mis à jour par l'agent)
+    Object.keys(localStorage).filter(k=>k.startsWith('cm_q_extra_')).forEach(k=>{
+      try{
+        const id=parseInt(k.replace('cm_q_extra_',''));
+        const ex=JSON.parse(localStorage.getItem(k)||'{}');
+        const i=allQ.findIndex(q=>q.id===id);
+        if(i>=0)allQ[i]={...allQ[i],...ex};
+      }catch(e){}
+    });
+    // Si API retourne 0 devis → compléter avec localStorage (démo)
+    if(allQ.length===0){
+      const qmap={};
+      Object.keys(localStorage).filter(k=>k.startsWith('cm_my_quotes_')).forEach(k=>{
+        try{JSON.parse(localStorage.getItem(k)||'[]').forEach(q=>{if(q&&q.id)qmap[q.id]=q;});}catch(e){}
+      });
+      try{JSON.parse(localStorage.getItem('cm_agent_notifs')||'[]').filter(n=>n.type==='new_quote'&&n.id&&!qmap[n.id]).forEach(n=>{qmap[n.id]={id:n.id,client_name:n.client||'—',email:n.email||'',phone:'—',wilaya:n.wilaya||'—',model:n.model||'—',status:'Nouveau',total_price:0,source:n.source||'chatbot',created_at:n.date||new Date().toISOString()};});}catch(e){}
+      const lsQ=Object.values(qmap).filter(q=>q&&q.id);
+      if(lsQ.length>0){allQ=lsQ;}
+    }
+    if(allC.length===0){
+      try{allC=JSON.parse(localStorage.getItem('cm_contacts')||'[]');}catch(e){}
+    }
+    // Calculer stats depuis allQ si API retourne 0
+    const eff=q=>q.status||'Nouveau';
+    const stFinal=allQ.length>0?{
+      quotes:{
+        total:allQ.length,
+        nouveau:allQ.filter(q=>eff(q)==='Nouveau').length,
+        contacte:allQ.filter(q=>eff(q)==='Contacte').length,
+        visite_demandee:allQ.filter(q=>['Visite programmee'].includes(eff(q))).length,
+        ferme:allQ.filter(q=>['Ferme','Paye','Livre'].includes(eff(q))).length,
+      },
+      contacts:{non_lu:allC.filter(c=>!c.status||c.status==='non_lu').length}
+    }:st;
+    updateOv(stFinal);renderNLPStats();renderWilayaStats();
+    refreshActiveView();
   }catch(e){
-    const msg=e.message.includes('fetch')?'Backend non accessible. Lancez LANCER.bat.':'Erreur : '+e.message;
-    toast(msg,'err');
+    fromLS();
   }
 }
+
+function _s(id,v){const e=document.getElementById(id);if(e)e.textContent=v;}
+function _badge(id,n){const e=document.getElementById(id);if(!e)return;if(n>0){e.textContent=n;e.classList.remove('hidden');}else e.classList.add('hidden');}
 
 function updateOv(st){
   const q=st.quotes||{};const c=st.contacts||{};
   const total=q.total||0,nouveau=q.nouveau||0,cont=q.contacte||0,vis=q.visite_demandee||0,ferme=q.ferme||0;
-  // Overview banner
-  document.getElementById('ov-total').textContent=total;
-  document.getElementById('ov-traiter').textContent=nouveau;
-  document.getElementById('ov-visites').textContent=vis;
-  // Sidebar
-  document.getElementById('ag-total').textContent=total;
-  document.getElementById('ag-new').textContent=nouveau;
-  document.getElementById('ag-vis').textContent=vis;
-  // KPIs
-  document.getElementById('kpi-total').textContent=total;
-  document.getElementById('kpi-cont').textContent=cont;
-  document.getElementById('kpi-vis').textContent=vis;
-  document.getElementById('kpi-ferme').textContent=ferme;
-  // Badges
-  const nbN=document.getElementById('nb-new'),nbV=document.getElementById('nb-vis'),nbM=document.getElementById('nb-msg'),notif=document.getElementById('notifBadge');
-  if(nouveau>0){nbN.textContent=nouveau;nbN.classList.remove('hidden');}else nbN.classList.add('hidden');
-  if(vis>0){nbV.textContent=vis;nbV.classList.remove('hidden');}else nbV.classList.add('hidden');
+  _s('ov-total',total);_s('ov-traiter',nouveau);_s('ov-visites',vis);
+  _s('ag-total',total);_s('ag-new',nouveau);_s('ag-vis',vis);
+  _s('kpi-total',total);_s('kpi-cont',cont);_s('kpi-vis',vis);_s('kpi-ferme',ferme);
+  _badge('nb-new',nouveau);_badge('nb-vis',vis);
   const unread=c.non_lu||0;
-  if(unread>0){nbM.textContent=unread;nbM.classList.remove('hidden');notif.textContent=unread;notif.classList.remove('hidden');}else{nbM.classList.add('hidden');notif.classList.add('hidden');}
-  // Objectif
-  const pct=Math.min(100,Math.round((ferme/12)*100));
-  document.getElementById('objBar').style.width=pct+'%';
-  document.getElementById('objCount').textContent=ferme;
-  // Recent quotes on overview
+  _badge('nb-msg',unread);_badge('notifBadge',unread);
+  const pct=Math.min(100,Math.round((ferme/Math.max(total,12))*100));
+  const ob=document.getElementById('objBar');if(ob)ob.style.width=pct+'%';
+  _s('objCount',ferme);
   renderOvQ();
 }
 
@@ -1744,7 +1899,243 @@ function agQuickMsg(text) {
 
 document.getElementById('ag-msgInput')?.addEventListener('keypress',e=>{if(e.key==='Enter')agSendMsg();});
 
-setInterval(loadAll,30000);
+
+// ══════════════════════════════════════════════
+// MES COMMISSIONS
+// ══════════════════════════════════════════════
+function renderCommissions(){
+  const RATE = 0.01;
+  const closed = allQ.filter(q=>['Ferme','Paye','Livre'].includes(q.status||''));
+  const brut = closed.reduce((s,q)=>s+(q.facture_finale||q.total_price||0),0);
+  const commTotal = Math.round(brut*RATE);
+  const pipeline = allQ.filter(q=>!['Ferme','Paye','Livre','Annule'].includes(q.status||'')).reduce((s,q)=>s+(q.total_price||0),0);
+  const commPipeline = Math.round(pipeline*RATE);
+  const commAvg = closed.length>0?Math.round(commTotal/closed.length):0;
+  const commEarned = Math.round(allQ.filter(q=>['Paye','Livre'].includes(q.status||'')).reduce((s,q)=>s+(q.facture_finale||q.total_price||0),0)*RATE);
+  const commPending = Math.round(allQ.filter(q=>q.status==='Ferme').reduce((s,q)=>s+(q.facture_finale||q.total_price||0),0)*RATE);
+
+  const byMonth={};
+  closed.forEach(q=>{
+    if(!q.created_at)return;
+    const key=new Date(q.created_at).toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+    byMonth[key]=(byMonth[key]||0)+Math.round((q.facture_finale||q.total_price||0)*RATE);
+  });
+  const bestMonth=Object.entries(byMonth).sort((a,b)=>b[1]-a[1])[0];
+  const monthsActive=Math.max(Object.keys(byMonth).length,1);
+  const annualObj=Math.round((commTotal/monthsActive)*12*1.3)||500000;
+  const objPct=Math.min(100,Math.round(commTotal/annualObj*100));
+
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  set('comm-total',fmtP(commTotal));
+  set('comm-count',closed.length);
+  set('comm-avg',fmtP(commAvg));
+  set('comm-pipeline',fmtP(commPipeline));
+  set('comm-earned',fmtP(commEarned));
+  set('comm-pending',fmtP(commPending));
+  set('comm-best-month',bestMonth?bestMonth[0]:'—');
+  set('comm-best-month-val',bestMonth?fmtP(bestMonth[1]):'Aucune vente');
+  set('comm-obj-pct',objPct+'%');
+  set('comm-obj',fmtP(annualObj));
+  set('comm-table-total',fmtP(commTotal));
+  const ob=document.getElementById('comm-obj-bar');if(ob)ob.style.width=objPct+'%';
+
+  const tb=document.getElementById('comm-tbody');
+  if(tb) tb.innerHTML=closed.sort((a,b)=>(b.facture_finale||b.total_price||0)-(a.facture_finale||a.total_price||0)).map((q,i)=>{
+    const price=q.facture_finale||q.total_price||0;
+    const comm=Math.round(price*RATE);
+    const paid=['Paye','Livre'].includes(q.status||'');
+    const badge=paid
+      ?'<span style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700">✅ Perçue</span>'
+      :'<span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700">⏳ À recevoir</span>';
+    return `<tr>
+      <td style="color:#9ca3af;font-size:12px">${i+1}</td>
+      <td style="font-weight:700">${esc(q.client_name||'—')}</td>
+      <td style="font-size:12px">${esc(q.model||q.chalet_type||'—')}</td>
+      <td>${esc(q.wilaya||'—')}</td>
+      <td style="font-weight:700;color:#d97706">${fmtP(price)}</td>
+      <td style="font-weight:900;color:#d97706;font-size:15px">+${fmtP(comm)}</td>
+      <td>${badge}</td>
+      <td style="font-size:12px;color:#6b7280">${fmtD(q.created_at)}</td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="8" style="text-align:center;color:#9ca3af;padding:20px">Aucun dossier fermé</td></tr>';
+}
+
+// ══════════════════════════════════════════════
+// MES STATISTIQUES
+// ══════════════════════════════════════════════
+const agCharts={};
+function renderAgentStats(){
+  const total=allQ.length;
+  const closed=allQ.filter(q=>['Ferme','Paye','Livre'].includes(q.status||''));
+  const visites=allQ.filter(q=>q.visite_confirmed||q.status==='Visite programmee');
+  const contacted=allQ.filter(q=>q.status&&q.status!=='Nouveau');
+  const convRate=total>0?(closed.length/total*100).toFixed(1):0;
+
+  document.getElementById('ag-stat-kpis').innerHTML=`
+    <div class="card p-5"><div class="text-xs text-gray-500 font-bold uppercase mb-2">Taux de conversion</div>
+      <div class="text-3xl font-black text-green-600">${convRate}%</div>
+      <div class="text-xs text-gray-400 mt-1">${closed.length} fermés / ${total} total</div></div>
+    <div class="card p-5"><div class="text-xs text-gray-500 font-bold uppercase mb-2">Taux de contact</div>
+      <div class="text-3xl font-black text-blue-600">${total>0?Math.round(contacted.length/total*100):0}%</div>
+      <div class="text-xs text-gray-400 mt-1">${contacted.length} contactés</div></div>
+    <div class="card p-5"><div class="text-xs text-gray-500 font-bold uppercase mb-2">Visites organisées</div>
+      <div class="text-3xl font-black text-purple-600">${visites.length}</div>
+      <div class="text-xs text-gray-400 mt-1">${total>0?Math.round(visites.length/total*100):0}% des dossiers</div></div>
+    <div class="card p-5"><div class="text-xs text-gray-500 font-bold uppercase mb-2">CA généré</div>
+      <div class="text-xl font-black text-yellow-600">${fmtP(closed.reduce((s,q)=>s+(q.facture_finale||q.total_price||0),0))}</div>
+      <div class="text-xs text-gray-400 mt-1">Dossiers fermés</div></div>`;
+
+  // Activity chart — 6 mois
+  const now=new Date();
+  const months=[],demandesData=[],fermeData=[];
+  for(let i=5;i>=0;i--){
+    const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+    months.push(d.toLocaleDateString('fr-FR',{month:'short',year:'2-digit'}));
+    demandesData.push(allQ.filter(q=>{if(!q.created_at)return false;const qd=new Date(q.created_at);return qd.getFullYear()===d.getFullYear()&&qd.getMonth()===d.getMonth();}).length);
+    fermeData.push(closed.filter(q=>{if(!q.created_at)return false;const qd=new Date(q.created_at);return qd.getFullYear()===d.getFullYear()&&qd.getMonth()===d.getMonth();}).length);
+  }
+  const ac=document.getElementById('ag-activity-chart');
+  if(ac){if(agCharts.activity)agCharts.activity.destroy();
+    agCharts.activity=new Chart(ac,{type:'bar',data:{labels:months,datasets:[
+      {label:'Demandes reçues',data:demandesData,backgroundColor:'rgba(250,204,21,.7)',borderRadius:5,borderWidth:0},
+      {label:'Dossiers fermés',data:fermeData,backgroundColor:'#22c55e',borderRadius:5,borderWidth:0}
+    ]},options:{plugins:{legend:{labels:{font:{size:11}}}},scales:{y:{beginAtZero:true,ticks:{precision:0}}},responsive:true}});
+  }
+
+  // Model chart
+  const byModel={};
+  closed.forEach(q=>{const m=q.model||q.chalet_type||'—';byModel[m]=(byModel[m]||0)+1;});
+  const mc=document.getElementById('ag-model-chart');
+  if(mc){if(agCharts.model)agCharts.model.destroy();
+    const entries=Object.entries(byModel).sort((a,b)=>b[1]-a[1]);
+    if(entries.length){
+      agCharts.model=new Chart(mc,{type:'doughnut',data:{labels:entries.map(([k])=>k),datasets:[{data:entries.map(([,v])=>v),backgroundColor:['#facc15','#3b82f6','#22c55e','#8b5cf6','#f87171'],borderWidth:2,borderColor:'#fff'}]},options:{plugins:{legend:{position:'bottom',labels:{font:{size:11}}}},cutout:'55%',responsive:true}});
+    } else {
+      mc.parentElement.innerHTML+='<div style="text-align:center;color:#9ca3af;padding:20px;font-size:13px">Aucune vente fermée</div>';
+    }
+  }
+
+  // Pipeline bars
+  const openQ=allQ.filter(q=>!['Ferme','Paye','Livre','Annule'].includes(q.status||''));
+  const stageMap={Nouveau:0,Contacte:1,'En attente':2,'Visite programmee':3};
+  const stageColors=['#3b82f6','#facc15','#f59e0b','#8b5cf6'];
+  const stageLabels=['Nouveau','Contacté','En attente','Visite prog.'];
+  const el=document.getElementById('ag-pipeline-bars');
+  if(el) el.innerHTML=openQ.length?openQ.slice(0,8).map(q=>{
+    const stage=stageMap[q.status]||0;
+    const pct=Math.round((stage/3)*100);
+    return `<div style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span style="font-size:12px;font-weight:700">DV-${String(q.id).padStart(4,'0')} · ${esc(q.client_name||'—')}</span>
+        <span style="font-size:11px;color:#6b7280">${esc(q.wilaya||'—')}</span>
+      </div>
+      <div style="height:8px;background:#e5e7eb;border-radius:6px;overflow:hidden">
+        <div style="height:100%;width:${pct}%;background:${stageColors[stage]};border-radius:6px;transition:.5s"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:#9ca3af;margin-top:2px">
+        <span>${stageLabels[stage]}</span><span>${fmtP(q.total_price)}</span>
+      </div>
+    </div>`;
+  }).join(''):'<div style="color:#9ca3af;text-align:center;padding:20px;font-size:13px">Aucun dossier en cours</div>';
+
+  // Objectives
+  const monthClosed=closed.filter(q=>{if(!q.created_at)return false;const d=new Date(q.created_at);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();}).length;
+  const objEl=document.getElementById('ag-objectives');
+  if(objEl) objEl.innerHTML=[
+    {label:'Dossiers fermés ce mois',val:monthClosed,target:3,color:'#facc15'},
+    {label:'Objectif annuel',val:closed.length,target:24,color:'#22c55e'},
+    {label:'Taux de conversion',val:parseFloat(convRate),target:25,color:'#3b82f6',suffix:'%'},
+    {label:'Visites confirmées',val:visites.length,target:10,color:'#8b5cf6'},
+  ].map(o=>`<div style="margin-bottom:16px">
+    <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:13px">
+      <span style="font-weight:700">${o.label}</span>
+      <span style="font-weight:900;color:${o.color}">${o.val}${o.suffix||''} / ${o.target}${o.suffix||''}</span>
+    </div>
+    <div style="height:10px;background:#e5e7eb;border-radius:6px;overflow:hidden">
+      <div style="height:100%;width:${Math.min(100,Math.round(o.val/o.target*100))}%;background:${o.color};border-radius:6px;transition:.8s"></div>
+    </div>
+  </div>`).join('');
+}
+
+window.agentRefresh = async function(btn){
+  if(btn)btn.disabled=true;
+  const icons=document.querySelectorAll('.refresh-icon');
+  if(!document.getElementById('agent-spin')){
+    const s=document.createElement('style');s.id='agent-spin';
+    s.textContent='@keyframes spin{to{transform:rotate(360deg)}}';
+    document.head.appendChild(s);
+  }
+  icons.forEach(i=>i.style.animation='spin 0.6s linear infinite');
+  await loadAll();
+  icons.forEach(i=>i.style.animation='');
+  if(btn)btn.disabled=false;
+  toast('Données actualisées ✅','ok');
+};
+
+// ── Données démo si localStorage vide ──────────────────────
+(function seedDemo(){
+  if(Object.keys(localStorage).some(k=>k.startsWith('cm_my_quotes_'))) return;
+  const d=n=>{const dt=new Date();dt.setDate(dt.getDate()-n);return dt.toISOString();};
+  const CL=[
+    {name:'Ahmed Benali',    email:'ahmed.benali@gmail.com',    phone:'0555 123 456'},
+    {name:'Sara Moussaoui',  email:'sara.m@hotmail.com',        phone:'0661 234 567'},
+    {name:'Karim Boukhadra', email:'k.boukhadra@gmail.com',     phone:'0770 345 678'},
+    {name:'Nadia Ferhat',    email:'nadia.ferhat@yahoo.fr',     phone:'0550 456 789'},
+    {name:'Youcef Mammeri',  email:'y.mammeri@outlook.com',     phone:'0666 567 890'},
+    {name:'Amina Cherif',    email:'amina.c@gmail.com',         phone:'0770 678 901'},
+    {name:'Omar Bensaid',    email:'o.bensaid@gmail.com',       phone:'0555 789 012'},
+    {name:'Leila Rahmani',   email:'l.rahmani@hotmail.com',     phone:'0661 890 123'},
+    {name:'Djamel Hadj',     email:'djamel.h@gmail.com',        phone:'0550 901 234'},
+    {name:'Fatima Zerrouki', email:'fatima.z@yahoo.fr',         phone:'0770 012 345'},
+    {name:'Sofiane Aït',     email:'sofiane.ait@gmail.com',     phone:'0666 123 456'},
+    {name:'Rania Bouzidi',   email:'rania.b@gmail.com',         phone:'0555 234 567'},
+  ];
+  const MOD=['Chalet Compact','Chalet Classique','Chalet Bord de Mer','Chalet Familial','Chalet Luxe','Bureau Modulaire Pro'];
+  const WIL=['Alger','Oran','Blida','Constantine','Annaba','Sétif','Batna','Tizi Ouzou','Béjaïa','Médéa','Mostaganem','Skikda'];
+  const ST =['Nouveau','Nouveau','Nouveau','Contacte','En attente','Visite programmee','En construction','Ferme','Ferme','Nouveau','Contacte','Nouveau'];
+  const PX =[135,180,269,315,450,220,135,180,269,315,450,220];
+  const notifs=[];
+  CL.forEach((cl,i)=>{
+    const prix=PX[i]*1000000,id=1700000000000+i*86400000,st=ST[i],created=d(i*4+1);
+    const q={id,client_name:cl.name,email:cl.email,phone:cl.phone,wilaya:WIL[i],model:MOD[i%MOD.length],chalet_type:'mobile',status:st,total_price:prix,source:i<5?'chatbot':'direct',created_at:created};
+    try{const k='cm_my_quotes_'+cl.email;const ex=JSON.parse(localStorage.getItem(k)||'[]');ex.push(q);localStorage.setItem(k,JSON.stringify(ex));}catch(e){}
+    if(['En attente','Visite programmee','En construction','Ferme'].includes(st)){
+      const ex={status:st,facture_finale:prix};
+      if(st==='Ferme'){ex.construction_progress=100;ex.paiement_complet=true;ex.facture_validee=true;ex.versements=[{montant:Math.round(prix*.3),date:'2026-04-01',note:'Virement CCP'},{montant:Math.round(prix*.4),date:'2026-04-20',note:'Virement BADR'},{montant:Math.round(prix*.3),date:'2026-05-10',note:'Chèque certifié'}];}
+      else if(st==='En construction'){ex.construction_progress=65;}
+      try{localStorage.setItem('cm_q_extra_'+id,JSON.stringify(ex));}catch(e){}
+    }
+    notifs.push({type:'new_quote',id,dv:'DV-'+String(id).slice(-4).padStart(4,'0'),client:cl.name,email:cl.email,model:MOD[i%MOD.length],wilaya:WIL[i],source:q.source,date:created,read:i>4});
+  });
+  const contacts=[
+    {id:Date.now()+1,name:'Riad Khelifi',email:'riad@gmail.com',phone:'0555 111 222',subject:'Renseignements',message:'Informations sur le Chalet Familial.',source:'formulaire',status:'non_lu',created_at:d(2)},
+    {id:Date.now()+2,name:'Meriem Boudali',email:'meriem@hotmail.com',phone:'0661 333 444',subject:'Visite showroom',message:'Je veux visiter votre showroom à Blida.',source:'chatbot',status:'non_lu',created_at:d(4)},
+    {id:Date.now()+3,name:'Tarek Hamdani',email:'tarek@yahoo.fr',phone:'0770 555 666',subject:'Financement',message:'Facilités de paiement disponibles ?',source:'formulaire',status:'lu',created_at:d(8)},
+  ];
+  try{localStorage.setItem('cm_contacts',JSON.stringify(contacts));}catch(e){}
+  try{localStorage.setItem('cm_agent_notifs',JSON.stringify(notifs));}catch(e){}
+  console.log('[ChaletMobile] Données démo OK: '+CL.length+' devis');
+})();
+
+// ── Sync temps réel ─────────────────────────────────────────
+(function initSync(){
+  try{
+    const bc=new BroadcastChannel('chalet_mobile_sync');
+    bc.onmessage=function(e){
+      if(!e.data)return;
+      if(['new_quote','quote_updated','new_message','agent_reply'].includes(e.data.type)){
+        loadAll();updateNotifBadge();if(notifPanelOpen)renderNotifPanel();
+      }
+    };
+  }catch(e){}
+  window.addEventListener('storage',function(e){
+    if(e.key&&(e.key.startsWith('cm_my_quotes_')||e.key.startsWith('cm_q_extra_')||e.key==='cm_contacts'||e.key==='cm_agent_notifs')){
+      setTimeout(loadAll,200);updateNotifBadge();
+    }
+  });
+})();
+
+setInterval(loadAll, 15000);
 loadAll();
 
 // ══ NOTIFICATIONS SYSTEM ══
@@ -1768,36 +2159,54 @@ document.addEventListener('click', function(e){
 });
 
 function renderNotifPanel(){
-  const notifs = JSON.parse(localStorage.getItem('cm_agent_notifs')||'[]');
-  const el = document.getElementById('notifList');
-  if(!el) return;
+  const notifs=JSON.parse(localStorage.getItem('cm_agent_notifs')||'[]');
+  const el=document.getElementById('notifList');if(!el)return;
   if(!notifs.length){
-    el.innerHTML = '<div style="padding:32px;text-align:center;color:#9ca3af"><div style="font-size:36px;margin-bottom:8px">🔔</div><div style="font-size:13px">Aucune notification</div></div>';
+    el.innerHTML='<div style="padding:28px;text-align:center;color:#9ca3af"><div style="font-size:32px;margin-bottom:8px">🔔</div><div style="font-size:13px;font-weight:600">Tout est à jour</div></div>';
     return;
   }
-  el.innerHTML = notifs.map((n,i) => {
-    const isCancel = n.type === 'cancel';
-    const isMod = n.type === 'modification';
-    const icon = isCancel ? '🚫' : isMod ? '✏️' : '📋';
-    const color = isCancel ? '#ef4444' : isMod ? '#f59e0b' : '#3b82f6';
-    const bg = isCancel ? '#fef2f2' : isMod ? '#fffbeb' : '#eff6ff';
-    const label = isCancel ? 'Annulé' : isMod ? 'Modifié' : 'Nouveau';
-    const date = n.date ? new Date(n.date).toLocaleString('fr-FR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}) : '';
-    return `<div style="padding:14px 18px;border-bottom:1px solid #f5f5f5;background:${n.read?'#fff':bg};display:flex;gap:12px;align-items:flex-start;cursor:pointer" onclick="markNotifRead(${i})">
-      <div style="width:36px;height:36px;border-radius:10px;background:${color}22;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">${icon}</div>
-      <div style="flex:1;min-width:0">
-        <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px">
-          <span style="font-weight:800;font-size:13px;color:#111">${n.dv}</span>
-          <span style="background:${color}22;color:${color};padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700">${label}</span>
-          ${!n.read?'<span style="width:7px;height:7px;background:#ef4444;border-radius:50%;display:inline-block;flex-shrink:0"></span>':''}
-        </div>
-        <div style="font-size:12px;color:#374151;font-weight:600">${n.client||'—'} · ${n.model||'—'} · ${n.wilaya||'—'}</div>
-        ${n.reason?`<div style="font-size:11px;color:#6b7280;margin-top:2px">Motif : ${n.reason}</div>`:''}
-        <div style="font-size:10px;color:#9ca3af;margin-top:3px">${date}</div>
-      </div>
-    </div>`;
+  el.innerHTML=notifs.map(function(n,i){
+    var isMsg=(n.type==='message');
+    var isCancel=(n.type==='cancel');
+    var isMod=(n.type==='modification');
+    var icon=isMsg?'💬':isCancel?'🚫':isMod?'✏️':'📋';
+    var color=isMsg?'#8b5cf6':isCancel?'#ef4444':isMod?'#f59e0b':'#3b82f6';
+    var bg=isMsg?'#f5f3ff':isCancel?'#fef2f2':isMod?'#fffbeb':'#eff6ff';
+    var label=isMsg?'Message':isCancel?'Annulé':isMod?'Modifié':'Nouveau';
+    var dvNum=n.dv||(n.id?'DV-'+String(n.id).slice(-4).padStart(4,'0'):'—');
+    var title=isMsg?('<b>💬 '+esc(n.client||'—')+'</b>'):('<b>'+esc(dvNum)+'</b>');
+    var detail=isMsg?(esc(n.sujet||'Sans sujet')):(esc(n.client||'—')+' · '+esc(n.model||'—')+' · '+esc(n.wilaya||'—'));
+    var excerpt=isMsg&&n.message?('<div style="font-size:11px;color:#6b7280;margin-top:2px">"'+esc((n.message||'').substring(0,55))+'"</div>'):'';
+    var date=n.date?new Date(n.date).toLocaleString('fr-FR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+    var unread=n.read?'':'<span style="width:6px;height:6px;background:#ef4444;border-radius:50%;display:inline-block;flex-shrink:0"></span>';
+    var replyBtn='<button onclick="replyFromNotif('+i+',event)" style="margin-top:6px;background:'+color+';color:#fff;border:none;padding:4px 11px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">✉️ Répondre</button>';
+    var viewBtn=isMsg?'':'<button onclick="goToQuoteFromNotif(event,'+i+')" style="margin-top:6px;margin-left:5px;background:#3b82f6;color:#fff;border:none;padding:4px 10px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">📋 Voir</button>';
+    var rowBg=n.read?'#fff':bg;
+    return '<div style="padding:12px 14px;border-bottom:1px solid #f5f5f5;background:'+rowBg+'" onclick="markNotifRead('+i+')">'+
+      '<div style="display:flex;gap:10px;align-items:flex-start">'+
+      '<div style="width:33px;height:33px;border-radius:9px;background:'+color+'22;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">'+icon+'</div>'+
+      '<div style="flex:1;min-width:0">'+
+      '<div style="display:flex;align-items:center;gap:5px;margin-bottom:2px">'+title+
+      '<span style="background:'+color+'22;color:'+color+';padding:1px 7px;border-radius:20px;font-size:10px;font-weight:700">'+label+'</span>'+unread+'</div>'+
+      '<div style="font-size:12px;color:#374151;font-weight:600">'+detail+'</div>'+excerpt+
+      (n.reason?'<div style="font-size:11px;color:#6b7280;margin-top:2px">Motif : '+esc(n.reason)+'</div>':'')+
+      '<div style="font-size:10px;color:#9ca3af;margin-top:2px">'+date+'</div>'+
+      '<div>'+replyBtn+viewBtn+'</div>'+
+      '</div></div></div>';
   }).join('');
 }
+
+function goToQuoteFromNotif(e,idx){
+  if(e)e.stopPropagation();
+  var notifs=JSON.parse(localStorage.getItem('cm_agent_notifs')||'[]');
+  var n=notifs[idx];if(!n)return;
+  var dvNum=n.dv||(n.id?'DV-'+String(n.id).slice(-4).padStart(4,'0'):'');
+  notifPanelOpen=false;
+  var panel=document.getElementById('notifPanel');if(panel)panel.style.display='none';
+  switchView('quotes');
+  setTimeout(function(){var s=document.getElementById('q-search');if(s){s.value=dvNum;s.dispatchEvent(new Event('input'));}},350);
+}
+
 
 function markNotifRead(idx){
   const notifs = JSON.parse(localStorage.getItem('cm_agent_notifs')||'[]');

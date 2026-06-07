@@ -93,6 +93,7 @@ body::before{
 .resend{text-align:center;font-size:13px;color:var(--sub);margin-bottom:14px}
 .resend button{background:none;border:none;color:var(--gold);font-weight:800;cursor:pointer;font-family:inherit;font-size:13px}
 </style>
+<script src="js/auth.js"></script>
 </head>
 <body>
 
@@ -249,33 +250,131 @@ function eye(id,btn){const el=document.getElementById(id);el.type=el.type==='pas
 function setT(t){acType=t;document.getElementById('tc-c').classList.toggle('on',t==='client');document.getElementById('tc-a').classList.toggle('on',t==='agent');}
 function al(id,msg,type){const e=document.getElementById(id);e.textContent=msg;e.className='al on '+type;}
 function clr(id){document.getElementById(id).className='al';}
-function save(token,user){const s=document.getElementById('rem')?.checked?localStorage:sessionStorage;s.setItem('cm_token',token);s.setItem('cm_user',JSON.stringify(user));}
-function go(role){const m={admin:'ADMIN-dashboard.html',agent:'AGENT.html',client:'index.html'};location.href=m[role]||'index.html';}
-async function post(path,body){const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return r.json();}
+function save(token,user){const remember=document.getElementById('rem')?.checked||true;Auth.saveSession(token,user,remember);}
+function go(role){Auth.redirectAfterLogin(role);}
+async function post(path,body){
+  const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const ct=r.headers.get('content-type')||'';
+  if(!ct.includes('application/json')){
+    // Flask pas lancé — retourne du HTML → lever une erreur propre
+    throw new Error('API indisponible — mode local activé');
+  }
+  const d=await r.json();
+  return d;
+}
 
 async function doLogin(){
   clr('al-l');
-  const email=document.getElementById('l-em').value.trim(),pw=document.getElementById('l-pw').value;
+  const email=document.getElementById('l-em').value.trim();
+  const pw=document.getElementById('l-pw').value;
   if(!email||!pw){al('al-l','Remplissez tous les champs.','err');return;}
   const btn=document.getElementById('b-l');btn.disabled=true;btn.textContent='Connexion…';
-  try{const d=await post('/api/auth/login',{email,password:pw});if(!d.success)throw new Error(d.message);save(d.access_token,d.user);go(d.user.role);}
-  catch(e){al('al-l',e.message,'err');}
-  finally{btn.disabled=false;btn.textContent='Se connecter';}
+
+  // ── Comptes hardcodés pour démo soutenance (toujours disponibles) ──
+  const HARDCODED = {
+    'admin@chaletmobile.dz': {role:'admin',  full_name:'Administrateur',      password:'Admin123!'},
+    'agent@chaletmobile.dz': {role:'agent',  full_name:'Agent Commercial',    password:'Agent123!'},
+    'demo1234':              {role:'admin',  full_name:'Administrateur Demo',  password:'demo1234'},
+  };
+  // Vérifier les comptes hardcodés en priorité
+  const hc = HARDCODED[email];
+  if(hc && pw === hc.password){
+    save('demo_'+Date.now(), {...hc, email});
+    go(hc.role);
+    return;
+  }
+
+  // ── Essayer l'API Flask ──────────────────────────────────────
+  try{
+    const d = await post('/api/auth/login', {email, password:pw});
+    if(!d.success) throw new Error(d.message||'Identifiants incorrects');
+    save(d.access_token, d.user);
+    go(d.user.role);
+    return;
+  }catch(apiErr){
+    // API indisponible ou identifiants incorrects via API
+    // → essayer en local
+  }
+
+  // ── Fallback localStorage ────────────────────────────────────
+  const users = JSON.parse(localStorage.getItem('cm_registered_users')||'[]');
+  const u = users.find(u => u.email === email);
+  if(u){
+    let match = false;
+    // Mot de passe stocké en btoa()
+    try{ match = (atob(u.password_hash||'') === pw); }catch(e){}
+    // Ou en clair (anciens comptes)
+    if(!match) match = (u.password_hash === pw);
+    if(match){
+      if((u.role==='pending_agent')||(u.role==='agent'&&u.account_status==='pending')){
+        al('al-l',"⏳ Votre compte agent est en attente de validation par l'administrateur.",'info');
+        btn.disabled=false;btn.textContent='Se connecter';return;
+      }
+      save('local_'+Date.now(), u);
+      go(u.role||'client');
+      return;
+    }
+  }
+
+  // ── Rien ne correspond ───────────────────────────────────────
+  al('al-l','❌ Identifiants incorrects. Vérifiez votre email et mot de passe.','err');
+  btn.disabled=false;btn.textContent='Se connecter';
 }
 
 async function doRegister(){
   clr('al-r');
-  const name=document.getElementById('r-nm').value.trim(),email=document.getElementById('r-em').value.trim(),
-        phone=document.getElementById('r-ph').value.trim(),pw=document.getElementById('r-pw').value;
+  const name=document.getElementById('r-nm').value.trim(),
+        email=document.getElementById('r-em').value.trim(),
+        phone=document.getElementById('r-ph').value.trim(),
+        pw=document.getElementById('r-pw').value;
+
   if(!name||!email||!pw){al('al-r','Remplissez tous les champs obligatoires.','err');return;}
   if(pw.length<6){al('al-r','Mot de passe trop court (6 car. min.).','err');return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){al('al-r','Adresse email invalide.','err');return;}
+
   const btn=document.getElementById('b-r');btn.disabled=true;btn.textContent='Création…';
+
+  // ── Sauvegarder localement (toujours) ──────────────────────
+  function saveLocally(){
+    const users=JSON.parse(localStorage.getItem('cm_registered_users')||'[]');
+    if(users.find(u=>u.email===email)){
+      al('al-r','Cet email est déjà utilisé.','err');
+      btn.disabled=false;btn.textContent='Créer mon compte';return false;
+    }
+    const newUser={
+      id:Date.now(),full_name:name,email,phone:phone||'',
+      role:acType==='agent'?'agent':'client',
+      account_status:acType==='agent'?'pending':'approved',
+      password_hash:btoa(pw),
+      created_at:new Date().toISOString()
+    };
+    users.push(newUser);
+    localStorage.setItem('cm_registered_users',JSON.stringify(users));
+    // Notifier l'admin des nouveaux agents
+    if(acType==='agent'){
+      try{
+        const notifs=JSON.parse(localStorage.getItem('cm_admin_notifs')||'[]');
+        notifs.unshift({type:'new_agent',name,email,phone,date:new Date().toISOString(),read:false});
+        localStorage.setItem('cm_admin_notifs',JSON.stringify(notifs));
+      }catch(e){}
+    }
+    return true;
+  }
+
   try{
+    // Essayer l'API Flask d'abord
     const d=await post('/api/auth/register',{full_name:name,email,phone,password:pw,account_type:acType});
-    if(!d.success)throw new Error(d.message);
-    if(acType==='agent')al('al-r',"Demande agent envoyée ! En attente de validation par l'administrateur.",'info');
-    else{al('al-r','Compte créé ! Redirection…','ok');setTimeout(()=>goTab('l'),1800);}
-  }catch(e){al('al-r',e.message,'err');}
+    if(!d.success)throw new Error(d.message||'Erreur API');
+    saveLocally(); // Sauvegarder aussi en local
+    if(acType==='agent')al('al-r',"✅ Demande agent envoyée ! En attente de validation.",'info');
+    else{al('al-r','✅ Compte créé ! Redirection…','ok');setTimeout(()=>goTab('l'),1600);}
+  }catch(e){
+    // Fallback localStorage si Flask indisponible
+    if(saveLocally()){
+      if(acType==='agent')al('al-r',"✅ Demande agent envoyée ! En attente de validation par l'administrateur.",'info');
+      else{al('al-r','✅ Compte créé avec succès ! Redirection…','ok');setTimeout(()=>goTab('l'),1600);}
+    }
+  }
   finally{btn.disabled=false;btn.textContent='Créer mon compte';}
 }
 
@@ -304,11 +403,43 @@ async function step3(){
   if(!pw1||pw1.length<6){al('al-fp','Minimum 6 caractères.','err');return;}
   if(pw1!==pw2){al('al-fp','Les mots de passe ne correspondent pas.','err');return;}
   const btn=document.getElementById('b-fp3');btn.disabled=true;btn.textContent='Enregistrement…';
-  try{const d=await post('/api/auth/forgot-password',{email:fpEmail,new_password:pw1});if(!d.success)throw new Error(d.message);al('al-fp','✓ Mot de passe mis à jour ! Redirection…','ok');setTimeout(()=>{closeFP();goTab('l');},2000);}
+  try{
+    try{const d=await post('/api/auth/forgot-password',{email:fpEmail,new_password:pw1});if(!d.success)throw new Error(d.message);}
+    catch(apiErr){
+      // Fallback local
+      const users=JSON.parse(localStorage.getItem('cm_registered_users')||'[]');
+      const idx=users.findIndex(u=>u.email===fpEmail);
+      if(idx<0){al('al-fp','Email introuvable.','err');return;}
+      users[idx].password_hash=btoa(pw1);
+      localStorage.setItem('cm_registered_users',JSON.stringify(users));
+    }
+    al('al-fp','✓ Mot de passe mis à jour ! Redirection…','ok');setTimeout(()=>{closeFP();goTab('l');},2000);}
   catch(e){al('al-fp',e.message,'err');}
   finally{btn.disabled=false;btn.textContent='Enregistrer le mot de passe';}
 }
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(document.getElementById('p-l').classList.contains('on'))doLogin();else if(document.getElementById('p-r').classList.contains('on'))doRegister();});
 </script>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  // Validation email
+  document.querySelectorAll('input[type="email"]').forEach(inp=>{
+    inp.addEventListener('blur',function(){if(this.value)this.style.borderColor=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.value)?'#22c55e':'#ef4444';});
+    inp.addEventListener('focus',function(){this.style.borderColor='';});
+  });
+  // Force mot de passe
+  document.querySelectorAll('input[type="password"]').forEach(inp=>{
+    const bar=document.createElement('div');bar.style.cssText='height:3px;border-radius:3px;margin-top:4px;transition:all .3s;background:#e5e7eb;width:0%';
+    inp.parentElement.appendChild(bar);
+    inp.addEventListener('input',function(){
+      const v=this.value;let s=0;
+      if(v.length>=8)s++;if(/[A-Z]/.test(v))s++;if(/[0-9]/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;
+      const W=['0%','33%','66%','100%'];const C=['#e5e7eb','#ef4444','#f59e0b','#22c55e'];
+      bar.style.width=W[s]||'0%';bar.style.background=C[s]||'#e5e7eb';
+    });
+  });
+});
+</script>
+<script src="js/chatbot.js"></script>
 </body>
 </html>

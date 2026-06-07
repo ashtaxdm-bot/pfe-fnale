@@ -142,3 +142,15 @@ html {
 .fixed a {
     will-change: transform;
 }
+
+/* Accessibility */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;}}
+/* Scrollbar */
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-thumb{background:#d1d5db;border-radius:5px;}
+::-webkit-scrollbar-thumb:hover{background:#facc15;}
+/* Print */
+@media print{#cmBtn,#backTop{display:none!important;}}
+/* Utils */
+.card-hover{transition:transform .25s,box-shadow .25s;}
+.card-hover:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,0,0,.1);}

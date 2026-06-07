@@ -117,6 +117,7 @@
     }
   @keyframes slideIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 </style>
+<script src="js/auth.js"></script>
 </head>
 <body class="font-sans text-gray-800">
   <header class="bg-white/90 backdrop-blur shadow-sm fixed w-full z-50 border-b border-slate-200/70">
@@ -151,8 +152,7 @@
   (function(){
     const token = localStorage.getItem('cm_token')||sessionStorage.getItem('cm_token');
     try{ window.__sqUser = JSON.parse(localStorage.getItem('cm_user')||sessionStorage.getItem('cm_user')||'null'); }catch(e){}
-    let user = null;
-    try{ user = JSON.parse(localStorage.getItem('cm_user')||sessionStorage.getItem('cm_user')); }catch(e){}
+    const user = Auth.getUser();
     window.__isGuest = !token || !user;
     if(token && user){
       window.__sqUser = user;
@@ -204,13 +204,8 @@
       });
     }
   })();
-  function doLogout(){
-  localStorage.removeItem('cm_token');
-  localStorage.removeItem('cm_user');
-  sessionStorage.removeItem('cm_token');
-  sessionStorage.removeItem('cm_user');
-  location.href='login.html';
-}
+  function doLogout(){ Auth.logout(); }
+function doLogoutIndex(){ Auth.logout(); }
   </script>
 
   <section class="pt-36 pb-20 px-6">
@@ -676,16 +671,16 @@
         <div>
           <h2 class="section-title">Informations client</h2>
           <div class="grid md:grid-cols-2 gap-5">
-            <input id="clientName" type="text" placeholder="Nom complet *" class="field">
-            <input id="clientPhone" type="tel" placeholder="Téléphone *" class="field">
-            <input id="clientEmail" type="email" placeholder="Adresse email *" class="field">
+            <input id="clientName" type="text" placeholder="Nom complet *" class="field" required>
+            <input id="clientPhone" type="tel" placeholder="Téléphone *" class="field" required>
+            <input id="clientEmail" type="email" placeholder="Adresse email *" class="field" required>
 
             <select id="clientWilaya" class="field-select">
               <option value="">-- Sélectionner une wilaya --</option>
               <option>Adrar</option><option>Chlef</option><option>Laghouat</option><option>Oum El Bouaghi</option><option>Batna</option><option>Béjaïa</option><option>Biskra</option><option>Béchar</option><option>Blida</option><option>Bouira</option><option>Tamanrasset</option><option>Tébessa</option><option>Tlemcen</option><option>Tiaret</option><option>Tizi Ouzou</option><option>Alger</option><option>Djelfa</option><option>Jijel</option><option>Sétif</option><option>Saïda</option><option>Skikda</option><option>Sidi Bel Abbes</option><option>Annaba</option><option>Guelma</option><option>Constantine</option><option>Médéa</option><option>Mostaganem</option><option>M&#x27;Sila</option><option>Mascara</option><option>Ouargla</option><option>Oran</option><option>El Bayadh</option><option>Illizi</option><option>Bordj Bou Arreridj</option><option>Boumerdès</option><option>El Tarf</option><option>Tindouf</option><option>Tissemsilt</option><option>El Oued</option><option>Khenchela</option><option>Souk Ahras</option><option>Tipaza</option><option>Mila</option><option>Aïn Defla</option><option>Naâma</option><option>Aïn Témouchent</option><option>Ghardaïa</option><option>Relizane</option><option>El M&#x27;Ghair</option><option>El Meniaa</option><option>Ouled Djellal</option><option>Bordj Badji Mokhtar</option><option>Béni Abbès</option><option>Timimoun</option><option>Touggourt</option><option>Djanet</option><option>In Salah</option><option>In Guezzam</option>
             </select>
 
-            <input id="clientDate" type="date" class="field md:col-span-2">
+            <input id="clientDate" type="date" class="field md:col-span-2" required>
             <textarea id="clientMessage" rows="4" placeholder="Message (optionnel)" class="field-textarea md:col-span-2"></textarea>
           </div>
         </div>
@@ -1648,7 +1643,8 @@
 };
 
     function formatNumber(n) {
-      return Number(n || 0).toLocaleString('fr-FR');
+      // Use space separator safe for jsPDF (no non-breaking spaces)
+      return Number(n || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
     }
 
     function normalizeText(str) {
@@ -2078,15 +2074,16 @@
       const clientPhone = document.getElementById("clientPhone").value.trim()  || "—";
       const clientEmail = document.getElementById("clientEmail").value.trim()  || "—";
       const clientWilaya= document.getElementById("clientWilaya").value.trim() || "—";
-      const clientDate  = document.getElementById("clientDate").value.trim()   || new Date().toLocaleDateString("fr-FR");
+      const clientDateRaw = document.getElementById("clientDate").value.trim();
+      const clientDate = clientDateRaw ? new Date(clientDateRaw).toLocaleDateString("fr-FR") : new Date().toLocaleDateString("fr-FR");
       const clientMessage = document.getElementById("clientMessage").value.trim();
       const usageEl     = document.getElementById("smartUsage");
-      const usage       = usageEl ? (usageEl.options[usageEl.selectedIndex]?.text||"—") : "—";
+      const usage       = usageEl ? (usageEl.value||"—") : "—";
 
       const selectedOptions = getSelectedOptions();
       let chaletType = typeSelect.value === "mobile" ? "Chalet Mobile" : "Chalet Fixe";
       let modelText  = typeSelect.value === "mobile"
-        ? (modelSelect.options[modelSelect.selectedIndex]?.text || "—")
+        ? (modelSelect.options[modelSelect.selectedIndex]?.text || "—").split(" - ")[0].trim()
         : (surfaceInput.value ? surfaceInput.value + " m²" : "—");
       let optionsTotal = selectedOptions.reduce((s,o)=>s+o.price,0);
       let finalTotal   = basePrice + optionsTotal;
@@ -2369,6 +2366,7 @@
       const btnText = document.getElementById("btnText");
       const loader = document.getElementById("loader");
 
+      const clientDate = document.getElementById("clientDate").value.trim();
       const errors = [];
       if(!clientName) errors.push("Le nom complet est obligatoire.");
       if(!clientPhone) errors.push("Le téléphone est obligatoire.");
@@ -2376,6 +2374,7 @@
       if(!clientEmail) errors.push("L'adresse email est obligatoire.");
       else if(!validateEmail(clientEmail)) errors.push("L'adresse email est invalide.");
       if(!clientWilaya) errors.push("Veuillez sélectionner une wilaya.");
+      if(!clientDate) errors.push("La date de la demande est obligatoire.");
 
       if(typeSelect.value === "fixe") {
         const surface = parseInt(surfaceInput.value);
@@ -2415,6 +2414,17 @@
       const __editId = window.__editQuoteId || null;
       if (!__editId) {
         // NEW QUOTE: generate PDF then show visite modal
+        // Check all required fields BEFORE calling _origValidate
+        const _wilaya = document.getElementById('clientWilaya')?.value?.trim();
+        const _name   = document.getElementById('clientName')?.value?.trim();
+        const _phone  = document.getElementById('clientPhone')?.value?.trim();
+        const _email  = document.getElementById('clientEmail')?.value?.trim();
+        const _date   = document.getElementById('clientDate')?.value?.trim();
+        if(!_wilaya||!_name||!_phone||!_email||!_date) {
+          // Validation will fail inside _origValidate — don't proceed to save
+          await _origValidate();
+          return; // Stop here — don't save, don't show toast
+        }
         await _origValidate();
         document.getElementById('visiteModal')?.classList.remove('hidden');
       } else {
@@ -2609,8 +2619,9 @@
       }catch(err){
         console.warn('Backend sync:',err);
         // ── Fallback: save locally even without backend ──
+        // Only save if payload is complete (wilaya must be filled)
         try {
-          if(window.__sqUser) {
+          if(window.__sqUser && payload && payload.wilaya) {
             const email = window.__sqUser.email||'';
             const saved = JSON.parse(localStorage.getItem('cm_my_quotes_'+email)||'[]');
             // IMPORTANT: read editId again here at call time
@@ -2652,6 +2663,18 @@
     };
 
     document.addEventListener("DOMContentLoaded", initMap);
+    document.addEventListener("DOMContentLoaded", function(){
+      // Set today as default date
+      const dateEl = document.getElementById("clientDate");
+      if(dateEl && !dateEl.value){
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth()+1).padStart(2,'0');
+        const dd = String(today.getDate()).padStart(2,'0');
+        dateEl.value = yyyy+'-'+mm+'-'+dd;
+        dateEl.min = yyyy+'-'+mm+'-'+dd; // Can't select past date
+      }
+    });
 
     // ══ EDIT MODE — pre-fill form when coming from suivi-client ══
     (function applyEditMode() {
@@ -2883,5 +2906,6 @@ async function demanderVisite(){
 }
 </script>
 
+<script src="js/chatbot.js"></script>
 </body>
 </html>

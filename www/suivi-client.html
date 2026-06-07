@@ -140,6 +140,7 @@ nav{position:sticky;top:0;z-index:200;background:#fff;border-bottom:1px solid #E
 ::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:4px}
 @media(max-width:600px){nav{padding:0 14px}.hero{padding:28px 14px 24px}.main{padding:16px 12px}.ig{grid-template-columns:1fr}.qh{flex-direction:column;align-items:flex-start}.qact{width:100%}}
 </style>
+<script src="js/auth.js"></script>
 </head>
 <body>
 
@@ -211,7 +212,7 @@ nav{position:sticky;top:0;z-index:200;background:#fff;border-bottom:1px solid #E
         <option value="Paye">✅ Payé</option>
         <option value="Ferme">🔒 Fermé</option>
       </select>
-      <button class="btn btn-ghost" onclick="loadAll()" style="font-size:13px"><i class="fa-solid fa-rotate-right"></i> Actualiser</button>
+      <button class="btn btn-ghost" id="refreshBtn" onclick="btnRefresh(this)" style="font-size:13px"><i class="fa-solid fa-rotate-right" id="refreshIcon"></i> Actualiser</button>
     </div>
 
     <!-- ACTIFS -->
@@ -438,19 +439,30 @@ function gPct(q,ex){const st=ex.status||q.status||'Nouveau';if(st==='En construc
 function payPct(ex,q){const tot=ex.facture_finale||q.total_price||0;const v=(ex.versements||[]).reduce((s,x)=>s+(x.montant||0),0);return tot>0?Math.min(100,Math.round(v/tot*100)):0}
 
 function init(){
-  const tok=localStorage.getItem('cm_token')||sessionStorage.getItem('cm_token');
+  const tok = Auth.getToken();
   try{user=JSON.parse(localStorage.getItem('cm_user')||sessionStorage.getItem('cm_user'))}catch(e){}
   if(!tok||!user){document.getElementById('notLogged').style.display='flex';return}
   document.getElementById('loggedContent').style.display='block';
   set('hdrUser',user.full_name||user.email||'');
   loadAll();
-  setInterval(()=>{loadAll();if(curQ){const q=allD.find(x=>x.id===curQ.id);if(q){curQ=q;renderChat(q.id)}}},15000);
+  setInterval(()=>{loadAll();if(curQ){const q=allD.find(x=>x.id===curQ.id);if(q){curQ=q;renderChat(q.id)}}},12000);
+  // Sync réponses agent en temps réel
+  try{
+    const bc=new BroadcastChannel('chalet_mobile_sync');
+    bc.onmessage=function(e){
+      if(e.data?.type==='agent_reply'){if(curQ)renderChat(curQ.id);toast('💬 Nouvelle réponse de votre agent !','info');}
+      if(['quote_updated','new_quote'].includes(e.data?.type))loadAll();
+    };
+  }catch(e){}
+  window.addEventListener('storage',function(e){
+    if(user?.email&&e.key==='cm_client_replies_'+user.email){if(curQ)renderChat(curQ.id);}
+  });
 }
 
 async function loadAll(){
   const email=(user.email||'').toLowerCase();
   const localQ=JSON.parse(localStorage.getItem('cm_my_quotes_'+email)||'[]');
-  const tok=localStorage.getItem('cm_token')||sessionStorage.getItem('cm_token');
+  const tok = Auth.getToken();
   if(tok){
     try{
       const r=await fetch(API+'/api/quotes',{headers:{'Authorization':'Bearer '+tok}});
@@ -632,8 +644,22 @@ function openQ(id){
 function renderChat(qid){
   const el=document.getElementById('mChat');if(!el)return;
   const ms=loadMs(qid);
-  if(!ms.length){el.innerHTML='<div style="text-align:center;color:var(--muted);padding:24px;font-size:13px"><div style="font-size:28px;opacity:.3;margin-bottom:8px">💬</div>Aucun message pour l\'instant.</div>';return}
-  el.innerHTML=ms.map(m=>{const isMe=m.from==='client';return`<div style="display:flex;flex-direction:column;align-items:${isMe?'flex-end':'flex-start'};margin:3px 0"><div class="${isMe?'msg-me':'msg-ag'}">${esc(m.text)}</div><div class="msg-meta" style="text-align:${isMe?'right':'left'}">${isMe?'<b>Vous</b>':esc(m.name||'Agent')} · ${m.time||''}</div></div>`}).join('');
+  let agentReplies=[];
+  if(user?.email){try{agentReplies=JSON.parse(localStorage.getItem('cm_client_replies_'+user.email)||'[]');}catch(e){}}
+  const all=[...ms];
+  agentReplies.forEach(r=>{
+    if(!all.some(m=>m.from==='agent'&&m.text===r.reply))
+      all.push({from:'agent',name:'Agent Chalet Mobile',text:r.reply,time:r.date?new Date(r.date).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'',date:r.date,isReply:true});
+  });
+  all.sort((a,b)=>new Date(a.date||0)-new Date(b.date||0));
+  if(!all.length){el.innerHTML='<div style="text-align:center;color:var(--muted);padding:24px;font-size:13px"><div style="font-size:28px;opacity:.3;margin-bottom:8px">💬</div>Aucun message pour l\'instant.<br><small>Envoyez un message, votre agent répondra sous 24h.</small></div>';return;}
+  el.innerHTML=all.map(m=>{
+    const isMe=m.from==='client';
+    return`<div style="display:flex;flex-direction:column;align-items:${isMe?'flex-end':'flex-start'};margin:6px 0;gap:2px">
+      <div class="${isMe?'msg-me':'msg-ag'}" style="${m.isReply?'border:1px solid #facc15;':''}">${m.isReply?'<div style="font-size:10px;color:#d97706;font-weight:700;margin-bottom:3px">✉️ Réponse de votre agent</div>':''}${esc(m.text)}</div>
+      <div class="msg-meta" style="text-align:${isMe?'right':'left'}">${isMe?'<b>Vous</b>':esc(m.name||'Agent')} · ${m.time||''}</div>
+    </div>`;
+  }).join('');
   el.scrollTop=el.scrollHeight;
 }
 
@@ -674,7 +700,7 @@ function execCancel(){
   notifs.unshift({type:'cancel',id:curQ.id,dv:`DV-${String(curQ.id).padStart(4,'0')}`,client:user.full_name||user.email||'Client',email:user.email||'',model:curQ.model||curQ.chalet_type||'—',wilaya:curQ.wilaya||'—',reason:reason||'Non spécifié',date:new Date().toISOString(),read:false});
   localStorage.setItem('cm_agent_notifs',JSON.stringify(notifs.slice(0,100)));
   // Backend sync
-  const tok=localStorage.getItem('cm_token')||sessionStorage.getItem('cm_token');
+  const tok = Auth.getToken();
   if(tok){
     fetch(API+'/api/quotes/'+curQ.id+'/status',{method:'PUT',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},body:JSON.stringify({status:'Annule'})}).catch(()=>{});
     const note=`[ANNULATION CLIENT ${new Date().toLocaleString('fr-FR')}]\nMotif: ${reason||'Non spécifié'}`;
@@ -711,13 +737,28 @@ function filterKpi(type){
 
 function closeM(){document.getElementById('modal').classList.remove('open');curQ=null}
 
-function doLogout(){
-  localStorage.removeItem('cm_token');localStorage.removeItem('cm_user');
-  sessionStorage.removeItem('cm_token');sessionStorage.removeItem('cm_user');
-  location.href='login.html';
+function doLogout(){ Auth.logout(); }
+function doLogoutIndex(){ Auth.logout(); }
+
+async function btnRefresh(btn){
+  const icon = document.getElementById('refreshIcon');
+  if(btn) btn.disabled = true;
+  if(icon) icon.style.animation = 'spin 0.6s linear infinite';
+  // Add spin animation if not present
+  if(!document.getElementById('spin-style')){
+    const s=document.createElement('style');
+    s.id='spin-style';
+    s.textContent='@keyframes spin{to{transform:rotate(360deg)}}';
+    document.head.appendChild(s);
+  }
+  await loadAll();
+  if(icon){ icon.style.animation=''; }
+  if(btn){ btn.disabled=false; }
+  toast('Données actualisées ✅','ok');
 }
 
 document.addEventListener('DOMContentLoaded',init);
 </script>
+<script src="js/chatbot.js"></script>
 </body>
 </html>
