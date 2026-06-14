@@ -270,19 +270,9 @@ async function doLogin(){
   if(!email||!pw){al('al-l','Remplissez tous les champs.','err');return;}
   const btn=document.getElementById('b-l');btn.disabled=true;btn.textContent='Connexion…';
 
-  // ── Comptes hardcodés pour démo soutenance (toujours disponibles) ──
-  const HARDCODED = {
-    'admin@chaletmobile.dz': {role:'admin',  full_name:'Administrateur',      password:'Admin123!'},
-    'agent@chaletmobile.dz': {role:'agent',  full_name:'Agent Commercial',    password:'Agent123!'},
-    'demo1234':              {role:'admin',  full_name:'Administrateur Demo',  password:'demo1234'},
-  };
-  // Vérifier les comptes hardcodés en priorité
-  const hc = HARDCODED[email];
-  if(hc && pw === hc.password){
-    save('demo_'+Date.now(), {...hc, email});
-    go(hc.role);
-    return;
-  }
+  // Authentification via le backend (la base est la source de vérité).
+  // Plus de comptes hardcodés : ils délivraient un faux token qui faisait
+  // échouer les appels API authentifiés (messagerie, etc.).
 
   // ── Essayer l'API Flask ──────────────────────────────────────
   try{
