@@ -1987,7 +1987,7 @@
     </div>
 
     <script>
-      const API = "";  // relative → same-origin /api (served by Flask). See /shared/core/config.js.
+      const API = ""; // relative → same-origin /api (served by Flask). See /shared/core/config.js.
       const tok = Auth.getToken();
       const user = Auth.getUser();
       if (!tok || !user || user.role !== "admin") {
@@ -4148,7 +4148,7 @@
 
       async function approveAgent(id) {
         try {
-          await api("/api/auth/approve/" + id, { method: "PUT" });
+          await api("/api/auth/agents/" + id + "/approve", { method: "PUT" });
         } catch (e) {
           // Fallback localStorage — mettre à jour le statut localement
           const users = JSON.parse(
@@ -4181,7 +4181,7 @@
       async function rejectAgent(id) {
         if (!confirm("Rejeter et supprimer cet agent ?")) return;
         try {
-          await api("/api/auth/reject/" + id, { method: "PUT" });
+          await api("/api/auth/agents/" + id + "/reject", { method: "PUT" });
         } catch (e) {
           // Fallback localStorage
           const users = JSON.parse(

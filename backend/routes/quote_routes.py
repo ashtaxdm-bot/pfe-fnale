@@ -30,6 +30,35 @@ def create_quote():
     db.session.add(q); db.session.commit()
     return jsonify({"success":True,"message":"Demande enregistrée.","quote":q.to_dict()}), 201
 
+@quote_bp.route("/<int:qid>/update", methods=["PUT"])
+def update_quote(qid):
+    """Édition d'un devis existant (client/agent). Met à jour les champs modifiables.
+    Posture d'auth identique à /submit (ouverte) — voir AUDIT_REPORT.md C5 (IDOR)."""
+    q=QuoteRequest.query.get_or_404(qid)
+    d=request.get_json() or {}
+    if d.get("client_name") or d.get("full_name"):
+        q.client_name=_c(d.get("client_name") or d.get("full_name"))
+    if d.get("email"): q.email=_c(d.get("email")).lower()
+    if "phone" in d: q.phone=_c(d.get("phone"))
+    if "wilaya" in d: q.wilaya=_c(d.get("wilaya"))
+    if d.get("chalet_type"): q.chalet_type=_c(d.get("chalet_type"))
+    if ("model" in d) or ("project_type" in d):
+        q.model=_c(d.get("model") or d.get("project_type")) or None
+    if "usage_type" in d: q.usage_type=_c(d.get("usage_type")) or None
+    if "priority" in d: q.priority=_c(d.get("priority")) or None
+    if "message" in d: q.message=_c(d.get("message")) or None
+    if "options" in d:
+        opts=d.get("options") or []
+        q.options=opts if isinstance(opts,list) else []
+    if d.get("surface") not in [None,""]:
+        try: q.surface=float(d.get("surface"))
+        except: pass
+    if d.get("total_price") not in [None,""]:
+        try: q.total_price=float(d.get("total_price"))
+        except: pass
+    db.session.commit()
+    return jsonify({"success":True,"message":"Devis mis à jour.","quote":q.to_dict()}), 200
+
 @quote_bp.route("", methods=["GET"])
 @role_required("admin","agent")
 def get_quotes():
@@ -53,7 +82,7 @@ def get_quote(qid):
 def update_status(qid):
     q=QuoteRequest.query.get_or_404(qid)
     data=request.get_json() or {}; status=_c(data.get("status"))
-    allowed=["Nouveau","Contacte","En attente","Visite programmee","En construction","Livre","Ferme","Paye"]
+    allowed=["Nouveau","Contacte","En attente","Visite programmee","En construction","Livre","Ferme","Paye","Annule"]
     if status not in allowed: return jsonify({"success":False,"message":"Statut invalide."}), 400
     q.status=status; db.session.commit()
     return jsonify({"success":True,"quote":q.to_dict()}), 200

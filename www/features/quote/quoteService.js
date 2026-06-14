@@ -26,6 +26,9 @@
     create: function (payload) {
       return api.post("/quotes/submit", payload);
     },
+    update: function (id, payload) {
+      return api.put("/quotes/" + id + "/update", payload);
+    },
 
     updateStatus: function (id, status) {
       return api.put("/quotes/" + id + "/status", { status: status });
