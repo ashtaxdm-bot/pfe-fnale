@@ -41,19 +41,19 @@
   .btn-gold{background:#facc15;color:#111827}
   .container{max-width:1100px;margin:60px auto;padding:0 24px}
   </style>
-<script src="js/auth.js"></script>
+<script src="/shared/core/auth.js"></script>
 </head>
 <body style="padding-top:72px" class="bg-white">
 <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-white shadow-sm">
     <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
         <div class="flex items-center gap-3">
-            <img src="images/logo.png" alt="Logo Chalet Mobile" class="h-10" onerror="this.style.display='none'">
+            <img src="/shared/images/logo.png" alt="Logo Chalet Mobile" class="h-10" onerror="this.style.display='none'">
             <span class="text-2xl font-bold text-black">Chalet <span class="text-primary">Mobile</span></span>
         </div>
         <nav class="hidden md:flex gap-8 text-sm font-medium">
-            <a href="index.html" class="hover:text-primary transition">Accueil</a>
-            <a href="chalet-m1-duo-final.html" class="text-primary font-bold">Modèles</a>
-            <a href="index.html#contactForm" class="hover:text-primary transition">Contact</a>
+            <a href="/index.html" class="hover:text-primary transition">Accueil</a>
+            <a href="/features/model/models-gallery.html" class="text-primary font-bold">Modèles</a>
+            <a href="/index.html#contactForm" class="hover:text-primary transition">Contact</a>
         </nav>
         <div class="hidden md:flex items-center gap-3">
             <!-- Auth: shown when logged in -->
@@ -63,8 +63,8 @@
                 <button onclick="Auth.logout()" class="text-xs bg-red-50 border border-red-200 text-red-600 px-3 py-1 rounded-full font-bold hover:bg-red-100 transition cursor-pointer">Déco.</button>
             </div>
             <!-- Auth: shown when logged out -->
-            <a id="navLogin" href="login.html" class="text-sm font-medium text-gray-600 hover:text-primary transition">Connexion</a>
-            <a href="simulate-quote.html" class="bg-primary text-white px-5 py-2 rounded-full text-sm font-semibold hover:scale-105 transition">Demander un devis</a>
+            <a id="navLogin" href="/features/auth/login.html" class="text-sm font-medium text-gray-600 hover:text-primary transition">Connexion</a>
+            <a href="/features/quote/simulate-quote.html" class="bg-primary text-white px-5 py-2 rounded-full text-sm font-semibold hover:scale-105 transition">Demander un devis</a>
         </div>
         <button id="menuBtn" class="md:hidden text-xl border-0 bg-transparent cursor-pointer">
             <i class="fa-solid fa-bars"></i>
@@ -72,16 +72,16 @@
     </div>
     <div id="mobileMenu" class="hidden md:hidden bg-white shadow border-t">
         <nav class="flex flex-col gap-4 px-6 py-5 text-sm font-medium">
-            <a href="index.html">Accueil</a>
-            <a href="chalet-m1-duo-final.html" class="text-primary font-bold">Modèles</a>
-            <a href="index.html#contactForm">Contact</a>
+            <a href="/index.html">Accueil</a>
+            <a href="/features/model/models-gallery.html" class="text-primary font-bold">Modèles</a>
+            <a href="/index.html#contactForm">Contact</a>
             <div id="navUserMobile" style="display:none" class="flex items-center gap-2 py-1">
                 <div class="w-7 h-7 rounded-full bg-primary text-white font-bold text-xs flex items-center justify-center" id="navInitialMobile">?</div>
                 <span class="text-sm font-semibold" id="navNameMobile"></span>
                 <button onclick="Auth.logout()" class="text-xs bg-red-50 border border-red-200 text-red-600 px-3 py-1 rounded-full font-bold">Déco.</button>
             </div>
-            <a id="navLoginMobile" href="login.html">Connexion</a>
-            <a href="simulate-quote.html" class="bg-primary text-white text-center py-2 rounded-full font-semibold">Demander un devis</a>
+            <a id="navLoginMobile" href="/features/auth/login.html">Connexion</a>
+            <a href="/features/quote/simulate-quote.html" class="bg-primary text-white text-center py-2 rounded-full font-semibold">Demander un devis</a>
         </nav>
     </div>
 </header>
@@ -90,7 +90,7 @@
 
 
 <div style="width:100%;height:380px;overflow:hidden">
-  <img src="images/wh_modulaire.jpeg" style="width:100%;height:100%;object-fit:cover" alt="Modulaire" loading="lazy">
+  <img src="/shared/images/wh_modulaire.jpeg" style="width:100%;height:100%;object-fit:cover" alt="Modulaire" loading="lazy">
 </div>
 
 <section class="hero container">
@@ -180,7 +180,7 @@
 
 <section class="container" style="text-align:center;padding:60px 20px">
   <h2 class="section-title" style="justify-content:center"><span>🗺️</span> Plan Intérieur 3D</h2>
-  <img src="images/wh_plan2.jpeg" alt="Plan intérieur 3D" 
+  <img src="/shared/images/wh_plan2.jpeg" alt="Plan intérieur 3D" 
        style="max-width:620px;width:100%;border-radius:20px;box-shadow:0 8px 32px rgba(0,0,0,0.12);margin:0 auto;display:block"/>
   <p style="color:#6b7280;margin-top:16px;font-size:14px">Plan modulaire évolutif : extensions possibles, configuration personnalisable</p>
 </section>
@@ -189,8 +189,8 @@
   <p>Configurez votre espace selon vos besoins</p>
   <div class="cta-buttons">
     <a href="tel:+213000000000" class="btn btn-white">📞 Appeler maintenant</a>
-    <a href="simulate-quote.html" class="btn btn-gold">🔧 Configurer mon chalet</a>
-    <a href="chalet-m1-duo-final.html" class="btn btn-black">Voir tous les modèles</a>
+    <a href="/features/quote/simulate-quote.html" class="btn btn-gold">🔧 Configurer mon chalet</a>
+    <a href="/features/model/models-gallery.html" class="btn btn-black">Voir tous les modèles</a>
   </div>
 </section>
 
@@ -201,17 +201,17 @@
   var user=null;try{user=JSON.parse(localStorage.getItem('cm_user')||sessionStorage.getItem('cm_user'));}catch(e){}
   if(!tok||!user) return;
   document.addEventListener('DOMContentLoaded',function(){
-    var loginLinks=document.querySelectorAll('a[href="login.html"]');
+    var loginLinks=document.querySelectorAll('a[href="/features/auth/login.html"]');
     loginLinks.forEach(function(link){
       link.style.display='none';
       var wrap=document.createElement('div');wrap.style.cssText='display:flex;align-items:center;gap:8px';
-      var dest=user.role==='admin'?'ADMIN-dashboard.html':user.role==='agent'?'AGENT.html':'index.html';
+      var dest=user.role==='admin'?'/features/admin/ADMIN-dashboard.html':user.role==='agent'?'/features/agent/AGENT.html':'/index.html';
       wrap.innerHTML='<a href="'+dest+'" style="display:flex;align-items:center;gap:6px;text-decoration:none;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:5px 10px"><div style="width:28px;height:28px;border-radius:50%;background:#facc15;color:#111;font-weight:900;font-size:12px;display:grid;place-items:center">'+((user.full_name||'?')[0].toUpperCase())+'</div><span style="font-size:13px;font-weight:700;color:#111">'+((user.full_name||'').split(' ')[0])+'</span></a><button onclick="doLogout()" style="background:#fee2e2;border:1px solid #fca5a5;color:#dc2626;padding:5px 10px;border-radius:8px;font-weight:700;font-size:11px;cursor:pointer;font-family:inherit">Déco.</button>';
       link.parentNode.insertBefore(wrap, link.nextSibling);
     });
   });
 })();
 </script>
-<script src="js/chatbot.js"></script>
+<script src="/features/chatbot/chatbot.js"></script>
 </body>
 </html>

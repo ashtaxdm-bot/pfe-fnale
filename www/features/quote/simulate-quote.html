@@ -117,21 +117,21 @@
     }
   @keyframes slideIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 </style>
-<script src="js/config.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/api.js"></script>
-<script src="js/state.js"></script>
-<script src="js/services/quoteService.js"></script>
+<script src="/shared/core/config.js"></script>
+<script src="/shared/core/auth.js"></script>
+<script src="/shared/core/api.js"></script>
+<script src="/shared/core/state.js"></script>
+<script src="/features/quote/quoteService.js"></script>
 </head>
 <body class="font-sans text-gray-800">
   <header class="bg-white/90 backdrop-blur shadow-sm fixed w-full z-50 border-b border-slate-200/70">
     <div class="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
       <div class="flex items-center gap-3">
-        <a href="index.html" class="flex items-center gap-2">
-          <img src="images/logo.png" class="w-10 h-10 rounded-lg object-cover" alt="Logo" onerror="this.style.display='none'">
+        <a href="/index.html" class="flex items-center gap-2">
+          <img src="/shared/images/logo.png" class="w-10 h-10 rounded-lg object-cover" alt="Logo" onerror="this.style.display='none'">
           <span class="text-xl font-black tracking-tight text-gray-900">Chalet <span class="text-yellow-500">Mobile</span></span>
         </a>
-        <a href="index.html" class="hidden md:inline-flex items-center gap-1.5 text-sm font-semibold text-gray-500 hover:text-yellow-600 transition ml-2">
+        <a href="/index.html" class="hidden md:inline-flex items-center gap-1.5 text-sm font-semibold text-gray-500 hover:text-yellow-600 transition ml-2">
           <i class="fa-solid fa-house text-xs"></i>Accueil
         </a>
       </div>
@@ -140,10 +140,10 @@
           <div id="navAvatar" class="w-9 h-9 rounded-lg bg-yellow-400 flex items-center justify-center font-bold text-sm text-gray-900">C</div>
           <div><div id="navName" class="text-sm font-bold text-gray-900">Client</div><div id="navEmail" class="text-xs text-gray-500"></div></div>
         </div>
-        <a id="navLogin" href="login.html" class="bg-yellow-500 text-white px-4 py-2 rounded-xl font-bold hover:bg-yellow-400 transition text-sm">
+        <a id="navLogin" href="/features/auth/login.html" class="bg-yellow-500 text-white px-4 py-2 rounded-xl font-bold hover:bg-yellow-400 transition text-sm">
           <i class="fa-solid fa-right-to-bracket mr-1"></i>Connexion
         </a>
-        <a href="index.html" id="navHome" style="display:none" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-xl font-bold transition text-sm no-underline inline-flex items-center gap-1">
+        <a href="/index.html" id="navHome" style="display:none" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-xl font-bold transition text-sm no-underline inline-flex items-center gap-1">
           <i class="fa-solid fa-house mr-1"></i>Accueil
         </a>
         <button id="navLogout" style="display:none" onclick="doLogout()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-xl font-bold transition text-sm border-0 cursor-pointer">Déconnexion</button>
@@ -182,7 +182,7 @@
         // Guest banner
         const banner = document.createElement('div');
         banner.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#111827;color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:inherit;box-shadow:0 -4px 20px rgba(0,0,0,.15)';
-        banner.innerHTML='<div><strong style="color:#facc15">🔒 Mode invité</strong> — Connectez-vous pour voir les tarifs complets et télécharger votre devis personnalisé.</div><a href="login.html" style="background:#facc15;color:#111;padding:10px 20px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap">Se connecter</a>';
+        banner.innerHTML='<div><strong style="color:#facc15">🔒 Mode invité</strong> — Connectez-vous pour voir les tarifs complets et télécharger votre devis personnalisé.</div><a href="/features/auth/login.html" style="background:#facc15;color:#111;padding:10px 20px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap">Se connecter</a>';
         document.body.appendChild(banner);
         document.body.style.paddingBottom='70px';
         // Hide price details on option cards
@@ -194,7 +194,7 @@
         if(tbox){
           const overlay=document.createElement('div');
           overlay.style.cssText='position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:22px;background:rgba(0,0,0,.5);cursor:pointer';
-          overlay.innerHTML='<a href="login.html" style="color:#facc15;font-weight:700;font-size:15px;text-decoration:none">🔒 Voir le montant total</a>';
+          overlay.innerHTML='<a href="/features/auth/login.html" style="color:#facc15;font-weight:700;font-size:15px;text-decoration:none">🔒 Voir le montant total</a>';
           tbox.style.position='relative';
           tbox.appendChild(overlay);
         }
@@ -202,7 +202,7 @@
         const genBtn=document.getElementById('generateBtn');
         if(genBtn){
           genBtn.onclick=e=>{e.preventDefault();e.stopPropagation();
-            if(confirm('Pour télécharger votre devis, vous devez vous connecter. Aller à la page de connexion ?')) location.href='login.html';
+            if(confirm('Pour télécharger votre devis, vous devez vous connecter. Aller à la page de connexion ?')) location.href='/features/auth/login.html';
           };
         }
       });
@@ -331,7 +331,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
           <label class="option-card">
             <div class="option-left">
-              <img src="images/fenetre-coulissante-sans-rideau.jpg" alt="Fenêtre coulissante sans rideau" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+              <img src="/shared/images/fenetre-coulissante-sans-rideau.jpg" alt="Fenêtre coulissante sans rideau" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
               <div class="option-info">
                 <span class="option-title">Fenêtre coulissante sans rideau</span>
                 <span class="option-desc">Ouverture moderne avec finition simple.</span>
@@ -345,7 +345,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
           <label class="option-card">
             <div class="option-left">
-              <img src="images/fenetre-coulissante-avec-rideau.jpg" alt="Fenêtre coulissante avec rideau" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+              <img src="/shared/images/fenetre-coulissante-avec-rideau.jpg" alt="Fenêtre coulissante avec rideau" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
               <div class="option-info">
                 <span class="option-title">Fenêtre coulissante avec rideau</span>
                 <span class="option-desc">Confort visuel et meilleure intimité.</span>
@@ -359,7 +359,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
           <label class="option-card">
             <div class="option-left">
-              <img src="images/fenetre-ouvrante-sans-rideau.jpg" alt="Fenêtre ouvrante sans rideau" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+              <img src="/shared/images/fenetre-ouvrante-sans-rideau.jpg" alt="Fenêtre ouvrante sans rideau" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
               <div class="option-info">
                 <span class="option-title">Fenêtre ouvrante sans rideau</span>
                 <span class="option-desc">Aération pratique et design épuré.</span>
@@ -373,7 +373,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
           <label class="option-card">
             <div class="option-left">
-              <img src="images/fenetre-ouvrante-avec-rideau.png" alt="Fenêtre ouvrante avec rideau" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+              <img src="/shared/images/fenetre-ouvrante-avec-rideau.png" alt="Fenêtre ouvrante avec rideau" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
               <div class="option-info">
                 <span class="option-title">Fenêtre ouvrante avec rideau</span>
                 <span class="option-desc">Finition élégante avec habillage intérieur.</span>
@@ -387,7 +387,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
           <label class="option-card">
             <div class="option-left">
-              <img src="images/changement-couleur-effet-bois.png" alt="Changement couleur effet bois" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+              <img src="/shared/images/changement-couleur-effet-bois.png" alt="Changement couleur effet bois" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
               <div class="option-info">
                 <span class="option-title">Changement couleur effet bois</span>
                 <span class="option-desc">Aspect bois plus chaleureux et premium.</span>
@@ -401,7 +401,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
           <label class="option-card">
             <div class="option-left">
-              <img src="images/moustiquaire-1x1.jpg" alt="Moustiquaire 1x1m" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+              <img src="/shared/images/moustiquaire-1x1.jpg" alt="Moustiquaire 1x1m" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
               <div class="option-info">
                 <span class="option-title">Moustiquaire 1x1m</span>
                 <span class="option-desc">Protection simple contre les insectes.</span>
@@ -416,7 +416,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
           <label class="option-card">
             <div class="option-left">
-              <img src="images/porte-principale-sans-rideau" alt="Porte principale sans rideau" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+              <img src="/shared/images/porte-principale-sans-rideau" alt="Porte principale sans rideau" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
               <div class="option-info">
                 <span class="option-title">Porte principale sans rideau</span>
                 <span class="option-desc">Entrée sobre et résistante.</span>
@@ -430,7 +430,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
           <label class="option-card">
             <div class="option-left">
-              <img src="images/porte-principale-avec-rideau.jpg" alt="Porte principale avec rideau" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+              <img src="/shared/images/porte-principale-avec-rideau.jpg" alt="Porte principale avec rideau" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
               <div class="option-info">
                 <span class="option-title">Porte principale avec rideau</span>
                 <span class="option-desc">Version plus confortable avec finition rideau.</span>
@@ -444,7 +444,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
           <label class="option-card">
             <div class="option-left">
-              <img src="images/porte-chambre-effet-bois.jpg" alt="Porte chambre effet bois" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+              <img src="/shared/images/porte-chambre-effet-bois.jpg" alt="Porte chambre effet bois" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
               <div class="option-info">
                 <span class="option-title">Porte chambre effet bois</span>
                 <span class="option-desc">Style chaleureux pour l’intérieur.</span>
@@ -459,7 +459,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
           <label class="option-card">
             <div class="option-left">
-              <img src="images/barreaudage-metallique-basique.jpg" alt="Barreaudage métallique basique" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+              <img src="/shared/images/barreaudage-metallique-basique.jpg" alt="Barreaudage métallique basique" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
               <div class="option-info">
                 <span class="option-title">Barreaudage métallique basique</span>
                 <span class="option-desc">Protection essentielle pour ouvertures.</span>
@@ -473,7 +473,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
           <label class="option-card">
             <div class="option-left">
-              <img src="images/barreaudage-acier-renforce.jpg" alt="Barreaudage acier renforcé" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+              <img src="/shared/images/barreaudage-acier-renforce.jpg" alt="Barreaudage acier renforcé" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
               <div class="option-info">
                 <span class="option-title">Barreaudage acier renforcé</span>
                 <span class="option-desc">Niveau de sécurité supérieur et durable.</span>
@@ -488,7 +488,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
           <label class="option-card">
             <div class="option-left">
-              <img src="images/bloc-sanitaire-complet.jpg" alt="Bloc sanitaire complet" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+              <img src="/shared/images/bloc-sanitaire-complet.jpg" alt="Bloc sanitaire complet" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
               <div class="option-info">
                 <span class="option-title">Bloc sanitaire complet</span>
                 <span class="option-desc">Installation pratique et prête à l’usage.</span>
@@ -502,7 +502,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
           <label class="option-card">
             <div class="option-left">
-              <img src="images/cumulus.jpg" alt="Cumulus 50L" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+              <img src="/shared/images/cumulus.jpg" alt="Cumulus 50L" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
               <div class="option-info">
                 <span class="option-title">Cumulus 50L</span>
                 <span class="option-desc">Eau chaude adaptée à un usage quotidien.</span>
@@ -517,7 +517,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
           <label class="option-card">
             <div class="option-left">
-              <img src="images/climatiseur-12000-btu.webp" alt="Climatiseur 12000 BTU" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+              <img src="/shared/images/climatiseur-12000-btu.webp" alt="Climatiseur 12000 BTU" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
               <div class="option-info">
                 <span class="option-title">Climatiseur 12000 BTU</span>
                 <span class="option-desc">Confort thermique pour un espace plus grand.</span>
@@ -531,7 +531,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
           <label class="option-card">
             <div class="option-left">
-              <img src="images/climatiseur-9000-btu.jpg" alt="Climatiseur 9000 BTU" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+              <img src="/shared/images/climatiseur-9000-btu.jpg" alt="Climatiseur 9000 BTU" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
               <div class="option-info">
                 <span class="option-title">Climatiseur 9000 BTU</span>
                 <span class="option-desc">Solution compacte et efficace.</span>
@@ -545,7 +545,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
           <label class="option-card">
             <div class="option-left">
-              <img src="images/bain-huile-13-elements.jpg" alt="Bain d&#x27;huile 13 éléments" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+              <img src="/shared/images/bain-huile-13-elements.jpg" alt="Bain d&#x27;huile 13 éléments" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
               <div class="option-info">
                 <span class="option-title">Bain d&#x27;huile 13 éléments</span>
                 <span class="option-desc">Chauffage d’appoint pratique et mobile.</span>
@@ -559,7 +559,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
           <label class="option-card">
             <div class="option-left">
-              <img src="images/tv-43-pouces.jpg" alt="TV 43 pouces" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+              <img src="/shared/images/tv-43-pouces.jpg" alt="TV 43 pouces" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
               <div class="option-info">
                 <span class="option-title">TV 43 pouces</span>
                 <span class="option-desc">Équipement multimédia pour plus de confort.</span>
@@ -573,7 +573,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
           <label class="option-card">
             <div class="option-left">
-              <img src="images/plaque-cuisson-4-feux.jpg" alt="Plaque cuisson 4 feux" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+              <img src="/shared/images/plaque-cuisson-4-feux.jpg" alt="Plaque cuisson 4 feux" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
               <div class="option-info">
                 <span class="option-title">Plaque cuisson 4 feux</span>
                 <span class="option-desc">Cuisine plus pratique au quotidien.</span>
@@ -587,7 +587,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
           <label class="option-card">
             <div class="option-left">
-              <img src="images/refrigerateur-360l.jpg" alt="Réfrigérateur 360L" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+              <img src="/shared/images/refrigerateur-360l.jpg" alt="Réfrigérateur 360L" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
               <div class="option-info">
                 <span class="option-title">Réfrigérateur 360L</span>
                 <span class="option-desc">Capacité confortable pour un usage prolongé.</span>
@@ -601,7 +601,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
           <label class="option-card">
             <div class="option-left">
-              <img src="images/micro-ondes.jpg" alt="Micro-ondes" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+              <img src="/shared/images/micro-ondes.jpg" alt="Micro-ondes" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
               <div class="option-info">
                 <span class="option-title">Micro-ondes</span>
                 <span class="option-desc">Pratique pour réchauffer rapidement.</span>
@@ -616,7 +616,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
           <label class="option-card">
             <div class="option-left">
-              <img src="images/plancher-panneaux-18mm.png" alt="Plancher panneaux 18mm" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+              <img src="/shared/images/plancher-panneaux-18mm.png" alt="Plancher panneaux 18mm" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
               <div class="option-info">
                 <span class="option-title">Plancher panneaux 18mm</span>
                 <span class="option-desc">Base solide pour la finition intérieure.</span>
@@ -630,7 +630,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
           <label class="option-card">
             <div class="option-left">
-              <img src="images/revetement-sol-jerflex.jpg" alt="Revêtement sol Jerflex" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+              <img src="/shared/images/revetement-sol-jerflex.jpg" alt="Revêtement sol Jerflex" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
               <div class="option-info">
                 <span class="option-title">Revêtement sol Jerflex</span>
                 <span class="option-desc">Finition moderne et facile d’entretien.</span>
@@ -644,7 +644,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
           <label class="option-card">
             <div class="option-left">
-              <img src="images/casquette-metallique.jpg" alt="Casquette métallique" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+              <img src="/shared/images/casquette-metallique.jpg" alt="Casquette métallique" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
               <div class="option-info">
                 <span class="option-title">Casquette métallique</span>
                 <span class="option-desc">Protection supplémentaire en façade extérieure.</span>
@@ -658,7 +658,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
           <label class="option-card">
             <div class="option-left">
-              <img src="images/habillage-exterieur-decoratif.jpg" alt="Habillage extérieur décoratif" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+              <img src="/shared/images/habillage-exterieur-decoratif.jpg" alt="Habillage extérieur décoratif" class="option-thumb zoomable-image" onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
               <div class="option-info">
                 <span class="option-title">Habillage extérieur décoratif</span>
                 <span class="option-desc">Aspect extérieur plus premium et attractif.</span>
@@ -2511,7 +2511,7 @@ function doLogoutIndex(){ Auth.logout(); }
             n.style.cssText='position:fixed;bottom:24px;right:24px;z-index:9999;background:#eff6ff;border:1px solid #93c5fd;border-radius:16px;padding:14px 20px;font-size:14px;font-weight:700;color:#1d4ed8;box-shadow:0 8px 32px rgba(0,0,0,.15);max-width:360px';
             n.textContent='✅ Devis DV-'+String(__editId).padStart(4,'0')+' modifié avec succès ! Redirection...';
             document.body.appendChild(n);
-            setTimeout(function(){ n.remove(); location.href='suivi-client.html'; }, 1800);
+            setTimeout(function(){ n.remove(); location.href='/features/client-tracking/suivi-client.html'; }, 1800);
           } catch(saveErr) {
             console.error('Edit save error:', saveErr);
             const _btn2 = document.getElementById('generateBtn');
@@ -2618,7 +2618,7 @@ function doLogoutIndex(){ Auth.logout(); }
             ? '\u270f\ufe0f Devis DV-'+String(__editId).padStart(4,'0')+' modifi\u00e9 avec succ\u00e8s ! Retour vers vos devis...'
             : '\u2713 Demande enregistr\u00e9e ! Consultez votre suivi sur "Mes devis".';
           document.body.appendChild(n);
-          setTimeout(()=>{ n.remove(); if(isEditMode) location.href='suivi-client.html'; }, isEditMode?2500:5000);
+          setTimeout(()=>{ n.remove(); if(isEditMode) location.href='/features/client-tracking/suivi-client.html'; }, isEditMode?2500:5000);
         }
       }catch(err){
         console.warn('Backend sync:',err);
@@ -2660,7 +2660,7 @@ function doLogoutIndex(){ Auth.logout(); }
               ? '✏️ Devis DV-'+String(__editIdFallback).padStart(4,'0')+' modifié avec succès ! Retour vers vos devis...'
               : '✓ Demande enregistrée localement ! Consultez "Mes devis".';
             document.body.appendChild(n);
-            setTimeout(()=>{ n.remove(); if(isEdit) location.href='suivi-client.html'; }, 2500);
+            setTimeout(()=>{ n.remove(); if(isEdit) location.href='/features/client-tracking/suivi-client.html'; }, 2500);
           }
         } catch(e2){ console.warn('Fallback save failed:',e2); }
       }
@@ -2794,7 +2794,7 @@ function doLogoutIndex(){ Auth.logout(); }
         if (!document.getElementById('editCancelLink') && btn && btn.parentNode) {
           var cancelDiv = document.createElement('div');
           cancelDiv.style.cssText = 'text-align:center;margin-top:14px';
-          cancelDiv.innerHTML = '<a id="editCancelLink" href="suivi-client.html" style="color:#6b7280;font-size:13px;font-weight:600;text-decoration:none">← Annuler et retourner à mes devis</a>';
+          cancelDiv.innerHTML = '<a id="editCancelLink" href="/features/client-tracking/suivi-client.html" style="color:#6b7280;font-size:13px;font-weight:600;text-decoration:none">← Annuler et retourner à mes devis</a>';
           btn.parentNode.insertBefore(cancelDiv, btn.nextSibling);
         }
       }
@@ -2847,7 +2847,7 @@ function doLogoutIndex(){ Auth.logout(); }
       <p class="text-gray-500 text-sm mt-2">Un agent vous contactera très prochainement pour confirmer la date et l'heure.</p>
       <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
         <button onclick="document.getElementById('visiteModal').classList.add('hidden')" style="background:#f3f4f6;color:#374151;padding:10px 20px;border-radius:10px;font-weight:700;border:none;cursor:pointer;font-size:13px">Fermer</button>
-        <a href="index.html" style="background:#facc15;color:#111;padding:10px 20px;border-radius:10px;font-weight:700;text-decoration:none;font-size:13px;display:inline-flex;align-items:center;gap:6px">🏡 Retour à l'accueil</a>
+        <a href="/index.html" style="background:#facc15;color:#111;padding:10px 20px;border-radius:10px;font-weight:700;text-decoration:none;font-size:13px;display:inline-flex;align-items:center;gap:6px">🏡 Retour à l'accueil</a>
       </div>
     </div>
     </div>
@@ -2901,7 +2901,7 @@ async function demanderVisite(){
       <div style="color:#6b7280;font-size:13px;margin-bottom:20px">Un agent Chalet Mobile vous contactera très prochainement pour confirmer.</div>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
         <button onclick="document.getElementById('visiteModal').classList.add('hidden')" style="background:#f3f4f6;color:#374151;padding:10px 20px;border-radius:10px;font-weight:700;border:none;cursor:pointer;font-size:13px">Fermer</button>
-        <a href="index.html" style="background:#facc15;color:#111;padding:10px 20px;border-radius:10px;font-weight:700;text-decoration:none;font-size:13px;display:inline-flex;align-items:center;gap:6px">🏠 Retour à l'accueil</a>
+        <a href="/index.html" style="background:#facc15;color:#111;padding:10px 20px;border-radius:10px;font-weight:700;text-decoration:none;font-size:13px;display:inline-flex;align-items:center;gap:6px">🏠 Retour à l'accueil</a>
       </div>`;
   }catch(e){
     showAlert(e.message||'Erreur lors de l\'envoi.','err');
@@ -2910,6 +2910,6 @@ async function demanderVisite(){
 }
 </script>
 
-<script src="js/chatbot.js"></script>
+<script src="/features/chatbot/chatbot.js"></script>
 </body>
 </html>

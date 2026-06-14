@@ -50,8 +50,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#facc15!import
 .progress-fill{height:100%;border-radius:6px;transition:width .5s ease}
 
 </style>
-<script src="js/config.js"></script>
-<script src="js/auth.js"></script>
+<script src="/shared/core/config.js"></script>
+<script src="/shared/core/auth.js"></script>
 </head>
 <body>
 <div class="flex min-h-screen">
@@ -60,7 +60,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#facc15!import
 <aside id="sidebar" class="w-64 bg-white border-r border-gray-100 fixed top-0 left-0 h-full z-40 flex flex-col overflow-y-auto -translate-x-full lg:translate-x-0 transition-transform duration-300">
   <div class="p-5 border-b border-gray-100">
     <div class="flex items-center gap-3">
-      <img src="images/logo.png" class="w-10 h-10 rounded-lg object-cover" onerror="this.style.display='none'">
+      <img src="/shared/images/logo.png" class="w-10 h-10 rounded-lg object-cover" onerror="this.style.display='none'">
       <div class="text-xl font-black">Chalet <span class="text-yellow-400">Mobile</span></div>
     </div>
     <div class="mt-3 bg-yellow-400 text-gray-900 text-xs font-bold px-3 py-1 rounded-full inline-block">Espace Agent</div>
@@ -766,10 +766,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#facc15!import
 <div id="devisPrintArea" style="display:none"></div>
 
 <script>
-const API='';  // relative → same-origin /api (served by Flask). See js/config.js.
+const API='';  // relative → same-origin /api (served by Flask). See /shared/core/config.js.
 const tok = Auth.getToken();
 const user = Auth.getUser();
-if(!tok||!user||!['admin','agent'].includes(user.role)){location.href='login.html';}
+if(!tok||!user||!['admin','agent'].includes(user.role)){location.href='/features/auth/login.html';}
 
 // Set user info
 document.getElementById('agAv').textContent=(user.full_name||'A')[0].toUpperCase();
@@ -778,7 +778,7 @@ document.getElementById('navAv').textContent=(user.full_name||'A')[0].toUpperCas
 document.getElementById('navName').textContent=user.full_name||'Agent';
 document.getElementById('navEmail').textContent=user.email||'';
 document.getElementById('wName').textContent=(user.full_name||'Agent').split(' ')[0];
-[document.getElementById('logoutBtn'),document.getElementById('navLogout')].forEach(b=>{if(b)b.onclick=()=>{localStorage.removeItem('cm_token');localStorage.removeItem('cm_user');sessionStorage.removeItem('cm_token');sessionStorage.removeItem('cm_user');location.href='login.html';};});
+[document.getElementById('logoutBtn'),document.getElementById('navLogout')].forEach(b=>{if(b)b.onclick=()=>{localStorage.removeItem('cm_token');localStorage.removeItem('cm_user');sessionStorage.removeItem('cm_token');sessionStorage.removeItem('cm_user');location.href='/features/auth/login.html';};});
 
 function toggleSB(){document.getElementById('sidebar').classList.toggle('-translate-x-full');document.getElementById('overlay').classList.toggle('hidden');}
 function closeSB(){document.getElementById('sidebar').classList.add('-translate-x-full');document.getElementById('overlay').classList.add('hidden');}

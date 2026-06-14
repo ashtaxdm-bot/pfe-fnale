@@ -214,8 +214,8 @@
         color: #fff;
       }
     </style>
-    <script src="js/config.js"></script>
-    <script src="js/auth.js"></script>
+    <script src="/shared/core/config.js"></script>
+    <script src="/shared/core/auth.js"></script>
   </head>
   <body>
     <div class="flex min-h-screen">
@@ -227,7 +227,7 @@
         <div class="p-5 border-b border-gray-100">
           <div class="flex items-center gap-3 mb-2">
             <img
-              src="images/logo.png"
+              src="/shared/images/logo.png"
               class="w-10 h-10 rounded-lg object-cover"
               onerror="this.style.display = 'none'"
             />
@@ -1987,7 +1987,7 @@
     </div>
 
     <script>
-      const API = "";  // relative → same-origin /api (served by Flask). See js/config.js.
+      const API = "";  // relative → same-origin /api (served by Flask). See /shared/core/config.js.
       const tok = Auth.getToken();
       const user = Auth.getUser();
       if (!tok || !user || user.role !== "admin") {
@@ -1997,7 +1997,7 @@
         ) {
           // Allow demo/local mode
         } else {
-          location.href = "login.html";
+          location.href = "/features/auth/login.html";
           throw new Error("redirect");
         }
       }
@@ -2016,7 +2016,7 @@
           localStorage.removeItem("cm_user");
           sessionStorage.removeItem("cm_token");
           sessionStorage.removeItem("cm_user");
-          location.href = "login.html";
+          location.href = "/features/auth/login.html";
         };
 
       function toggleSB() {

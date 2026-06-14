@@ -140,23 +140,23 @@ nav{position:sticky;top:0;z-index:200;background:#fff;border-bottom:1px solid #E
 ::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:4px}
 @media(max-width:600px){nav{padding:0 14px}.hero{padding:28px 14px 24px}.main{padding:16px 12px}.ig{grid-template-columns:1fr}.qh{flex-direction:column;align-items:flex-start}.qact{width:100%}}
 </style>
-<script src="js/config.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/api.js"></script>
-<script src="js/state.js"></script>
-<script src="js/services/quoteService.js"></script>
+<script src="/shared/core/config.js"></script>
+<script src="/shared/core/auth.js"></script>
+<script src="/shared/core/api.js"></script>
+<script src="/shared/core/state.js"></script>
+<script src="/features/quote/quoteService.js"></script>
 </head>
 <body>
 
 <nav>
-  <a href="index.html" class="nav-logo">
-    <img src="images/logo.png" onerror="this.style.display='none'">
+  <a href="/index.html" class="nav-logo">
+    <img src="/shared/images/logo.png" onerror="this.style.display='none'">
     <span class="nav-logo-text">Chalet <em>Mobile</em></span>
   </a>
   <div class="nav-right">
     <span id="hdrUser" style="font-size:12px;color:#9CA3AF"></span>
-    <a href="simulate-quote.html" class="btn btn-gold"><i class="fa-solid fa-plus"></i> Nouveau devis</a>
-    <a href="index.html" class="btn btn-ghost">← Accueil</a>
+    <a href="/features/quote/simulate-quote.html" class="btn btn-gold"><i class="fa-solid fa-plus"></i> Nouveau devis</a>
+    <a href="/index.html" class="btn btn-ghost">← Accueil</a>
     <button onclick="doLogout()" class="btn btn-ghost">Déconnexion</button>
   </div>
 </nav>
@@ -181,8 +181,8 @@ nav{position:sticky;top:0;z-index:200;background:#fff;border-bottom:1px solid #E
     <h2 style="font-size:22px;margin-bottom:8px">Connexion requise</h2>
     <p style="color:var(--muted);margin-bottom:24px;font-size:13px">Connectez-vous pour accéder à votre espace client.</p>
     <div style="display:flex;gap:10px;justify-content:center">
-      <a href="login.html" class="btn btn-gold"><i class="fa-solid fa-right-to-bracket"></i> Se connecter</a>
-      <a href="index.html" class="btn btn-ghost">Accueil</a>
+      <a href="/features/auth/login.html" class="btn btn-gold"><i class="fa-solid fa-right-to-bracket"></i> Se connecter</a>
+      <a href="/index.html" class="btn btn-ghost">Accueil</a>
     </div>
   </div>
 </div>
@@ -227,7 +227,7 @@ nav{position:sticky;top:0;z-index:200;background:#fff;border-bottom:1px solid #E
           <div class="ei">📋</div>
           <h3>Aucun devis actif</h3>
           <p>Vous n'avez pas encore soumis de demande ou tous vos dossiers sont archivés.</p>
-          <a href="simulate-quote.html" class="btn btn-gold"><i class="fa-solid fa-plus"></i> Faire ma première demande</a>
+          <a href="/features/quote/simulate-quote.html" class="btn btn-gold"><i class="fa-solid fa-plus"></i> Faire ma première demande</a>
         </div>
       </div>
     </div>
@@ -678,7 +678,7 @@ function goModDirect(id){
   const pf={editMode:true,editId:q.id,wilaya:q.wilaya||'',phone:q.phone||'',email:user?.email||'',model:q.model||q.chalet_type||'Mobile Basic',chalet_type:q.chalet_type||'mobile',surface:q.surface||'',message:q.message||'',options:q.options||[],total_price:q.total_price||0,client_name:q.client_name||user?.full_name||''};
   localStorage.setItem('cm_sq_prefill',JSON.stringify(pf));
   toast('Redirection vers le formulaire de devis...','info');
-  setTimeout(()=>{location.href='simulate-quote.html?edit='+q.id},600);
+  setTimeout(()=>{location.href='/features/quote/simulate-quote.html?edit='+q.id},600);
 }
 
 function confirmCancel(){
@@ -762,6 +762,6 @@ async function btnRefresh(btn){
 
 document.addEventListener('DOMContentLoaded',init);
 </script>
-<script src="js/chatbot.js"></script>
+<script src="/features/chatbot/chatbot.js"></script>
 </body>
 </html>
