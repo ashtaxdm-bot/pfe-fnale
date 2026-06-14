@@ -50,6 +50,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#facc15!import
 .progress-fill{height:100%;border-radius:6px;transition:width .5s ease}
 
 </style>
+<script src="js/config.js"></script>
 <script src="js/auth.js"></script>
 </head>
 <body>
@@ -765,7 +766,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#facc15!import
 <div id="devisPrintArea" style="display:none"></div>
 
 <script>
-const API='http://127.0.0.1:5000';
+const API='';  // relative → same-origin /api (served by Flask). See js/config.js.
 const tok = Auth.getToken();
 const user = Auth.getUser();
 if(!tok||!user||!['admin','agent'].includes(user.role)){location.href='login.html';}

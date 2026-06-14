@@ -93,7 +93,11 @@ body::before{
 .resend{text-align:center;font-size:13px;color:var(--sub);margin-bottom:14px}
 .resend button{background:none;border:none;color:var(--gold);font-weight:800;cursor:pointer;font-family:inherit;font-size:13px}
 </style>
+<script src="js/config.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script src="js/state.js"></script>
+<script src="js/services/authService.js"></script>
 </head>
 <body>
 
@@ -238,7 +242,7 @@ body::before{
 </div>
 
 <script>
-const API='http://127.0.0.1:5000';
+// API base now comes from CONFIG (relative /api) via the shared api.js layer.
 let acType='client',fpEmail='',fpCode='';
 
 function goTab(t){
@@ -252,15 +256,11 @@ function al(id,msg,type){const e=document.getElementById(id);e.textContent=msg;e
 function clr(id){document.getElementById(id).className='al';}
 function save(token,user){const remember=document.getElementById('rem')?.checked||true;Auth.saveSession(token,user,remember);}
 function go(role){Auth.redirectAfterLogin(role);}
+// Single communication point — delegates to the shared api.js layer (relative /api).
+// On HTTP error or {success:false} this throws, which each caller catches and
+// handles with its existing localStorage fallback.
 async function post(path,body){
-  const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-  const ct=r.headers.get('content-type')||'';
-  if(!ct.includes('application/json')){
-    // Flask pas lancé — retourne du HTML → lever une erreur propre
-    throw new Error('API indisponible — mode local activé');
-  }
-  const d=await r.json();
-  return d;
+  return api.post(path, body);
 }
 
 async function doLogin(){

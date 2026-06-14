@@ -140,7 +140,11 @@ nav{position:sticky;top:0;z-index:200;background:#fff;border-bottom:1px solid #E
 ::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:4px}
 @media(max-width:600px){nav{padding:0 14px}.hero{padding:28px 14px 24px}.main{padding:16px 12px}.ig{grid-template-columns:1fr}.qh{flex-direction:column;align-items:flex-start}.qact{width:100%}}
 </style>
+<script src="js/config.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script src="js/state.js"></script>
+<script src="js/services/quoteService.js"></script>
 </head>
 <body>
 
@@ -404,7 +408,7 @@ nav{position:sticky;top:0;z-index:200;background:#fff;border-bottom:1px solid #E
 </div>
 
 <script>
-const API='http://127.0.0.1:5000';
+// API base now comes from CONFIG (relative /api) via the shared api.js layer.
 let user=null,allD=[],curQ=null,curTab='actifs';
 
 function esc(t){return String(t||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
@@ -465,14 +469,11 @@ async function loadAll(){
   const tok = Auth.getToken();
   if(tok){
     try{
-      const r=await fetch(API+'/api/quotes',{headers:{'Authorization':'Bearer '+tok}});
-      if(r.ok){
-        const d=await r.json();
-        const bq=(d.quotes||[]).filter(q=>!q.email||q.email.toLowerCase()===email);
-        const merged=[...bq];
-        localQ.forEach(lq=>{if(!merged.find(bq2=>bq2.id===lq.id))merged.push(lq)});
-        allD=merged;
-      }else{allD=localQ}
+      const d=await QuoteService.list();
+      const bq=(d.quotes||[]).filter(q=>!q.email||q.email.toLowerCase()===email);
+      const merged=[...bq];
+      localQ.forEach(lq=>{if(!merged.find(bq2=>bq2.id===lq.id))merged.push(lq)});
+      allD=merged;
     }catch(e){allD=localQ}
   }else{allD=localQ}
   if(allD.length)localStorage.setItem('cm_my_quotes_'+email,JSON.stringify(allD));
@@ -702,9 +703,11 @@ function execCancel(){
   // Backend sync
   const tok = Auth.getToken();
   if(tok){
-    fetch(API+'/api/quotes/'+curQ.id+'/status',{method:'PUT',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},body:JSON.stringify({status:'Annule'})}).catch(()=>{});
+    // NOTE: backend does not yet accept "Annule" (AUDIT_REPORT.md M1) — the
+    // .catch keeps the cancel working locally until the status is whitelisted.
+    QuoteService.updateStatus(curQ.id, CONFIG.STATUS.CANCELLED).catch(()=>{});
     const note=`[ANNULATION CLIENT ${new Date().toLocaleString('fr-FR')}]\nMotif: ${reason||'Non spécifié'}`;
-    fetch(API+'/api/quotes/'+curQ.id+'/note',{method:'PUT',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},body:JSON.stringify({agent_note:note})}).catch(()=>{});
+    QuoteService.updateNote(curQ.id, note).catch(()=>{});
   }
   const idx=allD.findIndex(q=>q.id===curQ.id);
   if(idx>=0)allD[idx]._ex=newEx;

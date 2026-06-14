@@ -117,7 +117,11 @@
     }
   @keyframes slideIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 </style>
+<script src="js/config.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script src="js/state.js"></script>
+<script src="js/services/quoteService.js"></script>
 </head>
 <body class="font-sans text-gray-800">
   <header class="bg-white/90 backdrop-blur shadow-sm fixed w-full z-50 border-b border-slate-200/70">
@@ -2501,7 +2505,7 @@ function doLogoutIndex(){ Auth.logout(); }
             localStorage.setItem('cm_agent_notifs',JSON.stringify(notifs.slice(0,100)));
             // Also fire backend sync in background (no await)
             const tok2=window.__sqToken||localStorage.getItem('cm_token')||'';
-            if(tok2) fetch('http://127.0.0.1:5000/api/quotes/'+__editId+'/update',{method:'PUT',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok2},body:JSON.stringify(updatedQ)}).catch(function(){});
+            if(tok2) fetch('/api/quotes/'+__editId+'/update',{method:'PUT',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok2},body:JSON.stringify(updatedQ)}).catch(function(){});
             // Show success toast
             const n=document.createElement('div');
             n.style.cssText='position:fixed;bottom:24px;right:24px;z-index:9999;background:#eff6ff;border:1px solid #93c5fd;border-radius:16px;padding:14px 20px;font-size:14px;font-weight:700;color:#1d4ed8;box-shadow:0 8px 32px rgba(0,0,0,.15);max-width:360px';
@@ -2563,8 +2567,8 @@ function doLogoutIndex(){ Auth.logout(); }
         };
         // In edit mode: PUT to update existing quote; otherwise POST to create
         const apiUrl = __editId
-          ? 'http://127.0.0.1:5000/api/quotes/'+__editId+'/update'
-          : 'http://127.0.0.1:5000/api/quotes/submit';
+          ? '/api/quotes/'+__editId+'/update'
+          : '/api/quotes/submit';
         const apiMethod = __editId ? 'PUT' : 'POST';
         const resp = await fetch(apiUrl,{
           method: apiMethod,
@@ -2877,7 +2881,7 @@ async function demanderVisite(){
       return;
     }
     const tok=window.__sqToken||localStorage.getItem('cm_token')||sessionStorage.getItem('cm_token')||'';
-    const r=await fetch('http://127.0.0.1:5000/api/quotes/'+lastQuoteId+'/demander-visite',{
+    const r=await fetch('/api/quotes/'+lastQuoteId+'/demander-visite',{
       method:'PUT',
       headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},
       body:JSON.stringify({visite_date:date,visite_heure:heure})

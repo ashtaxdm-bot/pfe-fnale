@@ -97,7 +97,11 @@
 
 
         </style>
+<script src="js/config.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script src="js/state.js"></script>
+<script src="js/services/contactService.js"></script>
 </head>
 
 <body class="bg-softbg text-darktext">
@@ -527,13 +531,7 @@ async function sendContact(e){
   btn.disabled=true;
   btn.innerHTML='<i class="fa-solid fa-spinner fa-spin mr-2"></i>Envoi en cours...';
   try{
-    const r=await fetch('http://127.0.0.1:5000/api/contact',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({name,email,phone,wilaya,message})
-    });
-    const d=await r.json();
-    if(!d.success)throw new Error(d.message||'Erreur serveur');
+    await ContactService.send({name,email,phone,wilaya,message});
     al.className='p-4 rounded-xl text-sm font-semibold bg-green-100 border border-green-300 text-green-700';
     al.innerHTML='✅ <strong>Message envoyé avec succès !</strong> Un agent Chalet Mobile vous contactera'
       +(phone?' par téléphone au <strong>'+phone+'</strong> ou':'')+' par email à <strong>'+email+'</strong> dans les plus brefs délais.';
@@ -710,7 +708,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
 <script>
 // ── NOTIFICATIONS CLIENT ──
-const API_URL = 'http://127.0.0.1:5000';
+// API base now comes from CONFIG (relative /api) — see js/config.js.
 let notifPanelOpen = false;
 
 function toggleNotifPanel() {
@@ -771,13 +769,10 @@ async function loadClientNotifications() {
 
   // ── Aussi essayer l'API (si backend lancé) ──
   try {
-    const r = await fetch(API_URL+'/api/contact/my-replies?email='+encodeURIComponent(user.email||''));
-    if(r.ok){
-      const d = await r.json();
-      (d.messages||[]).filter(m=>m.agent_reply).forEach(m=>{
-        notifs.push({icon:'💬',title:'Réponse agent',text:m.agent_reply.substring(0,70),bg:'#f0fdf4',link:'suivi-client.html'});
-      });
-    }
+    const d = await ContactService.myReplies(user.email||'');
+    (d.messages||[]).filter(m=>m.agent_reply).forEach(m=>{
+      notifs.push({icon:'💬',title:'Réponse agent',text:m.agent_reply.substring(0,70),bg:'#f0fdf4',link:'suivi-client.html'});
+    });
   } catch(e) {}
 
   if(notifs.length > 0) {
