@@ -1,969 +1,1058 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
+  <head>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.tailwindcss.com"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Location Saisonnière Bord de Mer - Chalet Mobile</title>
-
-<style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial, Helvetica, sans-serif;
-}
-.points-title{
-display:flex;
-align-items:center;
-gap:12px;
-font-size:32px;
-font-weight:700;
-margin-bottom:35px;
-}
-.points-title{
-display:flex;
-align-items:center;
-gap:12px;
-font-size:32px;
-font-weight:700;
-margin-bottom:35px;
-}
-
-.points-title svg{
-color:#d49a00;
-width:30px;
-height:30px;
-}
-
-.points-grid{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:22px;
-}
-
-.points-card{
-display:flex;
-align-items:center;
-gap:14px;
-background:#f8f1d8;
-border:1px solid #f0d38a;
-padding:20px;
-border-radius:16px;
-}
-
-.points-check{
-background:#f4c95d;
-width:32px;
-height:32px;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-}
-
-.points-check svg{
-color:white;
-width:16px;
-height:16px;
-}
-.points-title svg{
-color:#d49a00;
-width:30px;
-height:30px;
-}
-.advantages-title{
-display:flex;
-align-items:center;
-gap:12px;
-font-size:32px;
-font-weight:700;
-margin-bottom:40px;
-}
-
-.advantages-title svg{
-color:#d49a00;
-width:30px;
-height:30px;
-}
-
-.advantages-grid{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:25px;
-}
-
-.adv-card{
-display:flex;
-align-items:center;
-gap:15px;
-background:#f8f1d8;
-border:1px solid #f0d38a;
-padding:22px;
-border-radius:18px;
-transition:0.2s;
-}
-
-.adv-card:hover{
-transform:translateY(-3px);
-box-shadow:0 10px 25px rgba(0,0,0,0.06);
-}
-
-.check{
-background:#f4c95d;
-width:36px;
-height:36px;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-}
-
-.check svg{
-color:white;
-width:18px;
-height:18px;
-}
-.equip-title{
-display:flex;
-align-items:center;
-gap:12px;
-font-size:32px;
-font-weight:700;
-margin-bottom:35px;
-}
-
-.equip-title svg{
-color:#d49a00;
-width:30px;
-height:30px;
-}
-
-.equip-grid{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:22px;
-}
-
-.equip-card{
-display:flex;
-align-items:center;
-gap:15px;
-background:#f3f4f6;
-padding:22px;
-border-radius:18px;
-border:1px solid transparent;
-transition:0.2s;
-}
-
-.equip-card:hover{
-border:1px solid #e7b94f;
-box-shadow:0 10px 25px rgba(0,0,0,0.05);
-}
-
-.equip-check{
-background:#f4c95d;
-width:34px;
-height:34px;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-}
-
-.equip-check svg{
-color:white;
-width:18px;
-height:18px;
-}
-.ideal-title{
-display:flex;
-align-items:center;
-gap:12px;
-font-size:32px;
-font-weight:700;
-margin-bottom:35px;
-}
-
-.ideal-title svg{
-color:#d49a00;
-width:30px;
-height:30px;
-}
-
-.ideal-grid{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:22px;
-}
-
-.ideal-card{
-display:flex;
-align-items:center;
-gap:15px;
-background:#f3f4f6;
-padding:22px;
-border-radius:18px;
-transition:0.2s;
-}
-
-.ideal-card:hover{
-box-shadow:0 10px 25px rgba(0,0,0,0.05);
-}
-
-.ideal-check{
-background:#f0b400;
-width:36px;
-height:36px;
-border-radius:10px;
-display:flex;
-align-items:center;
-justify-content:center;
-}
-
-.ideal-check svg{
-color:black;
-width:18px;
-height:18px;
-}
-body{
-background:#f6f7f9;
-color:#1a1a1a;
-line-height:1.6;
-}
-
-/* CONTAINER */
-
-.container{
-max-width:1200px;
-margin:auto;
-padding:60px 20px;
-}
-
-/* HEADER */
-
-header{
-background:white;
-border-bottom:1px solid #eee;
-position:sticky;
-top:0;
-z-index:100;
-}
-
-.nav{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:15px 20px;
-max-width:1200px;
-margin:auto;
-}
-
-.logo{
-display:flex;
-align-items:center;
-gap:10px;
-font-weight:bold;
-font-size:22px;
-color:#d49a00;
-}
-
-.logo img{
-width:45px;
-}
-
-.menu{
-font-size:24px;
-cursor:pointer;
-}
-
-/* HERO */
-
-.hero{
-padding:60px 20px;
-background:white;
-border-bottom:1px solid #eee;
-}
-
-.badge{
-display:inline-block;
-background:#fff4cc;
-padding:10px 20px;
-border-radius:30px;
-font-weight:bold;
-color:#b78100;
-margin-bottom:20px;
-}
-
-.hero h1{
-font-size:42px;
-margin-bottom:20px;
-}
-
-.subtitle{
-color:#666;
-margin-bottom:30px;
-font-size:18px;
-}
-.section-title{
-display:flex;
-align-items:center;
-justify-content:center;
-gap:10px;
-font-size:32px;
-margin-bottom:40px;
-text-align:center;
-}
-.section-title svg{
-width:28px;
-height:28px;
-color:#d49a00;
-}
-.price{
-background:#f6edd9;
-padding:25px;
-border-radius:16px;
-font-size:32px;
-font-weight:bold;
-}
-
-/* TITLES */
-
-.section-title{
-font-size:30px;
-margin-bottom:30px;
-margin-top:20px;
-font-weight:700;
-}
-
-/* GRID */
-.badge{
-display:inline-flex;
-align-items:center;
-gap:8px;
-background:#fff4cc;
-padding:10px 20px;
-border-radius:30px;
-font-weight:bold;
-color:#b78100;
-}
-
-.section-title{
-display:flex;
-align-items:center;
-gap:10px;
-font-size:32px;
-margin-bottom:30px;
-}
-
-.section-title svg{
-color:#d49a00;
-}
-.grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:25px;
-margin-top:40px;
-}
-
-.card{
-background:#f3f4f6;
-padding:28px;
-border-radius:18px;
-transition:0.2s;
-}
-
-.card:hover{
-transform:translateY(-4px);
-box-shadow:0 15px 35px rgba(0,0,0,0.08);
-}
-
-.icon{
-font-size:26px;
-color:#d49a00;
-margin-bottom:12px;
-}
-
-.label{
-display:block;
-font-size:14px;
-color:#6b7280;
-margin-bottom:6px;
-}
-
-.value{
-font-size:22px;
-font-weight:700;
-color:#111827;
-}
-
-.section-title{
-font-size:32px;
-margin-bottom:20px;
-}
-
-
-.card h3{
-font-size:16px;
-margin-bottom:10px;
-color:#777;
-}
-
-.card p{
-font-size:24px;
-font-weight:bold;
-}
-
-/* DESCRIPTION */
-
-.description{
-background:white;
-padding:35px;
-border-radius:18px;
-line-height:1.9;
-box-shadow:0 8px 25px rgba(0,0,0,0.04);
-}
-
-/* LIST BOX */
-
-.list-box{
-background:#fff9e6;
-padding:22px;
-border-radius:16px;
-border:1px solid #f3d99b;
-font-weight:500;
-transition:0.2s;
-}
-
-.list-box:hover{
-background:#fff3cc;
-transform:translateY(-3px);
-}
-
-/* CTA */
-
-.cta{
-margin-top:80px;
-background:linear-gradient(90deg,#e0a000,#f4b400);
-padding:70px 20px;
-text-align:center;
-color:black;
-}
-
-.cta h2{
-font-size:38px;
-margin-bottom:15px;
-}
-
-.cta p{
-font-size:18px;
-}
-
-.cta-buttons{
-display:flex;
-justify-content:center;
-gap:20px;
-margin-top:35px;
-flex-wrap:wrap;
-}
-
-/* BUTTONS */
-
-.btn{
-padding:18px 32px;
-border-radius:14px;
-font-weight:bold;
-cursor:pointer;
-display:inline-block;
-text-decoration:none;
-transition:0.2s;
-}
-
-.btn-black{
-background:black;
-color:white;
-}
-
-.btn-black:hover{
-background:#222;
-}
-
-.btn-white{
-background:white;
-color:black;
-}
-
-.btn-white:hover{
-background:#f3f3f3;
-}
-
-.btn-gold{
-background:#e0a000;
-color:white;
-}
-
-.btn-gold:hover{
-background:#c88f00;
-}
-.description-title{
-display:flex;
-align-items:center;
-gap:12px;
-font-size:32px;
-font-weight:700;
-margin-bottom:30px;
-}
-
-.description-title svg{
-width:30px;
-height:30px;
-color:#d49a00;
-}
-
-.description-card{
-background:white;
-padding:40px;
-border-radius:20px;
-box-shadow:0 10px 25px rgba(0,0,0,0.05);
-line-height:1.9;
-font-size:17px;
-color:#374151;
-}
-
-.description-card p{
-margin-bottom:20px;
-}
-</style>
-<script src="/shared/core/auth.js"></script>
-</head>
-
-<body style="padding-top:72px">
-
-<header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-white shadow-sm">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Location Saisonnière Bord de Mer - Chalet Mobile</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .points-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 35px;
+      }
+      .points-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 35px;
+      }
+
+      .points-title svg {
+        color: #d49a00;
+        width: 30px;
+        height: 30px;
+      }
+
+      .points-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+      }
+
+      .points-card {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: #f8f1d8;
+        border: 1px solid #f0d38a;
+        padding: 20px;
+        border-radius: 16px;
+      }
+
+      .points-check {
+        background: #f4c95d;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .points-check svg {
+        color: white;
+        width: 16px;
+        height: 16px;
+      }
+      .points-title svg {
+        color: #d49a00;
+        width: 30px;
+        height: 30px;
+      }
+      .advantages-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 40px;
+      }
+
+      .advantages-title svg {
+        color: #d49a00;
+        width: 30px;
+        height: 30px;
+      }
+
+      .advantages-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+      }
+
+      .adv-card {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        background: #f8f1d8;
+        border: 1px solid #f0d38a;
+        padding: 22px;
+        border-radius: 18px;
+        transition: 0.2s;
+      }
+
+      .adv-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+      }
+
+      .check {
+        background: #f4c95d;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .check svg {
+        color: white;
+        width: 18px;
+        height: 18px;
+      }
+      .equip-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 35px;
+      }
+
+      .equip-title svg {
+        color: #d49a00;
+        width: 30px;
+        height: 30px;
+      }
+
+      .equip-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+      }
+
+      .equip-card {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        background: #f3f4f6;
+        padding: 22px;
+        border-radius: 18px;
+        border: 1px solid transparent;
+        transition: 0.2s;
+      }
+
+      .equip-card:hover {
+        border: 1px solid #e7b94f;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      }
+
+      .equip-check {
+        background: #f4c95d;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .equip-check svg {
+        color: white;
+        width: 18px;
+        height: 18px;
+      }
+      .ideal-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 35px;
+      }
+
+      .ideal-title svg {
+        color: #d49a00;
+        width: 30px;
+        height: 30px;
+      }
+
+      .ideal-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+      }
+
+      .ideal-card {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        background: #f3f4f6;
+        padding: 22px;
+        border-radius: 18px;
+        transition: 0.2s;
+      }
+
+      .ideal-card:hover {
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      }
+
+      .ideal-check {
+        background: #f0b400;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .ideal-check svg {
+        color: black;
+        width: 18px;
+        height: 18px;
+      }
+      body {
+        background: #f6f7f9;
+        color: #1a1a1a;
+        line-height: 1.6;
+      }
+
+      /* CONTAINER */
+
+      .container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 60px 20px;
+      }
+
+      /* HEADER */
+
+      header {
+        background: white;
+        border-bottom: 1px solid #eee;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: bold;
+        font-size: 22px;
+        color: #d49a00;
+      }
+
+      .logo img {
+        width: 45px;
+      }
+
+      .menu {
+        font-size: 24px;
+        cursor: pointer;
+      }
+
+      /* HERO */
+
+      .hero {
+        padding: 60px 20px;
+        background: white;
+        border-bottom: 1px solid #eee;
+      }
+
+      .badge {
+        display: inline-block;
+        background: #fff4cc;
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-weight: bold;
+        color: #b78100;
+        margin-bottom: 20px;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+        margin-bottom: 20px;
+      }
+
+      .subtitle {
+        color: #666;
+        margin-bottom: 30px;
+        font-size: 18px;
+      }
+      .section-title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: 32px;
+        margin-bottom: 40px;
+        text-align: center;
+      }
+      .section-title svg {
+        width: 28px;
+        height: 28px;
+        color: #d49a00;
+      }
+      .price {
+        background: #f6edd9;
+        padding: 25px;
+        border-radius: 16px;
+        font-size: 32px;
+        font-weight: bold;
+      }
+
+      /* TITLES */
+
+      .section-title {
+        font-size: 30px;
+        margin-bottom: 30px;
+        margin-top: 20px;
+        font-weight: 700;
+      }
+
+      /* GRID */
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #fff4cc;
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-weight: bold;
+        color: #b78100;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 32px;
+        margin-bottom: 30px;
+      }
+
+      .section-title svg {
+        color: #d49a00;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        margin-top: 40px;
+      }
+
+      .card {
+        background: #f3f4f6;
+        padding: 28px;
+        border-radius: 18px;
+        transition: 0.2s;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+      }
+
+      .icon {
+        font-size: 26px;
+        color: #d49a00;
+        margin-bottom: 12px;
+      }
+
+      .label {
+        display: block;
+        font-size: 14px;
+        color: #6b7280;
+        margin-bottom: 6px;
+      }
+
+      .value {
+        font-size: 22px;
+        font-weight: 700;
+        color: #111827;
+      }
+
+      .section-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+      }
+
+      .card h3 {
+        font-size: 16px;
+        margin-bottom: 10px;
+        color: #777;
+      }
+
+      .card p {
+        font-size: 24px;
+        font-weight: bold;
+      }
+
+      /* DESCRIPTION */
+
+      .description {
+        background: white;
+        padding: 35px;
+        border-radius: 18px;
+        line-height: 1.9;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+      }
+
+      /* LIST BOX */
+
+      .list-box {
+        background: #fff9e6;
+        padding: 22px;
+        border-radius: 16px;
+        border: 1px solid #f3d99b;
+        font-weight: 500;
+        transition: 0.2s;
+      }
+
+      .list-box:hover {
+        background: #fff3cc;
+        transform: translateY(-3px);
+      }
+
+      /* CTA */
+
+      .cta {
+        margin-top: 80px;
+        background: linear-gradient(90deg, #e0a000, #f4b400);
+        padding: 70px 20px;
+        text-align: center;
+        color: black;
+      }
+
+      .cta h2 {
+        font-size: 38px;
+        margin-bottom: 15px;
+      }
+
+      .cta p {
+        font-size: 18px;
+      }
+
+      .cta-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 35px;
+        flex-wrap: wrap;
+      }
+
+      /* BUTTONS */
+
+      .btn {
+        padding: 18px 32px;
+        border-radius: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        display: inline-block;
+        text-decoration: none;
+        transition: 0.2s;
+      }
+
+      .btn-black {
+        background: black;
+        color: white;
+      }
+
+      .btn-black:hover {
+        background: #222;
+      }
+
+      .btn-white {
+        background: white;
+        color: black;
+      }
+
+      .btn-white:hover {
+        background: #f3f3f3;
+      }
+
+      .btn-gold {
+        background: #e0a000;
+        color: white;
+      }
+
+      .btn-gold:hover {
+        background: #c88f00;
+      }
+      .description-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 30px;
+      }
+
+      .description-title svg {
+        width: 30px;
+        height: 30px;
+        color: #d49a00;
+      }
+
+      .description-card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        line-height: 1.9;
+        font-size: 17px;
+        color: #374151;
+      }
+
+      .description-card p {
+        margin-bottom: 20px;
+      }
+    </style>
+    <script src="/shared/core/auth.js"></script>
+  </head>
+
+  <body style="padding-top: 72px">
+    <header
+      id="navbar"
+      class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-white shadow-sm"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between"
+      >
         <div class="flex items-center gap-3">
-            <img src="/shared/images/logo.png" alt="Logo Chalet Mobile" class="h-10" onerror="this.style.display='none'">
-            <span class="text-2xl font-bold text-black">Chalet <span class="text-primary">Mobile</span></span>
+          <img
+            src="/shared/images/logo.png"
+            alt="Logo Chalet Mobile"
+            class="h-10"
+            onerror="this.style.display = 'none'"
+          />
+          <span class="text-2xl font-bold text-black"
+            >Chalet <span class="text-primary">Mobile</span></span
+          >
         </div>
         <nav class="hidden md:flex gap-8 text-sm font-medium">
-            <a href="/index.html" class="hover:text-primary transition">Accueil</a>
-            <a href="/features/model/models-gallery.html" class="text-primary font-bold">Modèles</a>
-            <a href="/index.html#contactForm" class="hover:text-primary transition">Contact</a>
+          <a href="/index.html" class="hover:text-primary transition"
+            >Accueil</a
+          >
+          <a
+            href="/features/model/models-gallery.html"
+            class="text-primary font-bold"
+            >Modèles</a
+          >
+          <a
+            href="/index.html#contactForm"
+            class="hover:text-primary transition"
+            >Contact</a
+          >
         </nav>
         <div class="hidden md:flex items-center gap-3">
-            <!-- Auth: shown when logged in -->
-            <div id="navUser" style="display:none" class="flex items-center gap-2">
-                <div class="w-8 h-8 rounded-full bg-primary text-white font-bold text-sm flex items-center justify-center" id="navInitial">?</div>
-                <span class="text-sm font-semibold text-gray-800" id="navName"></span>
-                <button onclick="Auth.logout()" class="text-xs bg-red-50 border border-red-200 text-red-600 px-3 py-1 rounded-full font-bold hover:bg-red-100 transition cursor-pointer">Déco.</button>
+          <!-- Auth: shown when logged in -->
+          <div
+            id="navUser"
+            style="display: none"
+            class="flex items-center gap-2"
+          >
+            <div
+              class="w-8 h-8 rounded-full bg-primary text-white font-bold text-sm flex items-center justify-center"
+              id="navInitial"
+            >
+              ?
             </div>
-            <!-- Auth: shown when logged out -->
-            <a id="navLogin" href="/features/auth/login.html" class="text-sm font-medium text-gray-600 hover:text-primary transition">Connexion</a>
-            <a href="/features/quote/simulate-quote.html" class="bg-primary text-white px-5 py-2 rounded-full text-sm font-semibold hover:scale-105 transition">Demander un devis</a>
+            <span
+              class="text-sm font-semibold text-gray-800"
+              id="navName"
+            ></span>
+            <button
+              onclick="Auth.logout()"
+              class="text-xs bg-red-50 border border-red-200 text-red-600 px-3 py-1 rounded-full font-bold hover:bg-red-100 transition cursor-pointer"
+            >
+              Déco.
+            </button>
+          </div>
+          <!-- Auth: shown when logged out -->
+          <a
+            id="navLogin"
+            href="/features/auth/login.html"
+            class="text-sm font-medium text-gray-600 hover:text-primary transition"
+            >Connexion</a
+          >
+          <a
+            href="/features/quote/simulate-quote.html"
+            class="bg-primary text-white px-5 py-2 rounded-full text-sm font-semibold hover:scale-105 transition"
+            >Demander un devis</a
+          >
         </div>
-        <button id="menuBtn" class="md:hidden text-xl border-0 bg-transparent cursor-pointer">
-            <i class="fa-solid fa-bars"></i>
+        <button
+          id="menuBtn"
+          class="md:hidden text-xl border-0 bg-transparent cursor-pointer"
+        >
+          <i class="fa-solid fa-bars"></i>
         </button>
-    </div>
-    <div id="mobileMenu" class="hidden md:hidden bg-white shadow border-t">
+      </div>
+      <div id="mobileMenu" class="hidden md:hidden bg-white shadow border-t">
         <nav class="flex flex-col gap-4 px-6 py-5 text-sm font-medium">
-            <a href="/index.html">Accueil</a>
-            <a href="/features/model/models-gallery.html" class="text-primary font-bold">Modèles</a>
-            <a href="/index.html#contactForm">Contact</a>
-            <div id="navUserMobile" style="display:none" class="flex items-center gap-2 py-1">
-                <div class="w-7 h-7 rounded-full bg-primary text-white font-bold text-xs flex items-center justify-center" id="navInitialMobile">?</div>
-                <span class="text-sm font-semibold" id="navNameMobile"></span>
-                <button onclick="Auth.logout()" class="text-xs bg-red-50 border border-red-200 text-red-600 px-3 py-1 rounded-full font-bold">Déco.</button>
+          <a href="/index.html">Accueil</a>
+          <a
+            href="/features/model/models-gallery.html"
+            class="text-primary font-bold"
+            >Modèles</a
+          >
+          <a href="/index.html#contactForm">Contact</a>
+          <div
+            id="navUserMobile"
+            style="display: none"
+            class="flex items-center gap-2 py-1"
+          >
+            <div
+              class="w-7 h-7 rounded-full bg-primary text-white font-bold text-xs flex items-center justify-center"
+              id="navInitialMobile"
+            >
+              ?
             </div>
-            <a id="navLoginMobile" href="/features/auth/login.html">Connexion</a>
-            <a href="/features/quote/simulate-quote.html" class="bg-primary text-white text-center py-2 rounded-full font-semibold">Demander un devis</a>
+            <span class="text-sm font-semibold" id="navNameMobile"></span>
+            <button
+              onclick="Auth.logout()"
+              class="text-xs bg-red-50 border border-red-200 text-red-600 px-3 py-1 rounded-full font-bold"
+            >
+              Déco.
+            </button>
+          </div>
+          <a id="navLoginMobile" href="/features/auth/login.html">Connexion</a>
+          <a
+            href="/features/quote/simulate-quote.html"
+            class="bg-primary text-white text-center py-2 rounded-full font-semibold"
+            >Demander un devis</a
+          >
         </nav>
+      </div>
+    </header>
+
+    <div style="width: 100%; height: 380px; overflow: hidden">
+      <img
+        src="/shared/images/wh_mer.jpeg"
+        style="width: 100%; height: 100%; object-fit: cover"
+        alt="Chalet Mobile"
+        loading="lazy"
+      />
     </div>
-</header>
 
-
-
-
-<div style="width:100%;height:380px;overflow:hidden">
-  <img src="/shared/images/wh_mer.jpeg" style="width:100%;height:100%;object-fit:cover" alt="Chalet Mobile" loading="lazy">
-</div>
-
-<section class="hero container">
-
-<div class="badge">
-<i data-lucide="trending-up"></i>
-Investissement Locatif
-</div>
-<h1>Location Saisonnière Bord de Mer</h1>
-
-<p class="subtitle">
-Investissez et générez des revenus avec ce chalet touristique clé en main
-</p>
-
-<div class="price">
-Prix : 269 millions DA
-</div>
-
-</section>
-<h2 class="section-title">
-<i data-lucide="ruler"></i>
-Caractéristiques Techniques
-</h2>
-<div class="grid">
-
-<div class="card">
-<div class="icon">📏</div>
-<span class="label">Surface</span>
-<h3>80 m²</h3>
-</div>
-
-<div class="card">
-<div class="icon">🛏</div>
-<span class="label">Chambres</span>
-<h3>3 chambres</h3>
-</div>
-
-<div class="card">
-<div class="icon">🛁</div>
-<span class="label">Salle de bain</span>
-<h3>2 salles de bain</h3>
-</div>
-
-<div class="card">
-<div class="icon">🚚</div>
-<span class="label">Livraison</span>
-<h3>30-45 jours</h3>
-</div>
-
-<div class="card">
-<div class="icon">👨‍🍳</div>
-<span class="label">Cuisine</span>
-<h3>Cuisine équipée premium</h3>
-</div>
-
-<div class="card">
-<div class="icon">🛡</div>
-<span class="label">Garantie</span>
-<h3>10 ans structure</h3>
-</div>
-
-</div>
-
-
-<section class="container">
-
-<h2 class="description-title">
-<i data-lucide="sparkles"></i>
-Description Détaillée
-</h2>
-
-<div class="description-card">
-
-<p>
-Ce magnifique chalet en bord de mer représente l'investissement locatif idéal pour générer des revenus passifs importants dans le secteur touristique algérien en pleine expansion.
-</p>
-
-<p>
-Conçu spécifiquement pour la location saisonnière haut de gamme, ce chalet de 80m² offre un confort exceptionnel qui séduira vos locataires les plus exigeants.
-</p>
-
-<p>
-Avec ses 3 chambres spacieuses pouvant accueillir jusqu'à 6-8 personnes, ce chalet est parfait pour les familles et groupes d'amis en vacances.
-</p>
-
-<p>
-La cuisine équipée haut de gamme comprend tous les électroménagers nécessaires pour préparer les repas en tout confort.
-</p>
-
-<p>
-Production 100% algérienne avec des matériaux de qualité supérieure sélectionnés pour résister aux conditions climatiques côtières.
-</p>
-
-<p>
-Installation rapide et garantie constructeur de 10 ans.
-</p>
-
-</div>
-
-</section>
-
-
-
-<section class="container">
-
-<h2 class="advantages-title">
-<i data-lucide="star"></i>
-Avantages Principaux
-</h2>
-
-<div class="advantages-grid">
-
-<div class="adv-card">
-<div class="check"><i data-lucide="check"></i></div>
-<p>Rentabilité locative élevée (ROI sous 5-7 ans)</p>
-</div>
-
-<div class="adv-card">
-<div class="check"><i data-lucide="check"></i></div>
-<p>Très forte demande touristique en Algérie</p>
-</div>
-
-<div class="adv-card">
-<div class="check"><i data-lucide="check"></i></div>
-<p>Maintenance réduite grâce aux matériaux durables</p>
-</div>
-
-<div class="adv-card">
-<div class="check"><i data-lucide="check"></i></div>
-<p>Possibilité de location à la semaine en haute saison</p>
-</div>
-
-<div class="adv-card">
-<div class="check"><i data-lucide="check"></i></div>
-<p>Design moderne qui plaît aux touristes</p>
-</div>
-
-<div class="adv-card">
-<div class="check"><i data-lucide="check"></i></div>
-<p>Valeur de revente attractive</p>
-</div>
-
-<div class="adv-card">
-<div class="check"><i data-lucide="check"></i></div>
-<p>Facilité de gestion locative</p>
-</div>
-
-<div class="adv-card">
-<div class="check"><i data-lucide="check"></i></div>
-<p>Production locale = pas de soucis douaniers</p>
-</div>
-
-</div>
-
-</section>
-
-
-
-<section class="container">
-
-<h2 class="equip-title">
-<i data-lucide="package"></i>
-Équipements Inclus
-</h2>
-
-<div class="equip-grid">
-
-<div class="equip-card">
-<div class="equip-check"><i data-lucide="check"></i></div>
-<p>Climatisation réversible dans toutes les pièces</p>
-</div>
-
-<div class="equip-card">
-<div class="equip-check"><i data-lucide="check"></i></div>
-<p>Cuisine équipée complète (réfrigérateur, four, plaque de cuisson, hotte)</p>
-</div>
-
-<div class="equip-card">
-<div class="equip-check"><i data-lucide="check"></i></div>
-<p>Chauffe-eau électrique haute capacité 200L</p>
-</div>
-
-<div class="equip-card">
-<div class="equip-check"><i data-lucide="check"></i></div>
-<p>Système d’éclairage LED économique intégré</p>
-</div>
-
-<div class="equip-card">
-<div class="equip-check"><i data-lucide="check"></i></div>
-<p>Prises électriques aux normes internationales</p>
-</div>
-
-<div class="equip-card">
-<div class="equip-check"><i data-lucide="check"></i></div>
-<p>Fenêtres double vitrage avec moustiquaires</p>
-</div>
-
-<div class="equip-card">
-<div class="equip-check"><i data-lucide="check"></i></div>
-<p>Portes blindées avec serrures de sécurité</p>
-</div>
-
-<div class="equip-card">
-<div class="equip-check"><i data-lucide="check"></i></div>
-<p>Terrasse extérieure couverte</p>
-</div>
-
-<div class="equip-card">
-<div class="equip-check"><i data-lucide="check"></i></div>
-<p>Système d’évacuation et plomberie complet</p>
-</div>
-
-<div class="equip-card">
-<div class="equip-check"><i data-lucide="check"></i></div>
-<p>Revêtement de sol résistant à l’eau</p>
-</div>
-
-<div class="equip-card">
-<div class="equip-check"><i data-lucide="check"></i></div>
-<p>Peinture intérieure anti-humidité</p>
-</div>
-
-<div class="equip-card">
-<div class="equip-check"><i data-lucide="check"></i></div>
-<p>Isolation thermique et phonique renforcée</p>
-</div>
-
-</div>
-
-</section>
-
-
-
-<section class="container">
-
-<h2 class="ideal-title">
-<i data-lucide="target"></i>
-Idéal Pour
-</h2>
-
-<div class="ideal-grid">
-
-<div class="ideal-card">
-<div class="ideal-check"><i data-lucide="check"></i></div>
-<p>Investisseurs immobiliers recherchant la rentabilité</p>
-</div>
-
-<div class="ideal-card">
-<div class="ideal-check"><i data-lucide="check"></i></div>
-<p>Propriétaires de terrains en zone touristique</p>
-</div>
-
-<div class="ideal-card">
-<div class="ideal-check"><i data-lucide="check"></i></div>
-<p>Création de complexes de vacances balnéaires</p>
-</div>
-
-<div class="ideal-card">
-<div class="ideal-check"><i data-lucide="check"></i></div>
-<p>Location saisonnière estivale (plage)</p>
-</div>
-
-<div class="ideal-card">
-<div class="ideal-check"><i data-lucide="check"></i></div>
-<p>Résidence secondaire avec revenus locatifs</p>
-</div>
-
-<div class="ideal-card">
-<div class="ideal-check"><i data-lucide="check"></i></div>
-<p>Projets touristiques clé en main</p>
-</div>
-
-</div>
-
-</section>
-
-
-
-<section class="container">
-
-<h2 class="points-title">
-<i data-lucide="check-circle"></i>
-Points Forts du Modèle
-</h2>
-<div class="points-grid">
-
-<div class="points-card">
-<div class="points-check"><i data-lucide="check"></i></div>
-<p>3 chambres spacieuses avec rangements</p>
-</div>
-
-<div class="points-card">
-<div class="points-check"><i data-lucide="check"></i></div>
-<p>Cuisine équipée haut de gamme</p>
-</div>
-
-<div class="points-card">
-<div class="points-check"><i data-lucide="check"></i></div>
-<p>2 salles de bain modernes</p>
-</div>
-
-<div class="points-card">
-<div class="points-check"><i data-lucide="check"></i></div>
-<p>Production algérienne certifiée</p>
-</div>
-
-<div class="points-card">
-<div class="points-check"><i data-lucide="check"></i></div>
-<p>Chalet prêt à louer immédiatement</p>
-</div>
-
-<div class="points-card">
-<div class="points-check"><i data-lucide="check"></i></div>
-<p>Installation au bord de la mer</p>
-</div>
-
-<div class="points-card">
-<div class="points-check"><i data-lucide="check"></i></div>
-<p>Rentabilité locative optimale</p>
-</div>
-
-<div class="points-card">
-<div class="points-check"><i data-lucide="check"></i></div>
-<p>Design attractif pour touristes</p>
-</div>
-
-</div>
-
-</section>
-
-
-
-
-<section class="container" style="text-align:center;padding:60px 20px">
-  <h2 class="section-title" style="justify-content:center"><span>🗺️</span> Plan Intérieur 3D</h2>
-  <img src="/shared/images/wh_plan.jpeg" alt="Plan intérieur 3D" 
-       style="max-width:620px;width:100%;border-radius:20px;box-shadow:0 8px 32px rgba(0,0,0,0.12);margin:0 auto;display:block"/>
-  <p style="color:#6b7280;margin-top:16px;font-size:14px">Agencement balnéaire : salon ouvert, terrasse mer, 2 chambres, cuisine américaine</p>
-</section>
-<section class="cta">
-  <h2>Prêt à concrétiser votre projet ?</h2>
-  <p>Contactez-nous dès aujourd'hui pour obtenir un devis personnalisé et gratuit</p>
-  <div class="cta-buttons">
-    <a href="tel:+213000000000" class="btn btn-white">📞 Appeler maintenant</a>
-    <a href="/features/quote/simulate-quote.html" class="btn btn-gold">🏖️ Demander un devis</a>
-    <a href="/features/model/models-gallery.html" class="btn btn-black">Voir tous les modèles</a>
-  </div>
-</section>
-
-<script>
-lucide.createIcons();
-</script>
-
-<script>
-// Smart nav — affiche nom + déconnexion si connecté
-(function(){
-  const tok = Auth.getToken();
-  var user=null;try{user=JSON.parse(localStorage.getItem('cm_user')||sessionStorage.getItem('cm_user'));}catch(e){}
-  if(!tok||!user) return;
-  document.addEventListener('DOMContentLoaded',function(){
-    // Hide login links, show user badge + logout
-    var loginLinks=document.querySelectorAll('a[href="/features/auth/login.html"]');
-    loginLinks.forEach(function(link){
-      link.style.display='none';
-      var wrap=document.createElement('div');
-      wrap.style.cssText='display:flex;align-items:center;gap:8px';
-      var dest=user.role==='admin'?'/features/admin/ADMIN-dashboard.html':user.role==='agent'?'/features/agent/AGENT.html':'/index.html';
-      wrap.innerHTML='<a href="'+dest+'" style="display:flex;align-items:center;gap:6px;text-decoration:none;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:5px 10px">'
-        +'<div style="width:28px;height:28px;border-radius:50%;background:#facc15;color:#111;font-weight:900;font-size:12px;display:grid;place-items:center">'+((user.full_name||'?')[0].toUpperCase())+'</div>'
-        +'<span style="font-size:13px;font-weight:700;color:#111">'+((user.full_name||'').split(' ')[0])+'</span></a>'
-        +'<button onclick="doLogout()" style="background:#fee2e2;border:1px solid #fca5a5;color:#dc2626;padding:5px 10px;border-radius:8px;font-weight:700;font-size:11px;cursor:pointer;font-family:inherit">Déco.</button>';
-      link.parentNode.insertBefore(wrap, link.nextSibling);
-    });
-  });
-})();
-</script>
-<script src="/features/chatbot/chatbot.js"></script>
-</body>
+    <section class="hero container">
+      <div class="badge">
+        <i data-lucide="trending-up"></i>
+        Investissement Locatif
+      </div>
+      <h1>Location Saisonnière Bord de Mer</h1>
+
+      <p class="subtitle">
+        Investissez et générez des revenus avec ce chalet touristique clé en
+        main
+      </p>
+
+      <div class="price">Prix : 269 millions DA</div>
+    </section>
+    <h2 class="section-title">
+      <i data-lucide="ruler"></i>
+      Caractéristiques Techniques
+    </h2>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">📏</div>
+        <span class="label">Surface</span>
+        <h3>80 m²</h3>
+      </div>
+
+      <div class="card">
+        <div class="icon">🛏</div>
+        <span class="label">Chambres</span>
+        <h3>3 chambres</h3>
+      </div>
+
+      <div class="card">
+        <div class="icon">🛁</div>
+        <span class="label">Salle de bain</span>
+        <h3>2 salles de bain</h3>
+      </div>
+
+      <div class="card">
+        <div class="icon">🚚</div>
+        <span class="label">Livraison</span>
+        <h3>30-45 jours</h3>
+      </div>
+
+      <div class="card">
+        <div class="icon">👨‍🍳</div>
+        <span class="label">Cuisine</span>
+        <h3>Cuisine équipée premium</h3>
+      </div>
+
+      <div class="card">
+        <div class="icon">🛡</div>
+        <span class="label">Garantie</span>
+        <h3>10 ans structure</h3>
+      </div>
+    </div>
+
+    <section class="container">
+      <h2 class="description-title">
+        <i data-lucide="sparkles"></i>
+        Description Détaillée
+      </h2>
+
+      <div class="description-card">
+        <p>
+          Ce magnifique chalet en bord de mer représente l'investissement
+          locatif idéal pour générer des revenus passifs importants dans le
+          secteur touristique algérien en pleine expansion.
+        </p>
+
+        <p>
+          Conçu spécifiquement pour la location saisonnière haut de gamme, ce
+          chalet de 80m² offre un confort exceptionnel qui séduira vos
+          locataires les plus exigeants.
+        </p>
+
+        <p>
+          Avec ses 3 chambres spacieuses pouvant accueillir jusqu'à 6-8
+          personnes, ce chalet est parfait pour les familles et groupes d'amis
+          en vacances.
+        </p>
+
+        <p>
+          La cuisine équipée haut de gamme comprend tous les électroménagers
+          nécessaires pour préparer les repas en tout confort.
+        </p>
+
+        <p>
+          Production 100% algérienne avec des matériaux de qualité supérieure
+          sélectionnés pour résister aux conditions climatiques côtières.
+        </p>
+
+        <p>Installation rapide et garantie constructeur de 10 ans.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2 class="advantages-title">
+        <i data-lucide="star"></i>
+        Avantages Principaux
+      </h2>
+
+      <div class="advantages-grid">
+        <div class="adv-card">
+          <div class="check"><i data-lucide="check"></i></div>
+          <p>Rentabilité locative élevée (ROI sous 5-7 ans)</p>
+        </div>
+
+        <div class="adv-card">
+          <div class="check"><i data-lucide="check"></i></div>
+          <p>Très forte demande touristique en Algérie</p>
+        </div>
+
+        <div class="adv-card">
+          <div class="check"><i data-lucide="check"></i></div>
+          <p>Maintenance réduite grâce aux matériaux durables</p>
+        </div>
+
+        <div class="adv-card">
+          <div class="check"><i data-lucide="check"></i></div>
+          <p>Possibilité de location à la semaine en haute saison</p>
+        </div>
+
+        <div class="adv-card">
+          <div class="check"><i data-lucide="check"></i></div>
+          <p>Design moderne qui plaît aux touristes</p>
+        </div>
+
+        <div class="adv-card">
+          <div class="check"><i data-lucide="check"></i></div>
+          <p>Valeur de revente attractive</p>
+        </div>
+
+        <div class="adv-card">
+          <div class="check"><i data-lucide="check"></i></div>
+          <p>Facilité de gestion locative</p>
+        </div>
+
+        <div class="adv-card">
+          <div class="check"><i data-lucide="check"></i></div>
+          <p>Production locale = pas de soucis douaniers</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2 class="equip-title">
+        <i data-lucide="package"></i>
+        Équipements Inclus
+      </h2>
+
+      <div class="equip-grid">
+        <div class="equip-card">
+          <div class="equip-check"><i data-lucide="check"></i></div>
+          <p>Climatisation réversible dans toutes les pièces</p>
+        </div>
+
+        <div class="equip-card">
+          <div class="equip-check"><i data-lucide="check"></i></div>
+          <p>
+            Cuisine équipée complète (réfrigérateur, four, plaque de cuisson,
+            hotte)
+          </p>
+        </div>
+
+        <div class="equip-card">
+          <div class="equip-check"><i data-lucide="check"></i></div>
+          <p>Chauffe-eau électrique haute capacité 200L</p>
+        </div>
+
+        <div class="equip-card">
+          <div class="equip-check"><i data-lucide="check"></i></div>
+          <p>Système d’éclairage LED économique intégré</p>
+        </div>
+
+        <div class="equip-card">
+          <div class="equip-check"><i data-lucide="check"></i></div>
+          <p>Prises électriques aux normes internationales</p>
+        </div>
+
+        <div class="equip-card">
+          <div class="equip-check"><i data-lucide="check"></i></div>
+          <p>Fenêtres double vitrage avec moustiquaires</p>
+        </div>
+
+        <div class="equip-card">
+          <div class="equip-check"><i data-lucide="check"></i></div>
+          <p>Portes blindées avec serrures de sécurité</p>
+        </div>
+
+        <div class="equip-card">
+          <div class="equip-check"><i data-lucide="check"></i></div>
+          <p>Terrasse extérieure couverte</p>
+        </div>
+
+        <div class="equip-card">
+          <div class="equip-check"><i data-lucide="check"></i></div>
+          <p>Système d’évacuation et plomberie complet</p>
+        </div>
+
+        <div class="equip-card">
+          <div class="equip-check"><i data-lucide="check"></i></div>
+          <p>Revêtement de sol résistant à l’eau</p>
+        </div>
+
+        <div class="equip-card">
+          <div class="equip-check"><i data-lucide="check"></i></div>
+          <p>Peinture intérieure anti-humidité</p>
+        </div>
+
+        <div class="equip-card">
+          <div class="equip-check"><i data-lucide="check"></i></div>
+          <p>Isolation thermique et phonique renforcée</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2 class="ideal-title">
+        <i data-lucide="target"></i>
+        Idéal Pour
+      </h2>
+
+      <div class="ideal-grid">
+        <div class="ideal-card">
+          <div class="ideal-check"><i data-lucide="check"></i></div>
+          <p>Investisseurs immobiliers recherchant la rentabilité</p>
+        </div>
+
+        <div class="ideal-card">
+          <div class="ideal-check"><i data-lucide="check"></i></div>
+          <p>Propriétaires de terrains en zone touristique</p>
+        </div>
+
+        <div class="ideal-card">
+          <div class="ideal-check"><i data-lucide="check"></i></div>
+          <p>Création de complexes de vacances balnéaires</p>
+        </div>
+
+        <div class="ideal-card">
+          <div class="ideal-check"><i data-lucide="check"></i></div>
+          <p>Location saisonnière estivale (plage)</p>
+        </div>
+
+        <div class="ideal-card">
+          <div class="ideal-check"><i data-lucide="check"></i></div>
+          <p>Résidence secondaire avec revenus locatifs</p>
+        </div>
+
+        <div class="ideal-card">
+          <div class="ideal-check"><i data-lucide="check"></i></div>
+          <p>Projets touristiques clé en main</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2 class="points-title">
+        <i data-lucide="check-circle"></i>
+        Points Forts du Modèle
+      </h2>
+      <div class="points-grid">
+        <div class="points-card">
+          <div class="points-check"><i data-lucide="check"></i></div>
+          <p>3 chambres spacieuses avec rangements</p>
+        </div>
+
+        <div class="points-card">
+          <div class="points-check"><i data-lucide="check"></i></div>
+          <p>Cuisine équipée haut de gamme</p>
+        </div>
+
+        <div class="points-card">
+          <div class="points-check"><i data-lucide="check"></i></div>
+          <p>2 salles de bain modernes</p>
+        </div>
+
+        <div class="points-card">
+          <div class="points-check"><i data-lucide="check"></i></div>
+          <p>Production algérienne certifiée</p>
+        </div>
+
+        <div class="points-card">
+          <div class="points-check"><i data-lucide="check"></i></div>
+          <p>Chalet prêt à louer immédiatement</p>
+        </div>
+
+        <div class="points-card">
+          <div class="points-check"><i data-lucide="check"></i></div>
+          <p>Installation au bord de la mer</p>
+        </div>
+
+        <div class="points-card">
+          <div class="points-check"><i data-lucide="check"></i></div>
+          <p>Rentabilité locative optimale</p>
+        </div>
+
+        <div class="points-card">
+          <div class="points-check"><i data-lucide="check"></i></div>
+          <p>Design attractif pour touristes</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" style="text-align: center; padding: 60px 20px">
+      <h2 class="section-title" style="justify-content: center">
+        <span>🗺️</span> Plan Intérieur 3D
+      </h2>
+      <img
+        src="/shared/images/wh_plan.jpeg"
+        alt="Plan intérieur 3D"
+        style="
+          max-width: 620px;
+          width: 100%;
+          border-radius: 20px;
+          box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+          margin: 0 auto;
+          display: block;
+        "
+      />
+      <p style="color: #6b7280; margin-top: 16px; font-size: 14px">
+        Agencement balnéaire : salon ouvert, terrasse mer, 2 chambres, cuisine
+        américaine
+      </p>
+    </section>
+    <section class="cta">
+      <h2>Prêt à concrétiser votre projet ?</h2>
+      <p>
+        Contactez-nous dès aujourd'hui pour obtenir un devis personnalisé et
+        gratuit
+      </p>
+      <div class="cta-buttons">
+        <a href="tel:+213000000000" class="btn btn-white"
+          >📞 Appeler maintenant</a
+        >
+        <a href="/features/quote/simulate-quote.html" class="btn btn-gold"
+          >🏖️ Demander un devis</a
+        >
+        <a href="/features/model/models-gallery.html" class="btn btn-black"
+          >Voir tous les modèles</a
+        >
+      </div>
+    </section>
+
+    <script>
+      lucide.createIcons();
+    </script>
+
+    <script>
+      // Smart nav — affiche nom + déconnexion si connecté
+      (function () {
+        const tok = Auth.getToken();
+        var user = null;
+        try {
+          user = JSON.parse(
+            localStorage.getItem("cm_user") ||
+              sessionStorage.getItem("cm_user"),
+          );
+        } catch (e) {}
+        if (!tok || !user) return;
+        document.addEventListener("DOMContentLoaded", function () {
+          // Hide login links, show user badge + logout
+          var loginLinks = document.querySelectorAll(
+            'a[href="/features/auth/login.html"]',
+          );
+          loginLinks.forEach(function (link) {
+            link.style.display = "none";
+            var wrap = document.createElement("div");
+            wrap.style.cssText = "display:flex;align-items:center;gap:8px";
+            var dest =
+              user.role === "admin"
+                ? "/features/admin/ADMIN-dashboard.html"
+                : user.role === "agent"
+                  ? "/features/agent/AGENT.html"
+                  : "/index.html";
+            wrap.innerHTML =
+              '<a href="' +
+              dest +
+              '" style="display:flex;align-items:center;gap:6px;text-decoration:none;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:5px 10px">' +
+              '<div style="width:28px;height:28px;border-radius:50%;background:#facc15;color:#111;font-weight:900;font-size:12px;display:grid;place-items:center">' +
+              (user.full_name || "?")[0].toUpperCase() +
+              "</div>" +
+              '<span style="font-size:13px;font-weight:700;color:#111">' +
+              (user.full_name || "").split(" ")[0] +
+              "</span></a>" +
+              '<button onclick="doLogout()" style="background:#fee2e2;border:1px solid #fca5a5;color:#dc2626;padding:5px 10px;border-radius:8px;font-weight:700;font-size:11px;cursor:pointer;font-family:inherit">Déco.</button>';
+            link.parentNode.insertBefore(wrap, link.nextSibling);
+          });
+        });
+      })();
+    </script>
+    <script src="/features/chatbot/chatbot.js"></script>
+  </body>
 </html>

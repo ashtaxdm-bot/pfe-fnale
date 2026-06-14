@@ -1,767 +1,2545 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Mes Projets — Chalet Mobile</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-<style>
-:root{
-  --gold:#F5A623;--gold2:#FFCB47;--dark:#FFFFFF;--dark2:#F8F9FB;--dark3:#F1F3F6;
-  --surface:#FFFFFF;--border:rgba(0,0,0,.09);--text:#1A1D27;--muted:#6B7280;
-  --green:#16A34A;--red:#DC2626;--blue:#2563EB;--purple:#7C3AED;
-  --radius:16px;--shadow:0 4px 24px rgba(0,0,0,.10);
-  --navy:#111827;--navy2:#1E3A5F;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans',sans-serif;background:#F4F6F9;color:var(--text);min-height:100vh}
-h1,h2,h3{font-family:'Syne',sans-serif}
-nav{position:sticky;top:0;z-index:200;background:#fff;border-bottom:1px solid #E5E7EB;padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 8px rgba(0,0,0,.06)}
-.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.nav-logo img{height:32px;border-radius:8px}
-.nav-logo-text{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:#111827}
-.nav-logo-text em{color:var(--gold);font-style:normal}
-.nav-right{display:flex;align-items:center;gap:8px}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;border:none;text-decoration:none;transition:all .2s;font-family:'DM Sans',sans-serif}
-.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#111}
-.btn-gold:hover{opacity:.9;transform:translateY(-1px)}
-.btn-ghost{background:#F3F4F6;color:#374151;border:1px solid #E5E7EB}
-.btn-ghost:hover{background:#E5E7EB}
-.btn-blue{background:#EFF6FF;color:#2563EB;border:1px solid #BFDBFE}
-.btn-red{background:var(--red);color:#fff}
-.btn-red:hover{opacity:.85}
-.hero{background:linear-gradient(160deg,#FFF9E6 0%,#FFFDF5 50%,#FFF5CC 100%);padding:48px 32px 36px;position:relative;overflow:hidden;border-bottom:1px solid #E5E7EB}
-.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:500px;height:500px;background:radial-gradient(circle,rgba(245,166,35,.25) 0%,transparent 70%);pointer-events:none}
-.hero-inner{max-width:1100px;margin:0 auto}
-.hero-eye{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#B45309;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-.hero-eye::before{content:'';width:20px;height:2px;background:var(--gold)}
-.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
-@media(max-width:700px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
-.kpi{background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:20px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.kpi:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.12)}
-.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:3px 3px 0 0}
-.kpi.kt::before{background:linear-gradient(90deg,var(--gold),var(--gold2))}
-.kpi.ka::before{background:var(--green)}
-.kpi.kc::before{background:var(--blue)}
-.kpi.kd::before{background:var(--purple)}
-.kpi-n{font-family:'Syne',sans-serif;font-size:38px;font-weight:800;line-height:1}
-.kpi.kt .kpi-n{color:var(--gold)}
-.kpi.ka .kpi-n{color:var(--green)}
-.kpi.kc .kpi-n{color:var(--blue)}
-.kpi.kd .kpi-n{color:var(--purple)}
-.kpi-l{font-size:11px;color:#6B7280;margin-top:6px;font-weight:500}
-.main{max-width:1100px;margin:0 auto;padding:32px 24px}
-.tab-strip{display:flex;gap:4px;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:5px;width:fit-content;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.tab-pill{padding:8px 18px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:none;color:#6B7280;transition:all .2s;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:6px}
-.tab-pill.active{background:var(--gold);color:#111}
-.tab-pill.tp-arch.active{background:var(--purple)}
-.tab-pill.tp-ann.active{background:var(--red)}
-.tab-pill .cnt{padding:1px 7px;border-radius:20px;font-size:10px;font-weight:800;background:#F3F4F6;color:#6B7280}
-.tab-pill.active .cnt{background:rgba(0,0,0,.15);color:inherit}
-.search-bar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 20px}
-.sinp{flex:1;min-width:200px;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:11px 16px;color:#111;font-size:13px;outline:none;font-family:'DM Sans',sans-serif;transition:border-color .2s;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.sinp::placeholder{color:#9CA3AF}
-.sinp:focus{border-color:var(--gold)}
-.ssel{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:11px 14px;color:#111;font-size:13px;outline:none;font-family:'DM Sans',sans-serif;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.panel-banner{border-radius:14px;padding:14px 20px;margin-bottom:18px;display:flex;align-items:center;gap:12px}
-.qcard{background:#fff;border:1px solid #E5E7EB;border-radius:var(--radius);margin-bottom:14px;overflow:hidden;transition:all .25s;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.qcard:hover{border-color:var(--gold);box-shadow:0 8px 32px rgba(0,0,0,.12);transform:translateY(-2px)}
-.qcard.cancelled{opacity:.65;border-color:rgba(220,38,38,.2);background:#FFF5F5}
-.qcard.archived{border-color:rgba(124,58,237,.18);background:#FAFAFF}
-.qh{padding:18px 22px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #F3F4F6;background:#FAFAFA}
-.qi{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
-.qm{flex:1;min-width:0}
-.qnum{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:#111827}
-.qsub{font-size:12px;color:#6B7280;margin-top:2px}
-.qact{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
-.qb{padding:18px 22px}
-.qg{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:14px}
-.qf label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:#9CA3AF;display:block;margin-bottom:3px}
-.qfv{font-weight:600;font-size:14px}
-.qfv.gold{color:var(--gold);font-size:16px;font-weight:800}
-.qfv.green{color:var(--green)}
-.pt{height:7px;background:#F3F4F6;border-radius:6px;overflow:hidden;margin-top:4px}
-.pf{height:100%;border-radius:6px;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
-.plr{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
-.plr span:first-child{font-size:12px;font-weight:600;color:#6B7280}
-.plr span:last-child{font-size:13px;font-weight:800}
-.stb{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
-.stb::before{content:'●';font-size:8px}
-.empty{text-align:center;padding:64px 20px}
-.empty .ei{font-size:52px;opacity:.5;margin-bottom:16px}
-.empty h3{font-size:20px;font-weight:700;margin-bottom:8px}
-.empty p{color:#6B7280;font-size:13px;margin-bottom:24px}
-.not-logged-wrap{padding:40px 24px;display:flex;justify-content:center}
-.not-logged{background:#fff;border:1px solid #E5E7EB;border-radius:24px;padding:64px;text-align:center;max-width:460px;width:100%;box-shadow:0 4px 24px rgba(0,0,0,.08)}
-/* MODAL */
-.mbg{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px}
-.mbg.open{display:flex}
-.mbox{background:#fff;border:1px solid #E5E7EB;border-radius:24px;width:100%;max-width:700px;max-height:92vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 80px rgba(0,0,0,.2)}
-.mh{padding:20px 26px;border-bottom:1px solid #F3F4F6;display:flex;align-items:flex-start;justify-content:space-between;background:#FAFAFA;flex-shrink:0}
-.mtabs{display:flex;overflow-x:auto;background:#fff;border-bottom:1px solid #F3F4F6;flex-shrink:0;padding:0 16px;gap:0}
-.mtab{padding:12px 14px;font-size:12px;font-weight:700;border:none;background:none;cursor:pointer;color:#9CA3AF;border-bottom:3px solid transparent;font-family:'DM Sans',sans-serif;white-space:nowrap;display:flex;align-items:center;gap:5px;transition:.15s}
-.mtab.active{color:#111827;border-bottom-color:var(--gold)}
-.mtab:hover{color:#374151;background:#FFFBEB}
-.mbody{overflow-y:auto;flex:1;background:#fff}
-.tp{padding:24px 26px;display:none}
-.tp.on{display:block}
-.mfoot{padding:14px 26px;border-top:1px solid #F3F4F6;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;background:#FAFAFA;gap:8px;flex-wrap:wrap}
-.mf{background:#F9FAFB;border:1px solid #E5E7EB;border-radius:12px;outline:none;padding:11px 14px;color:#111;font-family:'DM Sans',sans-serif;font-size:13px;width:100%;transition:border-color .2s;resize:vertical}
-.mf:focus{border-color:var(--gold)}
-.ml{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:#6B7280;margin-bottom:6px;display:block}
-.ig{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ic{background:#F9FAFB;border:1px solid #E5E7EB;border-radius:12px;padding:14px}
-.ic .il{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:#9CA3AF;margin-bottom:4px}
-.ic .iv{font-weight:700;font-size:14px}
-.chat-box{height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:14px;background:#F8FAFC;border-radius:14px;margin-bottom:12px;border:1px solid #E5E7EB}
-.msg-me{align-self:flex-end;max-width:82%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#111;font-weight:600;padding:9px 14px;border-radius:14px 14px 4px 14px;font-size:13px}
-.msg-ag{align-self:flex-start;max-width:82%;background:#fff;border:1px solid #E5E7EB;color:#111;padding:9px 14px;border-radius:14px 14px 14px 4px;font-size:13px}
-.msg-meta{font-size:10px;color:#9CA3AF;margin-top:3px}
-.sdot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0}
-.sd-done{background:var(--green);color:#fff}
-.sd-active{background:var(--gold);color:#111;box-shadow:0 0 0 4px rgba(245,166,35,.3)}
-.sd-todo{background:#F3F4F6;color:#9CA3AF;border:1px solid #E5E7EB}
-/* CANCEL MODAL */
-.cmod{background:#fff;border:1px solid rgba(220,38,38,.2);border-radius:24px;width:100%;max-width:420px;padding:36px;box-shadow:0 16px 64px rgba(0,0,0,.2);text-align:center}
-.cmod h3{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#111;margin-bottom:10px}
-.cmod p{color:#6B7280;font-size:13px;margin-bottom:24px;line-height:1.6}
-.cref{background:rgba(255,95,109,.1);border:1px solid rgba(255,95,109,.25);border-radius:10px;padding:10px 16px;font-weight:700;color:var(--red);margin-bottom:20px;font-size:14px}
-/* TOAST */
-.toast{position:fixed;bottom:28px;right:28px;z-index:99999;padding:13px 18px;border-radius:12px;font-size:13px;font-weight:600;font-family:'DM Sans',sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.12);animation:fadeUp .3s ease;display:flex;align-items:center;gap:8px}
-.toast.success{background:#F0FDF4;border:1px solid #86EFAC;color:#166534}
-.toast.error{background:#FEF2F2;border:1px solid #FCA5A5;color:#DC2626}
-.toast.info{background:#EFF6FF;border:1px solid #93C5FD;color:#1D4ED8}
-@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-.qcard{animation:fadeUp .3s ease both}
-::-webkit-scrollbar{width:5px;height:5px}
-::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:4px}
-@media(max-width:600px){nav{padding:0 14px}.hero{padding:28px 14px 24px}.main{padding:16px 12px}.ig{grid-template-columns:1fr}.qh{flex-direction:column;align-items:flex-start}.qact{width:100%}}
-</style>
-<script src="/shared/core/config.js"></script>
-<script src="/shared/core/auth.js"></script>
-<script src="/shared/core/api.js"></script>
-<script src="/shared/core/state.js"></script>
-<script src="/features/quote/quoteService.js"></script>
-</head>
-<body>
-
-<nav>
-  <a href="/index.html" class="nav-logo">
-    <img src="/shared/images/logo.png" onerror="this.style.display='none'">
-    <span class="nav-logo-text">Chalet <em>Mobile</em></span>
-  </a>
-  <div class="nav-right">
-    <span id="hdrUser" style="font-size:12px;color:#9CA3AF"></span>
-    <a href="/features/quote/simulate-quote.html" class="btn btn-gold"><i class="fa-solid fa-plus"></i> Nouveau devis</a>
-    <a href="/index.html" class="btn btn-ghost">← Accueil</a>
-    <button onclick="doLogout()" class="btn btn-ghost">Déconnexion</button>
-  </div>
-</nav>
-
-<div class="hero">
-  <div class="hero-inner">
-    <div class="hero-eye"><i class="fa-solid fa-layer-group"></i> Espace Client Premium</div>
-    <h1 style="font-size:clamp(24px,4vw,38px);font-weight:800;color:#fff;margin-bottom:6px">Mes Projets & Commandes</h1>
-    <p style="color:var(--muted);font-size:14px;max-width:500px">Suivez l'avancement de vos projets en temps réel — statut, construction, paiements et échanges avec votre agent.</p>
-    <div class="kpi-grid">
-      <div class="kpi kt" onclick="filterKpi('all')"><div class="kpi-n" id="kpiT">0</div><div class="kpi-l">📋 Total devis</div></div>
-      <div class="kpi ka" onclick="filterKpi('active')"><div class="kpi-n" id="kpiA">0</div><div class="kpi-l">⚡ En cours</div></div>
-      <div class="kpi kc" onclick="filterKpi('build')"><div class="kpi-n" id="kpiC">0</div><div class="kpi-l">🏗️ En construction</div></div>
-      <div class="kpi kd" onclick="filterKpi('done')"><div class="kpi-n" id="kpiP">0</div><div class="kpi-l">✅ Payé / Fermé</div></div>
-    </div>
-  </div>
-</div>
-
-<div id="notLogged" style="display:none" class="not-logged-wrap">
-  <div class="not-logged">
-    <div style="font-size:48px;opacity:.35;margin-bottom:20px">🔐</div>
-    <h2 style="font-size:22px;margin-bottom:8px">Connexion requise</h2>
-    <p style="color:var(--muted);margin-bottom:24px;font-size:13px">Connectez-vous pour accéder à votre espace client.</p>
-    <div style="display:flex;gap:10px;justify-content:center">
-      <a href="/features/auth/login.html" class="btn btn-gold"><i class="fa-solid fa-right-to-bracket"></i> Se connecter</a>
-      <a href="/index.html" class="btn btn-ghost">Accueil</a>
-    </div>
-  </div>
-</div>
-
-<div id="loggedContent" style="display:none">
-  <div class="main">
-    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px">
-      <div class="tab-strip">
-        <button class="tab-pill active" id="tab-actifs" onclick="switchTab('actifs')">
-          <i class="fa-solid fa-bolt"></i> Actifs <span class="cnt" id="cnt-actifs">0</span>
-        </button>
-        <button class="tab-pill tp-arch" id="tab-archives" onclick="switchTab('archives')">
-          <i class="fa-solid fa-box-archive"></i> Archives <span class="cnt" id="cnt-archives">0</span>
-        </button>
-        <button class="tab-pill tp-ann" id="tab-annules" onclick="switchTab('annules')">
-          <i class="fa-solid fa-ban"></i> Annulés <span class="cnt" id="cnt-annules">0</span>
-        </button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mes Projets — Chalet Mobile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --gold: #f5a623;
+        --gold2: #ffcb47;
+        --dark: #ffffff;
+        --dark2: #f8f9fb;
+        --dark3: #f1f3f6;
+        --surface: #ffffff;
+        --border: rgba(0, 0, 0, 0.09);
+        --text: #1a1d27;
+        --muted: #6b7280;
+        --green: #16a34a;
+        --red: #dc2626;
+        --blue: #2563eb;
+        --purple: #7c3aed;
+        --radius: 16px;
+        --shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+        --navy: #111827;
+        --navy2: #1e3a5f;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: #f4f6f9;
+        color: var(--text);
+        min-height: 100vh;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Syne", sans-serif;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 200;
+        background: #fff;
+        border-bottom: 1px solid #e5e7eb;
+        padding: 0 32px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 1px 8px rgba(0, 0, 0, 0.06);
+      }
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+      }
+      .nav-logo img {
+        height: 32px;
+        border-radius: 8px;
+      }
+      .nav-logo-text {
+        font-family: "Syne", sans-serif;
+        font-size: 18px;
+        font-weight: 800;
+        color: #111827;
+      }
+      .nav-logo-text em {
+        color: var(--gold);
+        font-style: normal;
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 18px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        text-decoration: none;
+        transition: all 0.2s;
+        font-family: "DM Sans", sans-serif;
+      }
+      .btn-gold {
+        background: linear-gradient(135deg, var(--gold), var(--gold2));
+        color: #111;
+      }
+      .btn-gold:hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+      }
+      .btn-ghost {
+        background: #f3f4f6;
+        color: #374151;
+        border: 1px solid #e5e7eb;
+      }
+      .btn-ghost:hover {
+        background: #e5e7eb;
+      }
+      .btn-blue {
+        background: #eff6ff;
+        color: #2563eb;
+        border: 1px solid #bfdbfe;
+      }
+      .btn-red {
+        background: var(--red);
+        color: #fff;
+      }
+      .btn-red:hover {
+        opacity: 0.85;
+      }
+      .hero {
+        background: linear-gradient(
+          160deg,
+          #fff9e6 0%,
+          #fffdf5 50%,
+          #fff5cc 100%
+        );
+        padding: 48px 32px 36px;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -80px;
+        right: -80px;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(
+          circle,
+          rgba(245, 166, 35, 0.25) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .hero-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .hero-eye {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #b45309;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .hero-eye::before {
+        content: "";
+        width: 20px;
+        height: 2px;
+        background: var(--gold);
+      }
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-top: 28px;
+      }
+      @media (max-width: 700px) {
+        .kpi-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      .kpi {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 20px;
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      }
+      .kpi:hover {
+        transform: translateY(-2px);
+        border-color: var(--gold);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      }
+      .kpi::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        border-radius: 3px 3px 0 0;
+      }
+      .kpi.kt::before {
+        background: linear-gradient(90deg, var(--gold), var(--gold2));
+      }
+      .kpi.ka::before {
+        background: var(--green);
+      }
+      .kpi.kc::before {
+        background: var(--blue);
+      }
+      .kpi.kd::before {
+        background: var(--purple);
+      }
+      .kpi-n {
+        font-family: "Syne", sans-serif;
+        font-size: 38px;
+        font-weight: 800;
+        line-height: 1;
+      }
+      .kpi.kt .kpi-n {
+        color: var(--gold);
+      }
+      .kpi.ka .kpi-n {
+        color: var(--green);
+      }
+      .kpi.kc .kpi-n {
+        color: var(--blue);
+      }
+      .kpi.kd .kpi-n {
+        color: var(--purple);
+      }
+      .kpi-l {
+        font-size: 11px;
+        color: #6b7280;
+        margin-top: 6px;
+        font-weight: 500;
+      }
+      .main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 32px 24px;
+      }
+      .tab-strip {
+        display: flex;
+        gap: 4px;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 5px;
+        width: fit-content;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      }
+      .tab-pill {
+        padding: 8px 18px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        background: none;
+        color: #6b7280;
+        transition: all 0.2s;
+        font-family: "DM Sans", sans-serif;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .tab-pill.active {
+        background: var(--gold);
+        color: #111;
+      }
+      .tab-pill.tp-arch.active {
+        background: var(--purple);
+      }
+      .tab-pill.tp-ann.active {
+        background: var(--red);
+      }
+      .tab-pill .cnt {
+        padding: 1px 7px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 800;
+        background: #f3f4f6;
+        color: #6b7280;
+      }
+      .tab-pill.active .cnt {
+        background: rgba(0, 0, 0, 0.15);
+        color: inherit;
+      }
+      .search-bar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 16px 0 20px;
+      }
+      .sinp {
+        flex: 1;
+        min-width: 200px;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 11px 16px;
+        color: #111;
+        font-size: 13px;
+        outline: none;
+        font-family: "DM Sans", sans-serif;
+        transition: border-color 0.2s;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+      }
+      .sinp::placeholder {
+        color: #9ca3af;
+      }
+      .sinp:focus {
+        border-color: var(--gold);
+      }
+      .ssel {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 11px 14px;
+        color: #111;
+        font-size: 13px;
+        outline: none;
+        font-family: "DM Sans", sans-serif;
+        cursor: pointer;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+      }
+      .panel-banner {
+        border-radius: 14px;
+        padding: 14px 20px;
+        margin-bottom: 18px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .qcard {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: var(--radius);
+        margin-bottom: 14px;
+        overflow: hidden;
+        transition: all 0.25s;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+      .qcard:hover {
+        border-color: var(--gold);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+        transform: translateY(-2px);
+      }
+      .qcard.cancelled {
+        opacity: 0.65;
+        border-color: rgba(220, 38, 38, 0.2);
+        background: #fff5f5;
+      }
+      .qcard.archived {
+        border-color: rgba(124, 58, 237, 0.18);
+        background: #fafaff;
+      }
+      .qh {
+        padding: 18px 22px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 1px solid #f3f4f6;
+        background: #fafafa;
+      }
+      .qi {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        flex-shrink: 0;
+      }
+      .qm {
+        flex: 1;
+        min-width: 0;
+      }
+      .qnum {
+        font-family: "Syne", sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        color: #111827;
+      }
+      .qsub {
+        font-size: 12px;
+        color: #6b7280;
+        margin-top: 2px;
+      }
+      .qact {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .qb {
+        padding: 18px 22px;
+      }
+      .qg {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .qf label {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        color: #9ca3af;
+        display: block;
+        margin-bottom: 3px;
+      }
+      .qfv {
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .qfv.gold {
+        color: var(--gold);
+        font-size: 16px;
+        font-weight: 800;
+      }
+      .qfv.green {
+        color: var(--green);
+      }
+      .pt {
+        height: 7px;
+        background: #f3f4f6;
+        border-radius: 6px;
+        overflow: hidden;
+        margin-top: 4px;
+      }
+      .pf {
+        height: 100%;
+        border-radius: 6px;
+        transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .plr {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 4px;
+      }
+      .plr span:first-child {
+        font-size: 12px;
+        font-weight: 600;
+        color: #6b7280;
+      }
+      .plr span:last-child {
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .stb {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+      }
+      .stb::before {
+        content: "●";
+        font-size: 8px;
+      }
+      .empty {
+        text-align: center;
+        padding: 64px 20px;
+      }
+      .empty .ei {
+        font-size: 52px;
+        opacity: 0.5;
+        margin-bottom: 16px;
+      }
+      .empty h3 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .empty p {
+        color: #6b7280;
+        font-size: 13px;
+        margin-bottom: 24px;
+      }
+      .not-logged-wrap {
+        padding: 40px 24px;
+        display: flex;
+        justify-content: center;
+      }
+      .not-logged {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 24px;
+        padding: 64px;
+        text-align: center;
+        max-width: 460px;
+        width: 100%;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+      }
+      /* MODAL */
+      .mbg {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(8px);
+        z-index: 9999;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      .mbg.open {
+        display: flex;
+      }
+      .mbox {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 24px;
+        width: 100%;
+        max-width: 700px;
+        max-height: 92vh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2);
+      }
+      .mh {
+        padding: 20px 26px;
+        border-bottom: 1px solid #f3f4f6;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        background: #fafafa;
+        flex-shrink: 0;
+      }
+      .mtabs {
+        display: flex;
+        overflow-x: auto;
+        background: #fff;
+        border-bottom: 1px solid #f3f4f6;
+        flex-shrink: 0;
+        padding: 0 16px;
+        gap: 0;
+      }
+      .mtab {
+        padding: 12px 14px;
+        font-size: 12px;
+        font-weight: 700;
+        border: none;
+        background: none;
+        cursor: pointer;
+        color: #9ca3af;
+        border-bottom: 3px solid transparent;
+        font-family: "DM Sans", sans-serif;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        transition: 0.15s;
+      }
+      .mtab.active {
+        color: #111827;
+        border-bottom-color: var(--gold);
+      }
+      .mtab:hover {
+        color: #374151;
+        background: #fffbeb;
+      }
+      .mbody {
+        overflow-y: auto;
+        flex: 1;
+        background: #fff;
+      }
+      .tp {
+        padding: 24px 26px;
+        display: none;
+      }
+      .tp.on {
+        display: block;
+      }
+      .mfoot {
+        padding: 14px 26px;
+        border-top: 1px solid #f3f4f6;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-shrink: 0;
+        background: #fafafa;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .mf {
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        outline: none;
+        padding: 11px 14px;
+        color: #111;
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        width: 100%;
+        transition: border-color 0.2s;
+        resize: vertical;
+      }
+      .mf:focus {
+        border-color: var(--gold);
+      }
+      .ml {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        color: #6b7280;
+        margin-bottom: 6px;
+        display: block;
+      }
+      .ig {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .ic {
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 14px;
+      }
+      .ic .il {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        color: #9ca3af;
+        margin-bottom: 4px;
+      }
+      .ic .iv {
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .chat-box {
+        height: 240px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 14px;
+        background: #f8fafc;
+        border-radius: 14px;
+        margin-bottom: 12px;
+        border: 1px solid #e5e7eb;
+      }
+      .msg-me {
+        align-self: flex-end;
+        max-width: 82%;
+        background: linear-gradient(135deg, var(--gold), var(--gold2));
+        color: #111;
+        font-weight: 600;
+        padding: 9px 14px;
+        border-radius: 14px 14px 4px 14px;
+        font-size: 13px;
+      }
+      .msg-ag {
+        align-self: flex-start;
+        max-width: 82%;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        color: #111;
+        padding: 9px 14px;
+        border-radius: 14px 14px 14px 4px;
+        font-size: 13px;
+      }
+      .msg-meta {
+        font-size: 10px;
+        color: #9ca3af;
+        margin-top: 3px;
+      }
+      .sdot {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 900;
+        flex-shrink: 0;
+      }
+      .sd-done {
+        background: var(--green);
+        color: #fff;
+      }
+      .sd-active {
+        background: var(--gold);
+        color: #111;
+        box-shadow: 0 0 0 4px rgba(245, 166, 35, 0.3);
+      }
+      .sd-todo {
+        background: #f3f4f6;
+        color: #9ca3af;
+        border: 1px solid #e5e7eb;
+      }
+      /* CANCEL MODAL */
+      .cmod {
+        background: #fff;
+        border: 1px solid rgba(220, 38, 38, 0.2);
+        border-radius: 24px;
+        width: 100%;
+        max-width: 420px;
+        padding: 36px;
+        box-shadow: 0 16px 64px rgba(0, 0, 0, 0.2);
+        text-align: center;
+      }
+      .cmod h3 {
+        font-family: "Syne", sans-serif;
+        font-size: 22px;
+        font-weight: 800;
+        color: #111;
+        margin-bottom: 10px;
+      }
+      .cmod p {
+        color: #6b7280;
+        font-size: 13px;
+        margin-bottom: 24px;
+        line-height: 1.6;
+      }
+      .cref {
+        background: rgba(255, 95, 109, 0.1);
+        border: 1px solid rgba(255, 95, 109, 0.25);
+        border-radius: 10px;
+        padding: 10px 16px;
+        font-weight: 700;
+        color: var(--red);
+        margin-bottom: 20px;
+        font-size: 14px;
+      }
+      /* TOAST */
+      .toast {
+        position: fixed;
+        bottom: 28px;
+        right: 28px;
+        z-index: 99999;
+        padding: 13px 18px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 600;
+        font-family: "DM Sans", sans-serif;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        animation: fadeUp 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .toast.success {
+        background: #f0fdf4;
+        border: 1px solid #86efac;
+        color: #166534;
+      }
+      .toast.error {
+        background: #fef2f2;
+        border: 1px solid #fca5a5;
+        color: #dc2626;
+      }
+      .toast.info {
+        background: #eff6ff;
+        border: 1px solid #93c5fd;
+        color: #1d4ed8;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .qcard {
+        animation: fadeUp 0.3s ease both;
+      }
+      ::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.15);
+        border-radius: 4px;
+      }
+      @media (max-width: 600px) {
+        nav {
+          padding: 0 14px;
+        }
+        .hero {
+          padding: 28px 14px 24px;
+        }
+        .main {
+          padding: 16px 12px;
+        }
+        .ig {
+          grid-template-columns: 1fr;
+        }
+        .qh {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .qact {
+          width: 100%;
+        }
+      }
+    </style>
+    <script src="/shared/core/config.js"></script>
+    <script src="/shared/core/auth.js"></script>
+    <script src="/shared/core/api.js"></script>
+    <script src="/shared/core/state.js"></script>
+    <script src="/features/quote/quoteService.js"></script>
+  </head>
+  <body>
+    <nav>
+      <a href="/index.html" class="nav-logo">
+        <img
+          src="/shared/images/logo.png"
+          onerror="this.style.display = 'none'"
+        />
+        <span class="nav-logo-text">Chalet <em>Mobile</em></span>
+      </a>
+      <div class="nav-right">
+        <span id="hdrUser" style="font-size: 12px; color: #9ca3af"></span>
+        <a href="/features/quote/simulate-quote.html" class="btn btn-gold"
+          ><i class="fa-solid fa-plus"></i> Nouveau devis</a
+        >
+        <a href="/index.html" class="btn btn-ghost">← Accueil</a>
+        <button onclick="doLogout()" class="btn btn-ghost">Déconnexion</button>
       </div>
-    </div>
+    </nav>
 
-    <div class="search-bar">
-      <input id="searchQ" type="text" class="sinp" placeholder="🔍  Modèle, wilaya, numéro DV..." oninput="renderAll()">
-      <select id="filterSt" class="ssel" onchange="renderAll()">
-        <option value="">Tous les statuts</option>
-        <option value="Nouveau">📥 Nouveau</option>
-        <option value="Contacte">📞 Contacté</option>
-        <option value="En attente">⏳ En attente</option>
-        <option value="Visite programmee">🏠 Visite programmée</option>
-        <option value="En construction">🏗️ En construction</option>
-        <option value="Livre">🚚 Livré</option>
-        <option value="Paye">✅ Payé</option>
-        <option value="Ferme">🔒 Fermé</option>
-      </select>
-      <button class="btn btn-ghost" id="refreshBtn" onclick="btnRefresh(this)" style="font-size:13px"><i class="fa-solid fa-rotate-right" id="refreshIcon"></i> Actualiser</button>
-    </div>
-
-    <!-- ACTIFS -->
-    <div id="panel-actifs">
-      <div id="listActifs"></div>
-      <div id="emptyActifs" style="display:none">
-        <div class="empty">
-          <div class="ei">📋</div>
-          <h3>Aucun devis actif</h3>
-          <p>Vous n'avez pas encore soumis de demande ou tous vos dossiers sont archivés.</p>
-          <a href="/features/quote/simulate-quote.html" class="btn btn-gold"><i class="fa-solid fa-plus"></i> Faire ma première demande</a>
+    <div class="hero">
+      <div class="hero-inner">
+        <div class="hero-eye">
+          <i class="fa-solid fa-layer-group"></i> Espace Client Premium
         </div>
-      </div>
-    </div>
-
-    <!-- ARCHIVES -->
-    <div id="panel-archives" style="display:none">
-      <div class="panel-banner" style="background:rgba(155,127,255,.08);border:1px solid rgba(155,127,255,.2)">
-        <i class="fa-solid fa-box-archive" style="color:var(--purple);font-size:20px"></i>
-        <div>
-          <div style="font-weight:700;color:var(--purple);font-size:13px">Dossiers archivés</div>
-          <div style="font-size:12px;color:#9CA3AF">Projets payés, fermés ou livrés — historique complet de vos commandes terminées.</div>
-        </div>
-      </div>
-      <div id="listArchives"></div>
-      <div id="emptyArchives" style="display:none">
-        <div class="empty">
-          <div class="ei">📦</div>
-          <h3>Aucune archive</h3>
-          <p>Vos dossiers terminés (payés, fermés, livrés) apparaîtront ici.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- ANNULÉS -->
-    <div id="panel-annules" style="display:none">
-      <div class="panel-banner" style="background:rgba(255,95,109,.08);border:1px solid rgba(255,95,109,.2)">
-        <i class="fa-solid fa-ban" style="color:var(--red);font-size:20px"></i>
-        <div>
-          <div style="font-weight:700;color:var(--red);font-size:13px">Devis annulés</div>
-          <div style="font-size:12px;color:#9CA3AF">Demandes annulées à votre initiative. L'agent commercial a été notifié automatiquement.</div>
-        </div>
-      </div>
-      <div id="listAnnules"></div>
-      <div id="emptyAnnules" style="display:none">
-        <div class="empty">
-          <div class="ei">🗑️</div>
-          <h3>Aucune annulation</h3>
-          <p>Vous n'avez annulé aucun devis.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL DETAIL -->
-<div class="mbg" id="modal" onclick="if(event.target===this)closeM()">
-  <div class="mbox">
-    <div class="mh">
-      <div>
-        <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:#fff" id="mTitle">—</div>
-        <div id="mBadge" style="margin-top:6px"></div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center">
-        <a id="mCall" href="#" class="btn" style="background:rgba(34,211,122,.12);color:var(--green);border:1px solid rgba(34,211,122,.25);font-size:12px">
-          <i class="fa-solid fa-phone"></i> Appeler
-        </a>
-        <button onclick="closeM()" style="width:36px;height:36px;border-radius:10px;background:var(--dark3);border:1px solid var(--border);color:var(--muted);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center">×</button>
-      </div>
-    </div>
-    <div class="mtabs">
-      <button class="mtab active" onclick="swTabM('resume')"><i class="fa-solid fa-clipboard-list"></i> Résumé</button>
-      <button class="mtab" onclick="swTabM('timeline')"><i class="fa-solid fa-timeline"></i> Timeline</button>
-      <button class="mtab" onclick="swTabM('construction')"><i class="fa-solid fa-hard-hat"></i> Construction</button>
-      <button class="mtab" onclick="swTabM('paiement')"><i class="fa-solid fa-credit-card"></i> Paiement</button>
-      <button class="mtab" onclick="swTabM('messages')"><i class="fa-solid fa-comments"></i> Messages</button>
-    </div>
-    <div class="mbody">
-      <!-- RÉSUMÉ -->
-      <div class="tp on" id="tp-resume">
-        <div class="ig" style="margin-bottom:14px">
-          <div class="ic"><div class="il">Modèle</div><div id="mModel" class="iv">—</div></div>
-          <div class="ic"><div class="il">Wilaya</div><div id="mWilaya" class="iv">—</div></div>
-          <div class="ic" style="background:rgba(245,166,35,.07);border-color:rgba(245,166,35,.2)"><div class="il" style="color:var(--gold)">Devis initial</div><div id="mPrice" class="iv" style="color:var(--gold);font-size:17px">—</div></div>
-          <div class="ic" style="background:rgba(34,211,122,.07);border-color:rgba(34,211,122,.2)"><div class="il" style="color:var(--green)">Facture finale</div><div id="mFacture" class="iv" style="color:var(--green);font-size:17px">—</div></div>
-          <div class="ic" style="grid-column:1/-1"><div class="il">Options</div><div id="mOptions" style="font-size:13px;color:var(--text)">—</div></div>
-          <div class="ic" style="grid-column:1/-1"><div class="il">Message initial</div><div id="mMessage" style="font-size:13px;color:var(--muted);font-style:italic">—</div></div>
-        </div>
-        <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:13px;font-weight:700">Progression globale</span><span id="mGpct" style="font-size:20px;font-weight:900;color:var(--green)">0%</span></div>
-          <div class="pt" style="height:10px"><div id="mGbar" class="pf" style="background:linear-gradient(90deg,var(--gold),var(--green));width:0%"></div></div>
-          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:5px"><span>Demande</span><span>Contact</span><span>Visite</span><span>Construction</span><span>Payé</span></div>
-        </div>
-        <div id="mVisiteBox" style="display:none;background:rgba(155,127,255,.08);border:1px solid rgba(155,127,255,.25);border-radius:12px;padding:14px;margin-bottom:12px">
-          <div style="font-weight:700;color:var(--purple);font-size:12px;margin-bottom:10px"><i class="fa-solid fa-house"></i> Visite de chantier</div>
-          <div class="ig">
-            <div><div class="il" style="color:var(--purple)">DATE</div><div id="mVdate" style="font-weight:700;font-size:14px">—</div></div>
-            <div><div class="il" style="color:var(--purple)">HEURE</div><div id="mVheure" style="font-weight:700;font-size:14px">—</div></div>
+        <h1
+          style="
+            font-size: clamp(24px, 4vw, 38px);
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 6px;
+          "
+        >
+          Mes Projets & Commandes
+        </h1>
+        <p style="color: var(--muted); font-size: 14px; max-width: 500px">
+          Suivez l'avancement de vos projets en temps réel — statut,
+          construction, paiements et échanges avec votre agent.
+        </p>
+        <div class="kpi-grid">
+          <div class="kpi kt" onclick="filterKpi('all')">
+            <div class="kpi-n" id="kpiT">0</div>
+            <div class="kpi-l">📋 Total devis</div>
           </div>
-          <div id="mVstatus" style="margin-top:8px;font-size:13px;font-weight:700">—</div>
-        </div>
-        <div id="mNoteBox" style="display:none;background:rgba(245,166,35,.07);border:1px solid rgba(245,166,35,.2);border-radius:12px;padding:14px">
-          <div style="font-size:11px;color:var(--gold);font-weight:700;margin-bottom:6px"><i class="fa-solid fa-message"></i> Message de votre agent</div>
-          <div id="mNote" style="font-size:13px;color:var(--text);line-height:1.6">—</div>
-        </div>
-      </div>
-
-      <!-- TIMELINE -->
-      <div class="tp" id="tp-timeline">
-        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:16px">Historique du dossier</div>
-        <div id="mTimeline"></div>
-      </div>
-
-      <!-- CONSTRUCTION -->
-      <div class="tp" id="tp-construction">
-        <div style="background:rgba(75,159,255,.07);border:1px solid rgba(75,159,255,.2);border-radius:12px;padding:14px;margin-bottom:14px">
-          <div style="font-weight:700;color:var(--blue);font-size:13px"><i class="fa-solid fa-hard-hat"></i> Suivi de fabrication</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:2px">Avancement calculé automatiquement depuis les dates atelier</div>
-        </div>
-        <div style="margin-bottom:16px">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:13px;font-weight:700">Avancement fabrication</span><span id="mCpct" style="font-size:22px;font-weight:900;color:var(--blue)">0%</span></div>
-          <div class="pt" style="height:12px"><div id="mCbar" class="pf" style="background:linear-gradient(90deg,var(--blue),var(--purple));width:0%"></div></div>
-          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:4px"><span>Départ</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
-        </div>
-        <div class="ig">
-          <div class="ic"><div class="il">⏱ Délai</div><div id="mDelai" class="iv">—</div></div>
-          <div class="ic"><div class="il">📅 Début</div><div id="mDebut" class="iv">—</div></div>
-          <div class="ic" style="background:rgba(245,166,35,.07);border-color:rgba(245,166,35,.2)"><div class="il" style="color:var(--gold)">📦 Livraison prévue</div><div id="mLprev" class="iv" style="color:var(--gold)">—</div></div>
-          <div class="ic" style="background:rgba(34,211,122,.07);border-color:rgba(34,211,122,.2)"><div class="il" style="color:var(--green)">✅ Livraison réelle</div><div id="mLreel" class="iv" style="color:var(--green)">—</div></div>
-          <div class="ic" style="grid-column:1/-1"><div class="il">📝 Note fabrication</div><div id="mCnote" style="font-size:13px;color:var(--muted);margin-top:4px">—</div></div>
-        </div>
-      </div>
-
-      <!-- PAIEMENT -->
-      <div class="tp" id="tp-paiement">
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:14px">
-          <div style="background:rgba(75,159,255,.08);border:1px solid rgba(75,159,255,.2);border-radius:12px;padding:14px;text-align:center"><div style="font-size:10px;color:var(--blue);font-weight:700;margin-bottom:4px">TOTAL FACTURE</div><div id="mPtotal" style="font-weight:900;font-size:15px;color:var(--blue)">—</div></div>
-          <div style="background:rgba(34,211,122,.08);border:1px solid rgba(34,211,122,.2);border-radius:12px;padding:14px;text-align:center"><div style="font-size:10px;color:var(--green);font-weight:700;margin-bottom:4px">VERSÉ</div><div id="mPverse" style="font-weight:900;font-size:15px;color:var(--green)">—</div></div>
-          <div style="background:rgba(245,166,35,.08);border:1px solid rgba(245,166,35,.2);border-radius:12px;padding:14px;text-align:center"><div style="font-size:10px;color:var(--gold);font-weight:700;margin-bottom:4px">SOLDE</div><div id="mPsolde" style="font-weight:900;font-size:15px;color:var(--gold)">—</div></div>
-        </div>
-        <div style="margin-bottom:14px">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><span style="font-size:13px;font-weight:700">Progression paiement</span><span id="mPpct" style="font-size:18px;font-weight:900;color:var(--green)">0%</span></div>
-          <div class="pt" style="height:12px"><div id="mPbar" class="pf" style="background:linear-gradient(90deg,var(--green),#16a34a);width:0%"></div></div>
-        </div>
-        <div id="mPcomplet" style="display:none;background:rgba(34,211,122,.1);border:1px solid rgba(34,211,122,.3);border-radius:12px;padding:14px;text-align:center;font-weight:700;color:var(--green);margin-bottom:14px">🎉 Paiement 100% complet — Dossier soldé !</div>
-        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:10px">Historique versements</div>
-        <div id="mVersements"></div>
-      </div>
-
-      <!-- MESSAGES -->
-      <div class="tp" id="tp-messages">
-        <div style="background:rgba(155,127,255,.07);border:1px solid rgba(155,127,255,.2);border-radius:12px;padding:12px;margin-bottom:14px;display:flex;gap:10px">
-          <i class="fa-solid fa-comments" style="color:var(--purple);font-size:20px;margin-top:2px"></i>
-          <div><div style="font-weight:700;color:var(--purple);font-size:13px">Discussion avec votre agent</div><div style="font-size:11px;color:var(--muted)">Messages visibles par votre agent dans son espace dossier</div></div>
-        </div>
-        <div class="chat-box" id="mChat"></div>
-        <div style="display:flex;gap:8px">
-          <input id="mChatInput" type="text" class="mf" style="height:44px;resize:none" placeholder="Écrire un message à votre agent..." onkeypress="if(event.key==='Enter')sendMsg()">
-          <button onclick="sendMsg()" style="background:var(--purple);color:#fff;border:none;border-radius:12px;padding:10px 18px;font-size:16px;cursor:pointer"><i class="fa-solid fa-paper-plane"></i></button>
+          <div class="kpi ka" onclick="filterKpi('active')">
+            <div class="kpi-n" id="kpiA">0</div>
+            <div class="kpi-l">⚡ En cours</div>
+          </div>
+          <div class="kpi kc" onclick="filterKpi('build')">
+            <div class="kpi-n" id="kpiC">0</div>
+            <div class="kpi-l">🏗️ En construction</div>
+          </div>
+          <div class="kpi kd" onclick="filterKpi('done')">
+            <div class="kpi-n" id="kpiP">0</div>
+            <div class="kpi-l">✅ Payé / Fermé</div>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="mfoot">
-      <div style="font-size:11px;color:var(--muted)" id="mDates"></div>
-      <div style="display:flex;gap:7px;flex-wrap:wrap">
-        <button id="btnMod" onclick="goModifier()" class="btn btn-blue" style="font-size:12px;display:none"><i class="fa-solid fa-pen-to-square"></i> Modifier le devis</button>
-        <button id="btnAnn" onclick="confirmCancel()" class="btn btn-red" style="font-size:12px;display:none"><i class="fa-solid fa-ban"></i> Annuler</button>
-        <button onclick="closeM()" class="btn btn-ghost" style="font-size:12px">Fermer</button>
+    <div id="notLogged" style="display: none" class="not-logged-wrap">
+      <div class="not-logged">
+        <div style="font-size: 48px; opacity: 0.35; margin-bottom: 20px">
+          🔐
+        </div>
+        <h2 style="font-size: 22px; margin-bottom: 8px">Connexion requise</h2>
+        <p style="color: var(--muted); margin-bottom: 24px; font-size: 13px">
+          Connectez-vous pour accéder à votre espace client.
+        </p>
+        <div style="display: flex; gap: 10px; justify-content: center">
+          <a href="/features/auth/login.html" class="btn btn-gold"
+            ><i class="fa-solid fa-right-to-bracket"></i> Se connecter</a
+          >
+          <a href="/index.html" class="btn btn-ghost">Accueil</a>
+        </div>
       </div>
     </div>
-  </div>
-</div>
 
-<!-- CANCEL MODAL -->
-<div class="mbg" id="cancelMod" onclick="if(event.target===this)closeCancelMod()">
-  <div class="cmod">
-    <div style="font-size:40px;margin-bottom:14px">⚠️</div>
-    <h3>Annuler ce devis ?</h3>
-    <p>Votre agent sera notifié immédiatement. Le dossier sera déplacé dans vos annulations.</p>
-    <div class="cref" id="cancelRef">DV-XXXX</div>
-    <label class="ml" style="text-align:left;display:block;margin-bottom:7px">Motif d'annulation <span style="color:var(--muted)">(optionnel)</span></label>
-    <textarea class="mf" id="cancelReason" rows="3" placeholder="Expliquez la raison..." style="margin-bottom:16px;border-color:rgba(255,95,109,.3)"></textarea>
-    <div style="display:flex;gap:10px;justify-content:center">
-      <button onclick="execCancel()" class="btn btn-red"><i class="fa-solid fa-check"></i> Confirmer l'annulation</button>
-      <button onclick="closeCancelMod()" class="btn btn-ghost">Retour</button>
+    <div id="loggedContent" style="display: none">
+      <div class="main">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+          "
+        >
+          <div class="tab-strip">
+            <button
+              class="tab-pill active"
+              id="tab-actifs"
+              onclick="switchTab('actifs')"
+            >
+              <i class="fa-solid fa-bolt"></i> Actifs
+              <span class="cnt" id="cnt-actifs">0</span>
+            </button>
+            <button
+              class="tab-pill tp-arch"
+              id="tab-archives"
+              onclick="switchTab('archives')"
+            >
+              <i class="fa-solid fa-box-archive"></i> Archives
+              <span class="cnt" id="cnt-archives">0</span>
+            </button>
+            <button
+              class="tab-pill tp-ann"
+              id="tab-annules"
+              onclick="switchTab('annules')"
+            >
+              <i class="fa-solid fa-ban"></i> Annulés
+              <span class="cnt" id="cnt-annules">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="search-bar">
+          <input
+            id="searchQ"
+            type="text"
+            class="sinp"
+            placeholder="🔍  Modèle, wilaya, numéro DV..."
+            oninput="renderAll()"
+          />
+          <select id="filterSt" class="ssel" onchange="renderAll()">
+            <option value="">Tous les statuts</option>
+            <option value="Nouveau">📥 Nouveau</option>
+            <option value="Contacte">📞 Contacté</option>
+            <option value="En attente">⏳ En attente</option>
+            <option value="Visite programmee">🏠 Visite programmée</option>
+            <option value="En construction">🏗️ En construction</option>
+            <option value="Livre">🚚 Livré</option>
+            <option value="Paye">✅ Payé</option>
+            <option value="Ferme">🔒 Fermé</option>
+          </select>
+          <button
+            class="btn btn-ghost"
+            id="refreshBtn"
+            onclick="btnRefresh(this)"
+            style="font-size: 13px"
+          >
+            <i class="fa-solid fa-rotate-right" id="refreshIcon"></i> Actualiser
+          </button>
+        </div>
+
+        <!-- ACTIFS -->
+        <div id="panel-actifs">
+          <div id="listActifs"></div>
+          <div id="emptyActifs" style="display: none">
+            <div class="empty">
+              <div class="ei">📋</div>
+              <h3>Aucun devis actif</h3>
+              <p>
+                Vous n'avez pas encore soumis de demande ou tous vos dossiers
+                sont archivés.
+              </p>
+              <a href="/features/quote/simulate-quote.html" class="btn btn-gold"
+                ><i class="fa-solid fa-plus"></i> Faire ma première demande</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- ARCHIVES -->
+        <div id="panel-archives" style="display: none">
+          <div
+            class="panel-banner"
+            style="
+              background: rgba(155, 127, 255, 0.08);
+              border: 1px solid rgba(155, 127, 255, 0.2);
+            "
+          >
+            <i
+              class="fa-solid fa-box-archive"
+              style="color: var(--purple); font-size: 20px"
+            ></i>
+            <div>
+              <div
+                style="font-weight: 700; color: var(--purple); font-size: 13px"
+              >
+                Dossiers archivés
+              </div>
+              <div style="font-size: 12px; color: #9ca3af">
+                Projets payés, fermés ou livrés — historique complet de vos
+                commandes terminées.
+              </div>
+            </div>
+          </div>
+          <div id="listArchives"></div>
+          <div id="emptyArchives" style="display: none">
+            <div class="empty">
+              <div class="ei">📦</div>
+              <h3>Aucune archive</h3>
+              <p>
+                Vos dossiers terminés (payés, fermés, livrés) apparaîtront ici.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ANNULÉS -->
+        <div id="panel-annules" style="display: none">
+          <div
+            class="panel-banner"
+            style="
+              background: rgba(255, 95, 109, 0.08);
+              border: 1px solid rgba(255, 95, 109, 0.2);
+            "
+          >
+            <i
+              class="fa-solid fa-ban"
+              style="color: var(--red); font-size: 20px"
+            ></i>
+            <div>
+              <div style="font-weight: 700; color: var(--red); font-size: 13px">
+                Devis annulés
+              </div>
+              <div style="font-size: 12px; color: #9ca3af">
+                Demandes annulées à votre initiative. L'agent commercial a été
+                notifié automatiquement.
+              </div>
+            </div>
+          </div>
+          <div id="listAnnules"></div>
+          <div id="emptyAnnules" style="display: none">
+            <div class="empty">
+              <div class="ei">🗑️</div>
+              <h3>Aucune annulation</h3>
+              <p>Vous n'avez annulé aucun devis.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
-</div>
 
-<script>
-// API base now comes from CONFIG (relative /api) via the shared api.js layer.
-let user=null,allD=[],curQ=null,curTab='actifs';
+    <!-- MODAL DETAIL -->
+    <div class="mbg" id="modal" onclick="if (event.target === this) closeM();">
+      <div class="mbox">
+        <div class="mh">
+          <div>
+            <div
+              style="
+                font-family: &quot;Syne&quot;, sans-serif;
+                font-size: 18px;
+                font-weight: 800;
+                color: #fff;
+              "
+              id="mTitle"
+            >
+              —
+            </div>
+            <div id="mBadge" style="margin-top: 6px"></div>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center">
+            <a
+              id="mCall"
+              href="#"
+              class="btn"
+              style="
+                background: rgba(34, 211, 122, 0.12);
+                color: var(--green);
+                border: 1px solid rgba(34, 211, 122, 0.25);
+                font-size: 12px;
+              "
+            >
+              <i class="fa-solid fa-phone"></i> Appeler
+            </a>
+            <button
+              onclick="closeM()"
+              style="
+                width: 36px;
+                height: 36px;
+                border-radius: 10px;
+                background: var(--dark3);
+                border: 1px solid var(--border);
+                color: var(--muted);
+                font-size: 18px;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              ×
+            </button>
+          </div>
+        </div>
+        <div class="mtabs">
+          <button class="mtab active" onclick="swTabM('resume')">
+            <i class="fa-solid fa-clipboard-list"></i> Résumé
+          </button>
+          <button class="mtab" onclick="swTabM('timeline')">
+            <i class="fa-solid fa-timeline"></i> Timeline
+          </button>
+          <button class="mtab" onclick="swTabM('construction')">
+            <i class="fa-solid fa-hard-hat"></i> Construction
+          </button>
+          <button class="mtab" onclick="swTabM('paiement')">
+            <i class="fa-solid fa-credit-card"></i> Paiement
+          </button>
+          <button class="mtab" onclick="swTabM('messages')">
+            <i class="fa-solid fa-comments"></i> Messages
+          </button>
+        </div>
+        <div class="mbody">
+          <!-- RÉSUMÉ -->
+          <div class="tp on" id="tp-resume">
+            <div class="ig" style="margin-bottom: 14px">
+              <div class="ic">
+                <div class="il">Modèle</div>
+                <div id="mModel" class="iv">—</div>
+              </div>
+              <div class="ic">
+                <div class="il">Wilaya</div>
+                <div id="mWilaya" class="iv">—</div>
+              </div>
+              <div
+                class="ic"
+                style="
+                  background: rgba(245, 166, 35, 0.07);
+                  border-color: rgba(245, 166, 35, 0.2);
+                "
+              >
+                <div class="il" style="color: var(--gold)">Devis initial</div>
+                <div
+                  id="mPrice"
+                  class="iv"
+                  style="color: var(--gold); font-size: 17px"
+                >
+                  —
+                </div>
+              </div>
+              <div
+                class="ic"
+                style="
+                  background: rgba(34, 211, 122, 0.07);
+                  border-color: rgba(34, 211, 122, 0.2);
+                "
+              >
+                <div class="il" style="color: var(--green)">Facture finale</div>
+                <div
+                  id="mFacture"
+                  class="iv"
+                  style="color: var(--green); font-size: 17px"
+                >
+                  —
+                </div>
+              </div>
+              <div class="ic" style="grid-column: 1/-1">
+                <div class="il">Options</div>
+                <div id="mOptions" style="font-size: 13px; color: var(--text)">
+                  —
+                </div>
+              </div>
+              <div class="ic" style="grid-column: 1/-1">
+                <div class="il">Message initial</div>
+                <div
+                  id="mMessage"
+                  style="
+                    font-size: 13px;
+                    color: var(--muted);
+                    font-style: italic;
+                  "
+                >
+                  —
+                </div>
+              </div>
+            </div>
+            <div
+              style="
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                padding: 16px;
+                margin-bottom: 12px;
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  margin-bottom: 8px;
+                "
+              >
+                <span style="font-size: 13px; font-weight: 700"
+                  >Progression globale</span
+                ><span
+                  id="mGpct"
+                  style="font-size: 20px; font-weight: 900; color: var(--green)"
+                  >0%</span
+                >
+              </div>
+              <div class="pt" style="height: 10px">
+                <div
+                  id="mGbar"
+                  class="pf"
+                  style="
+                    background: linear-gradient(
+                      90deg,
+                      var(--gold),
+                      var(--green)
+                    );
+                    width: 0%;
+                  "
+                ></div>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  font-size: 10px;
+                  color: var(--muted);
+                  margin-top: 5px;
+                "
+              >
+                <span>Demande</span><span>Contact</span><span>Visite</span
+                ><span>Construction</span><span>Payé</span>
+              </div>
+            </div>
+            <div
+              id="mVisiteBox"
+              style="
+                display: none;
+                background: rgba(155, 127, 255, 0.08);
+                border: 1px solid rgba(155, 127, 255, 0.25);
+                border-radius: 12px;
+                padding: 14px;
+                margin-bottom: 12px;
+              "
+            >
+              <div
+                style="
+                  font-weight: 700;
+                  color: var(--purple);
+                  font-size: 12px;
+                  margin-bottom: 10px;
+                "
+              >
+                <i class="fa-solid fa-house"></i> Visite de chantier
+              </div>
+              <div class="ig">
+                <div>
+                  <div class="il" style="color: var(--purple)">DATE</div>
+                  <div id="mVdate" style="font-weight: 700; font-size: 14px">
+                    —
+                  </div>
+                </div>
+                <div>
+                  <div class="il" style="color: var(--purple)">HEURE</div>
+                  <div id="mVheure" style="font-weight: 700; font-size: 14px">
+                    —
+                  </div>
+                </div>
+              </div>
+              <div
+                id="mVstatus"
+                style="margin-top: 8px; font-size: 13px; font-weight: 700"
+              >
+                —
+              </div>
+            </div>
+            <div
+              id="mNoteBox"
+              style="
+                display: none;
+                background: rgba(245, 166, 35, 0.07);
+                border: 1px solid rgba(245, 166, 35, 0.2);
+                border-radius: 12px;
+                padding: 14px;
+              "
+            >
+              <div
+                style="
+                  font-size: 11px;
+                  color: var(--gold);
+                  font-weight: 700;
+                  margin-bottom: 6px;
+                "
+              >
+                <i class="fa-solid fa-message"></i> Message de votre agent
+              </div>
+              <div
+                id="mNote"
+                style="font-size: 13px; color: var(--text); line-height: 1.6"
+              >
+                —
+              </div>
+            </div>
+          </div>
 
-function esc(t){return String(t||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
-function fmtP(n){if(!n&&n!==0)return'—';return Number(n).toLocaleString('fr-FR')+' DA'}
-function fmtD(s){if(!s)return'—';try{return new Date(s).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'})}catch{return s}}
-function anc(s){if(!s)return'';const d=Math.round((new Date()-new Date(s))/86400000);if(d===0)return"Aujourd'hui";if(d===1)return'Hier';if(d<7)return d+'j';if(d<30)return Math.floor(d/7)+' sem';return Math.floor(d/30)+' mois'}
-function set(id,v){const e=document.getElementById(id);if(e)e.textContent=v}
-function toast(msg,type='success'){const t=document.createElement('div');t.className='toast '+type;t.innerHTML=`<i class="fa-solid ${type==='success'?'fa-circle-check':type==='error'?'fa-circle-xmark':'fa-circle-info'}"></i> ${msg}`;document.body.appendChild(t);setTimeout(()=>t.remove(),3800)}
+          <!-- TIMELINE -->
+          <div class="tp" id="tp-timeline">
+            <div
+              style="
+                font-size: 12px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: var(--muted);
+                margin-bottom: 16px;
+              "
+            >
+              Historique du dossier
+            </div>
+            <div id="mTimeline"></div>
+          </div>
 
-const ST={
-  Nouveau:{l:'Nouveau',icon:'📥',bg:'rgba(59,130,246,.15)',c:'#60a5fa'},
-  Contacte:{l:'Contacté',icon:'📞',bg:'rgba(245,166,35,.15)',c:'var(--gold)'},
-  'En attente':{l:'En attente',icon:'⏳',bg:'rgba(234,179,8,.15)',c:'#facc15'},
-  'Visite programmee':{l:'Visite prog.',icon:'🏠',bg:'rgba(155,127,255,.15)',c:'var(--purple)'},
-  'En construction':{l:'Construction',icon:'🏗️',bg:'rgba(75,159,255,.15)',c:'var(--blue)'},
-  Livre:{l:'Livré',icon:'🚚',bg:'rgba(99,102,241,.15)',c:'#818cf8'},
-  Paye:{l:'Payé',icon:'✅',bg:'rgba(34,211,122,.15)',c:'var(--green)'},
-  Ferme:{l:'Fermé',icon:'🔒',bg:'rgba(100,116,139,.15)',c:'#94a3b8'},
-  Annule:{l:'Annulé',icon:'❌',bg:'rgba(255,95,109,.15)',c:'var(--red)'},
-};
-const SPCT={Nouveau:5,Contacte:20,'En attente':30,'Visite programmee':50,'En construction':65,Livre:85,Paye:100,Ferme:100,Annule:0};
-const ARC=['Paye','Ferme','Livre'];
-const CAN=['Annule'];
-const EDIT=['Nouveau','Contacte','En attente'];
+          <!-- CONSTRUCTION -->
+          <div class="tp" id="tp-construction">
+            <div
+              style="
+                background: rgba(75, 159, 255, 0.07);
+                border: 1px solid rgba(75, 159, 255, 0.2);
+                border-radius: 12px;
+                padding: 14px;
+                margin-bottom: 14px;
+              "
+            >
+              <div
+                style="font-weight: 700; color: var(--blue); font-size: 13px"
+              >
+                <i class="fa-solid fa-hard-hat"></i> Suivi de fabrication
+              </div>
+              <div
+                style="font-size: 12px; color: var(--muted); margin-top: 2px"
+              >
+                Avancement calculé automatiquement depuis les dates atelier
+              </div>
+            </div>
+            <div style="margin-bottom: 16px">
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  margin-bottom: 6px;
+                "
+              >
+                <span style="font-size: 13px; font-weight: 700"
+                  >Avancement fabrication</span
+                ><span
+                  id="mCpct"
+                  style="font-size: 22px; font-weight: 900; color: var(--blue)"
+                  >0%</span
+                >
+              </div>
+              <div class="pt" style="height: 12px">
+                <div
+                  id="mCbar"
+                  class="pf"
+                  style="
+                    background: linear-gradient(
+                      90deg,
+                      var(--blue),
+                      var(--purple)
+                    );
+                    width: 0%;
+                  "
+                ></div>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  font-size: 10px;
+                  color: var(--muted);
+                  margin-top: 4px;
+                "
+              >
+                <span>Départ</span><span>25%</span><span>50%</span
+                ><span>75%</span><span>100%</span>
+              </div>
+            </div>
+            <div class="ig">
+              <div class="ic">
+                <div class="il">⏱ Délai</div>
+                <div id="mDelai" class="iv">—</div>
+              </div>
+              <div class="ic">
+                <div class="il">📅 Début</div>
+                <div id="mDebut" class="iv">—</div>
+              </div>
+              <div
+                class="ic"
+                style="
+                  background: rgba(245, 166, 35, 0.07);
+                  border-color: rgba(245, 166, 35, 0.2);
+                "
+              >
+                <div class="il" style="color: var(--gold)">
+                  📦 Livraison prévue
+                </div>
+                <div id="mLprev" class="iv" style="color: var(--gold)">—</div>
+              </div>
+              <div
+                class="ic"
+                style="
+                  background: rgba(34, 211, 122, 0.07);
+                  border-color: rgba(34, 211, 122, 0.2);
+                "
+              >
+                <div class="il" style="color: var(--green)">
+                  ✅ Livraison réelle
+                </div>
+                <div id="mLreel" class="iv" style="color: var(--green)">—</div>
+              </div>
+              <div class="ic" style="grid-column: 1/-1">
+                <div class="il">📝 Note fabrication</div>
+                <div
+                  id="mCnote"
+                  style="font-size: 13px; color: var(--muted); margin-top: 4px"
+                >
+                  —
+                </div>
+              </div>
+            </div>
+          </div>
 
-function badge(s){const m=ST[s]||{l:s,bg:'rgba(255,255,255,.1)',c:'var(--muted)'};return`<span class="stb" style="background:${m.bg};color:${m.c}">${m.l}</span>`}
-function loadEx(id){try{return JSON.parse(localStorage.getItem('cm_q_extra_'+id)||'{}')}catch{return{}}}
-function loadMs(id){try{return JSON.parse(localStorage.getItem('cm_q_msgs_'+id)||'[]')}catch{return[]}}
-function saveMs(id,from,text){const ms=loadMs(id);const t=new Date();ms.push({from,name:from==='client'?(user?.full_name||'Moi'):'Agent',text,time:t.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),date:t.toISOString()});localStorage.setItem('cm_q_msgs_'+id,JSON.stringify(ms.slice(-300)))}
-function cPct(ex){if(ex.date_livraison_reelle)return 100;const m=ex.construction_progress||0;if(!ex.date_debut_construction||!ex.date_livraison_prevue)return m;const n=new Date(),s=new Date(ex.date_debut_construction),e=new Date(ex.date_livraison_prevue);if(n<s)return 0;if(n>=e)return Math.max(m,95);return Math.max(m,Math.min(95,Math.round(((n-s)/(e-s))*100)))}
-function gPct(q,ex){const st=ex.status||q.status||'Nouveau';if(st==='En construction')return Math.min(99,50+Math.round(cPct(ex)*0.35));return SPCT[st]||5}
-function payPct(ex,q){const tot=ex.facture_finale||q.total_price||0;const v=(ex.versements||[]).reduce((s,x)=>s+(x.montant||0),0);return tot>0?Math.min(100,Math.round(v/tot*100)):0}
+          <!-- PAIEMENT -->
+          <div class="tp" id="tp-paiement">
+            <div
+              style="
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr;
+                gap: 12px;
+                margin-bottom: 14px;
+              "
+            >
+              <div
+                style="
+                  background: rgba(75, 159, 255, 0.08);
+                  border: 1px solid rgba(75, 159, 255, 0.2);
+                  border-radius: 12px;
+                  padding: 14px;
+                  text-align: center;
+                "
+              >
+                <div
+                  style="
+                    font-size: 10px;
+                    color: var(--blue);
+                    font-weight: 700;
+                    margin-bottom: 4px;
+                  "
+                >
+                  TOTAL FACTURE
+                </div>
+                <div
+                  id="mPtotal"
+                  style="font-weight: 900; font-size: 15px; color: var(--blue)"
+                >
+                  —
+                </div>
+              </div>
+              <div
+                style="
+                  background: rgba(34, 211, 122, 0.08);
+                  border: 1px solid rgba(34, 211, 122, 0.2);
+                  border-radius: 12px;
+                  padding: 14px;
+                  text-align: center;
+                "
+              >
+                <div
+                  style="
+                    font-size: 10px;
+                    color: var(--green);
+                    font-weight: 700;
+                    margin-bottom: 4px;
+                  "
+                >
+                  VERSÉ
+                </div>
+                <div
+                  id="mPverse"
+                  style="font-weight: 900; font-size: 15px; color: var(--green)"
+                >
+                  —
+                </div>
+              </div>
+              <div
+                style="
+                  background: rgba(245, 166, 35, 0.08);
+                  border: 1px solid rgba(245, 166, 35, 0.2);
+                  border-radius: 12px;
+                  padding: 14px;
+                  text-align: center;
+                "
+              >
+                <div
+                  style="
+                    font-size: 10px;
+                    color: var(--gold);
+                    font-weight: 700;
+                    margin-bottom: 4px;
+                  "
+                >
+                  SOLDE
+                </div>
+                <div
+                  id="mPsolde"
+                  style="font-weight: 900; font-size: 15px; color: var(--gold)"
+                >
+                  —
+                </div>
+              </div>
+            </div>
+            <div style="margin-bottom: 14px">
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  margin-bottom: 5px;
+                "
+              >
+                <span style="font-size: 13px; font-weight: 700"
+                  >Progression paiement</span
+                ><span
+                  id="mPpct"
+                  style="font-size: 18px; font-weight: 900; color: var(--green)"
+                  >0%</span
+                >
+              </div>
+              <div class="pt" style="height: 12px">
+                <div
+                  id="mPbar"
+                  class="pf"
+                  style="
+                    background: linear-gradient(90deg, var(--green), #16a34a);
+                    width: 0%;
+                  "
+                ></div>
+              </div>
+            </div>
+            <div
+              id="mPcomplet"
+              style="
+                display: none;
+                background: rgba(34, 211, 122, 0.1);
+                border: 1px solid rgba(34, 211, 122, 0.3);
+                border-radius: 12px;
+                padding: 14px;
+                text-align: center;
+                font-weight: 700;
+                color: var(--green);
+                margin-bottom: 14px;
+              "
+            >
+              🎉 Paiement 100% complet — Dossier soldé !
+            </div>
+            <div
+              style="
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.8px;
+                color: var(--muted);
+                margin-bottom: 10px;
+              "
+            >
+              Historique versements
+            </div>
+            <div id="mVersements"></div>
+          </div>
 
-function init(){
-  const tok = Auth.getToken();
-  try{user=JSON.parse(localStorage.getItem('cm_user')||sessionStorage.getItem('cm_user'))}catch(e){}
-  if(!tok||!user){document.getElementById('notLogged').style.display='flex';return}
-  document.getElementById('loggedContent').style.display='block';
-  set('hdrUser',user.full_name||user.email||'');
-  loadAll();
-  setInterval(()=>{loadAll();if(curQ){const q=allD.find(x=>x.id===curQ.id);if(q){curQ=q;renderChat(q.id)}}},12000);
-  // Sync réponses agent en temps réel
-  try{
-    const bc=new BroadcastChannel('chalet_mobile_sync');
-    bc.onmessage=function(e){
-      if(e.data?.type==='agent_reply'){if(curQ)renderChat(curQ.id);toast('💬 Nouvelle réponse de votre agent !','info');}
-      if(['quote_updated','new_quote'].includes(e.data?.type))loadAll();
-    };
-  }catch(e){}
-  window.addEventListener('storage',function(e){
-    if(user?.email&&e.key==='cm_client_replies_'+user.email){if(curQ)renderChat(curQ.id);}
-  });
-}
+          <!-- MESSAGES -->
+          <div class="tp" id="tp-messages">
+            <div
+              style="
+                background: rgba(155, 127, 255, 0.07);
+                border: 1px solid rgba(155, 127, 255, 0.2);
+                border-radius: 12px;
+                padding: 12px;
+                margin-bottom: 14px;
+                display: flex;
+                gap: 10px;
+              "
+            >
+              <i
+                class="fa-solid fa-comments"
+                style="color: var(--purple); font-size: 20px; margin-top: 2px"
+              ></i>
+              <div>
+                <div
+                  style="
+                    font-weight: 700;
+                    color: var(--purple);
+                    font-size: 13px;
+                  "
+                >
+                  Discussion avec votre agent
+                </div>
+                <div style="font-size: 11px; color: var(--muted)">
+                  Messages visibles par votre agent dans son espace dossier
+                </div>
+              </div>
+            </div>
+            <div class="chat-box" id="mChat"></div>
+            <div style="display: flex; gap: 8px">
+              <input
+                id="mChatInput"
+                type="text"
+                class="mf"
+                style="height: 44px; resize: none"
+                placeholder="Écrire un message à votre agent..."
+                onkeypress="if (event.key === 'Enter') sendMsg();"
+              />
+              <button
+                onclick="sendMsg()"
+                style="
+                  background: var(--purple);
+                  color: #fff;
+                  border: none;
+                  border-radius: 12px;
+                  padding: 10px 18px;
+                  font-size: 16px;
+                  cursor: pointer;
+                "
+              >
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </div>
+          </div>
+        </div>
 
-async function loadAll(){
-  const email=(user.email||'').toLowerCase();
-  const localQ=JSON.parse(localStorage.getItem('cm_my_quotes_'+email)||'[]');
-  const tok = Auth.getToken();
-  if(tok){
-    try{
-      const d=await QuoteService.list();
-      const bq=(d.quotes||[]).filter(q=>!q.email||q.email.toLowerCase()===email);
-      const merged=[...bq];
-      localQ.forEach(lq=>{if(!merged.find(bq2=>bq2.id===lq.id))merged.push(lq)});
-      allD=merged;
-    }catch(e){allD=localQ}
-  }else{allD=localQ}
-  if(allD.length)localStorage.setItem('cm_my_quotes_'+email,JSON.stringify(allD));
-  merge();renderAll();
-}
+        <div class="mfoot">
+          <div style="font-size: 11px; color: var(--muted)" id="mDates"></div>
+          <div style="display: flex; gap: 7px; flex-wrap: wrap">
+            <button
+              id="btnMod"
+              onclick="goModifier()"
+              class="btn btn-blue"
+              style="font-size: 12px; display: none"
+            >
+              <i class="fa-solid fa-pen-to-square"></i> Modifier le devis
+            </button>
+            <button
+              id="btnAnn"
+              onclick="confirmCancel()"
+              class="btn btn-red"
+              style="font-size: 12px; display: none"
+            >
+              <i class="fa-solid fa-ban"></i> Annuler
+            </button>
+            <button
+              onclick="closeM()"
+              class="btn btn-ghost"
+              style="font-size: 12px"
+            >
+              Fermer
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
 
-function merge(){
-  allD=allD.map(q=>({...q,_ex:loadEx(q.id),_ms:loadMs(q.id)}));
-  const noCancel=allD.filter(q=>!CAN.includes(q._ex.status||q.status));
-  const actifs=noCancel.filter(q=>!ARC.includes(q._ex.status||q.status));
-  const archives=noCancel.filter(q=>ARC.includes(q._ex.status||q.status));
-  const annules=allD.filter(q=>CAN.includes(q._ex.status||q.status));
-  const build=allD.filter(q=>(q._ex.status||q.status)==='En construction');
-  set('kpiT',noCancel.length);
-  set('kpiA',actifs.length);
-  set('kpiC',build.length);
-  set('kpiP',archives.length);
-  set('cnt-actifs',actifs.length);
-  set('cnt-archives',archives.length);
-  set('cnt-annules',annules.length);
-}
+    <!-- CANCEL MODAL -->
+    <div
+      class="mbg"
+      id="cancelMod"
+      onclick="if (event.target === this) closeCancelMod();"
+    >
+      <div class="cmod">
+        <div style="font-size: 40px; margin-bottom: 14px">⚠️</div>
+        <h3>Annuler ce devis ?</h3>
+        <p>
+          Votre agent sera notifié immédiatement. Le dossier sera déplacé dans
+          vos annulations.
+        </p>
+        <div class="cref" id="cancelRef">DV-XXXX</div>
+        <label
+          class="ml"
+          style="text-align: left; display: block; margin-bottom: 7px"
+          >Motif d'annulation
+          <span style="color: var(--muted)">(optionnel)</span></label
+        >
+        <textarea
+          class="mf"
+          id="cancelReason"
+          rows="3"
+          placeholder="Expliquez la raison..."
+          style="margin-bottom: 16px; border-color: rgba(255, 95, 109, 0.3)"
+        ></textarea>
+        <div style="display: flex; gap: 10px; justify-content: center">
+          <button onclick="execCancel()" class="btn btn-red">
+            <i class="fa-solid fa-check"></i> Confirmer l'annulation
+          </button>
+          <button onclick="closeCancelMod()" class="btn btn-ghost">
+            Retour
+          </button>
+        </div>
+      </div>
+    </div>
 
-function renderAll(){
-  const s=document.getElementById('searchQ').value.toLowerCase();
-  const f=document.getElementById('filterSt').value;
-  const ok=q=>{
-    const st=q._ex.status||q.status||'Nouveau';
-    const match=!s||(q.model||'').toLowerCase().includes(s)||(q.wilaya||'').toLowerCase().includes(s)||String(q.id).includes(s);
-    return match&&(!f||st===f);
-  };
-  const actifs=allD.filter(q=>ok(q)&&!ARC.includes(q._ex.status||q.status)&&!CAN.includes(q._ex.status||q.status));
-  const archives=allD.filter(q=>ok(q)&&ARC.includes(q._ex.status||q.status));
-  const annules=allD.filter(q=>ok(q)&&CAN.includes(q._ex.status||q.status));
-  document.getElementById('listActifs').innerHTML=actifs.map(buildCard).join('');
-  document.getElementById('emptyActifs').style.display=actifs.length?'none':'block';
-  document.getElementById('listArchives').innerHTML=archives.map(q=>buildCard(q,true)).join('');
-  document.getElementById('emptyArchives').style.display=archives.length?'none':'block';
-  document.getElementById('listAnnules').innerHTML=annules.map(buildCancelCard).join('');
-  document.getElementById('emptyAnnules').style.display=annules.length?'none':'block';
-}
+    <script>
+      // API base now comes from CONFIG (relative /api) via the shared api.js layer.
+      let user = null,
+        allD = [],
+        curQ = null,
+        curTab = "actifs";
 
-function buildCard(q,isArc=false){
-  const ex=q._ex||{},ms=q._ms||[];
-  const st=ex.status||q.status||'Nouveau';
-  const sm=ST[st]||{l:st,icon:'📋',bg:'rgba(255,255,255,.1)',c:'var(--muted)'};
-  const dv=`DV-${String(q.id).padStart(4,'0')}`;
-  const gp=gPct({...q,status:st},ex);
-  const cp=st==='En construction'?cPct(ex):null;
-  const pp=payPct(ex,q);
-  const tot=ex.facture_finale||q.total_price||0;
-  const v=(ex.versements||[]).reduce((s,x)=>s+(x.montant||0),0);
-  const sol=Math.max(0,tot-v);
-  const agMs=ms.filter(m=>m.from==='agent');
-  const editable=EDIT.includes(st);
-  return `<div class="qcard${isArc?' archived':''}">
+      function esc(t) {
+        return String(t || "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;");
+      }
+      function fmtP(n) {
+        if (!n && n !== 0) return "—";
+        return Number(n).toLocaleString("fr-FR") + " DA";
+      }
+      function fmtD(s) {
+        if (!s) return "—";
+        try {
+          return new Date(s).toLocaleDateString("fr-FR", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+          });
+        } catch {
+          return s;
+        }
+      }
+      function anc(s) {
+        if (!s) return "";
+        const d = Math.round((new Date() - new Date(s)) / 86400000);
+        if (d === 0) return "Aujourd'hui";
+        if (d === 1) return "Hier";
+        if (d < 7) return d + "j";
+        if (d < 30) return Math.floor(d / 7) + " sem";
+        return Math.floor(d / 30) + " mois";
+      }
+      function set(id, v) {
+        const e = document.getElementById(id);
+        if (e) e.textContent = v;
+      }
+      function toast(msg, type = "success") {
+        const t = document.createElement("div");
+        t.className = "toast " + type;
+        t.innerHTML = `<i class="fa-solid ${type === "success" ? "fa-circle-check" : type === "error" ? "fa-circle-xmark" : "fa-circle-info"}"></i> ${msg}`;
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 3800);
+      }
+
+      const ST = {
+        Nouveau: {
+          l: "Nouveau",
+          icon: "📥",
+          bg: "rgba(59,130,246,.15)",
+          c: "#60a5fa",
+        },
+        Contacte: {
+          l: "Contacté",
+          icon: "📞",
+          bg: "rgba(245,166,35,.15)",
+          c: "var(--gold)",
+        },
+        "En attente": {
+          l: "En attente",
+          icon: "⏳",
+          bg: "rgba(234,179,8,.15)",
+          c: "#facc15",
+        },
+        "Visite programmee": {
+          l: "Visite prog.",
+          icon: "🏠",
+          bg: "rgba(155,127,255,.15)",
+          c: "var(--purple)",
+        },
+        "En construction": {
+          l: "Construction",
+          icon: "🏗️",
+          bg: "rgba(75,159,255,.15)",
+          c: "var(--blue)",
+        },
+        Livre: {
+          l: "Livré",
+          icon: "🚚",
+          bg: "rgba(99,102,241,.15)",
+          c: "#818cf8",
+        },
+        Paye: {
+          l: "Payé",
+          icon: "✅",
+          bg: "rgba(34,211,122,.15)",
+          c: "var(--green)",
+        },
+        Ferme: {
+          l: "Fermé",
+          icon: "🔒",
+          bg: "rgba(100,116,139,.15)",
+          c: "#94a3b8",
+        },
+        Annule: {
+          l: "Annulé",
+          icon: "❌",
+          bg: "rgba(255,95,109,.15)",
+          c: "var(--red)",
+        },
+      };
+      const SPCT = {
+        Nouveau: 5,
+        Contacte: 20,
+        "En attente": 30,
+        "Visite programmee": 50,
+        "En construction": 65,
+        Livre: 85,
+        Paye: 100,
+        Ferme: 100,
+        Annule: 0,
+      };
+      const ARC = ["Paye", "Ferme", "Livre"];
+      const CAN = ["Annule"];
+      const EDIT = ["Nouveau", "Contacte", "En attente"];
+
+      function badge(s) {
+        const m = ST[s] || {
+          l: s,
+          bg: "rgba(255,255,255,.1)",
+          c: "var(--muted)",
+        };
+        return `<span class="stb" style="background:${m.bg};color:${m.c}">${m.l}</span>`;
+      }
+      function loadEx(id) {
+        try {
+          return JSON.parse(localStorage.getItem("cm_q_extra_" + id) || "{}");
+        } catch {
+          return {};
+        }
+      }
+      function loadMs(id) {
+        try {
+          return JSON.parse(localStorage.getItem("cm_q_msgs_" + id) || "[]");
+        } catch {
+          return [];
+        }
+      }
+      function saveMs(id, from, text) {
+        const ms = loadMs(id);
+        const t = new Date();
+        ms.push({
+          from,
+          name: from === "client" ? user?.full_name || "Moi" : "Agent",
+          text,
+          time: t.toLocaleTimeString("fr-FR", {
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+          date: t.toISOString(),
+        });
+        localStorage.setItem("cm_q_msgs_" + id, JSON.stringify(ms.slice(-300)));
+      }
+      function cPct(ex) {
+        if (ex.date_livraison_reelle) return 100;
+        const m = ex.construction_progress || 0;
+        if (!ex.date_debut_construction || !ex.date_livraison_prevue) return m;
+        const n = new Date(),
+          s = new Date(ex.date_debut_construction),
+          e = new Date(ex.date_livraison_prevue);
+        if (n < s) return 0;
+        if (n >= e) return Math.max(m, 95);
+        return Math.max(m, Math.min(95, Math.round(((n - s) / (e - s)) * 100)));
+      }
+      function gPct(q, ex) {
+        const st = ex.status || q.status || "Nouveau";
+        if (st === "En construction")
+          return Math.min(99, 50 + Math.round(cPct(ex) * 0.35));
+        return SPCT[st] || 5;
+      }
+      function payPct(ex, q) {
+        const tot = ex.facture_finale || q.total_price || 0;
+        const v = (ex.versements || []).reduce(
+          (s, x) => s + (x.montant || 0),
+          0,
+        );
+        return tot > 0 ? Math.min(100, Math.round((v / tot) * 100)) : 0;
+      }
+
+      function init() {
+        const tok = Auth.getToken();
+        try {
+          user = JSON.parse(
+            localStorage.getItem("cm_user") ||
+              sessionStorage.getItem("cm_user"),
+          );
+        } catch (e) {}
+        if (!tok || !user) {
+          document.getElementById("notLogged").style.display = "flex";
+          return;
+        }
+        document.getElementById("loggedContent").style.display = "block";
+        set("hdrUser", user.full_name || user.email || "");
+        loadAll();
+        setInterval(() => {
+          loadAll();
+          if (curQ) {
+            const q = allD.find((x) => x.id === curQ.id);
+            if (q) {
+              curQ = q;
+              renderChat(q.id);
+            }
+          }
+        }, 12000);
+        // Sync réponses agent en temps réel
+        try {
+          const bc = new BroadcastChannel("chalet_mobile_sync");
+          bc.onmessage = function (e) {
+            if (e.data?.type === "agent_reply") {
+              if (curQ) renderChat(curQ.id);
+              toast("💬 Nouvelle réponse de votre agent !", "info");
+            }
+            if (["quote_updated", "new_quote"].includes(e.data?.type))
+              loadAll();
+          };
+        } catch (e) {}
+        window.addEventListener("storage", function (e) {
+          if (user?.email && e.key === "cm_client_replies_" + user.email) {
+            if (curQ) renderChat(curQ.id);
+          }
+        });
+      }
+
+      async function loadAll() {
+        const email = (user.email || "").toLowerCase();
+        const localQ = JSON.parse(
+          localStorage.getItem("cm_my_quotes_" + email) || "[]",
+        );
+        const tok = Auth.getToken();
+        if (tok) {
+          try {
+            const d = await QuoteService.list();
+            const bq = (d.quotes || []).filter(
+              (q) => !q.email || q.email.toLowerCase() === email,
+            );
+            const merged = [...bq];
+            localQ.forEach((lq) => {
+              if (!merged.find((bq2) => bq2.id === lq.id)) merged.push(lq);
+            });
+            allD = merged;
+          } catch (e) {
+            allD = localQ;
+          }
+        } else {
+          allD = localQ;
+        }
+        if (allD.length)
+          localStorage.setItem("cm_my_quotes_" + email, JSON.stringify(allD));
+        merge();
+        renderAll();
+      }
+
+      function merge() {
+        allD = allD.map((q) => ({
+          ...q,
+          _ex: loadEx(q.id),
+          _ms: loadMs(q.id),
+        }));
+        const noCancel = allD.filter(
+          (q) => !CAN.includes(q._ex.status || q.status),
+        );
+        const actifs = noCancel.filter(
+          (q) => !ARC.includes(q._ex.status || q.status),
+        );
+        const archives = noCancel.filter((q) =>
+          ARC.includes(q._ex.status || q.status),
+        );
+        const annules = allD.filter((q) =>
+          CAN.includes(q._ex.status || q.status),
+        );
+        const build = allD.filter(
+          (q) => (q._ex.status || q.status) === "En construction",
+        );
+        set("kpiT", noCancel.length);
+        set("kpiA", actifs.length);
+        set("kpiC", build.length);
+        set("kpiP", archives.length);
+        set("cnt-actifs", actifs.length);
+        set("cnt-archives", archives.length);
+        set("cnt-annules", annules.length);
+      }
+
+      function renderAll() {
+        const s = document.getElementById("searchQ").value.toLowerCase();
+        const f = document.getElementById("filterSt").value;
+        const ok = (q) => {
+          const st = q._ex.status || q.status || "Nouveau";
+          const match =
+            !s ||
+            (q.model || "").toLowerCase().includes(s) ||
+            (q.wilaya || "").toLowerCase().includes(s) ||
+            String(q.id).includes(s);
+          return match && (!f || st === f);
+        };
+        const actifs = allD.filter(
+          (q) =>
+            ok(q) &&
+            !ARC.includes(q._ex.status || q.status) &&
+            !CAN.includes(q._ex.status || q.status),
+        );
+        const archives = allD.filter(
+          (q) => ok(q) && ARC.includes(q._ex.status || q.status),
+        );
+        const annules = allD.filter(
+          (q) => ok(q) && CAN.includes(q._ex.status || q.status),
+        );
+        document.getElementById("listActifs").innerHTML = actifs
+          .map(buildCard)
+          .join("");
+        document.getElementById("emptyActifs").style.display = actifs.length
+          ? "none"
+          : "block";
+        document.getElementById("listArchives").innerHTML = archives
+          .map((q) => buildCard(q, true))
+          .join("");
+        document.getElementById("emptyArchives").style.display = archives.length
+          ? "none"
+          : "block";
+        document.getElementById("listAnnules").innerHTML = annules
+          .map(buildCancelCard)
+          .join("");
+        document.getElementById("emptyAnnules").style.display = annules.length
+          ? "none"
+          : "block";
+      }
+
+      function buildCard(q, isArc = false) {
+        const ex = q._ex || {},
+          ms = q._ms || [];
+        const st = ex.status || q.status || "Nouveau";
+        const sm = ST[st] || {
+          l: st,
+          icon: "📋",
+          bg: "rgba(255,255,255,.1)",
+          c: "var(--muted)",
+        };
+        const dv = `DV-${String(q.id).padStart(4, "0")}`;
+        const gp = gPct({ ...q, status: st }, ex);
+        const cp = st === "En construction" ? cPct(ex) : null;
+        const pp = payPct(ex, q);
+        const tot = ex.facture_finale || q.total_price || 0;
+        const v = (ex.versements || []).reduce(
+          (s, x) => s + (x.montant || 0),
+          0,
+        );
+        const sol = Math.max(0, tot - v);
+        const agMs = ms.filter((m) => m.from === "agent");
+        const editable = EDIT.includes(st);
+        return `<div class="qcard${isArc ? " archived" : ""}">
     <div class="qh">
       <div class="qi" style="background:${sm.bg}">${sm.icon}</div>
       <div class="qm">
         <div class="qnum">${dv}</div>
-        <div class="qsub">${esc(q.model||q.chalet_type||'—')} · ${esc(q.wilaya||'—')} · ${anc(q.created_at)}</div>
+        <div class="qsub">${esc(q.model || q.chalet_type || "—")} · ${esc(q.wilaya || "—")} · ${anc(q.created_at)}</div>
       </div>
       <div class="qact">
-        ${agMs.length?`<span style="background:rgba(155,127,255,.2);color:var(--purple);padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700"><i class="fa-solid fa-message"></i> ${agMs.length}</span>`:''}
+        ${agMs.length ? `<span style="background:rgba(155,127,255,.2);color:var(--purple);padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700"><i class="fa-solid fa-message"></i> ${agMs.length}</span>` : ""}
         <span class="stb" style="background:${sm.bg};color:${sm.c}">${sm.l}</span>
-        ${editable?`<button onclick="goModDirect(${q.id})" class="btn btn-blue" style="font-size:11px;padding:6px 12px"><i class="fa-solid fa-pen"></i> Modifier</button>`:''}
+        ${editable ? `<button onclick="goModDirect(${q.id})" class="btn btn-blue" style="font-size:11px;padding:6px 12px"><i class="fa-solid fa-pen"></i> Modifier</button>` : ""}
         <button onclick="openQ(${q.id})" class="btn btn-gold" style="font-size:12px;padding:7px 15px">Voir →</button>
       </div>
     </div>
     <div class="qb">
       <div class="qg">
-        <div class="qf"><label>Devis estimé</label><div class="qfv gold">${fmtP(q.total_price)}</div>${ex.facture_finale?`<div style="font-size:11px;color:var(--green);font-weight:600;margin-top:2px">Facture: ${fmtP(ex.facture_finale)}</div>`:''}</div>
+        <div class="qf"><label>Devis estimé</label><div class="qfv gold">${fmtP(q.total_price)}</div>${ex.facture_finale ? `<div style="font-size:11px;color:var(--green);font-weight:600;margin-top:2px">Facture: ${fmtP(ex.facture_finale)}</div>` : ""}</div>
         <div class="qf"><label>Date</label><div class="qfv">${fmtD(q.created_at)}</div></div>
-        ${v>0?`<div class="qf"><label>Paiement versé</label><div class="qfv green">${fmtP(v)}</div><div style="font-size:11px;color:${sol<=0?'var(--green)':'var(--gold)'};font-weight:600">${sol<=0?'SOLDÉ ✅':'Reste: '+fmtP(sol)}</div></div>`:''}
-        ${q.visite_requested?`<div class="qf"><label>Visite</label><div class="qfv" style="color:${(ex.visite_confirmed||q.visite_confirmed)?'var(--green)':'var(--purple)'}">${(ex.visite_confirmed||q.visite_confirmed)?'✅ Confirmée':'⏳ En attente'}</div></div>`:''}
+        ${v > 0 ? `<div class="qf"><label>Paiement versé</label><div class="qfv green">${fmtP(v)}</div><div style="font-size:11px;color:${sol <= 0 ? "var(--green)" : "var(--gold)"};font-weight:600">${sol <= 0 ? "SOLDÉ ✅" : "Reste: " + fmtP(sol)}</div></div>` : ""}
+        ${q.visite_requested ? `<div class="qf"><label>Visite</label><div class="qfv" style="color:${ex.visite_confirmed || q.visite_confirmed ? "var(--green)" : "var(--purple)"}">${ex.visite_confirmed || q.visite_confirmed ? "✅ Confirmée" : "⏳ En attente"}</div></div>` : ""}
       </div>
       <div><div class="plr"><span>Progression projet</span><span style="color:var(--green)">${gp}%</span></div><div class="pt"><div class="pf" style="width:${gp}%;background:linear-gradient(90deg,var(--gold),var(--green))"></div></div></div>
-      ${cp!==null?`<div style="margin-top:8px"><div class="plr"><span style="color:var(--blue)">🏗️ Construction</span><span style="color:var(--blue)">${cp}%</span></div><div class="pt"><div class="pf" style="width:${cp}%;background:var(--blue)"></div></div></div>`:''}
-      ${pp>0?`<div style="margin-top:8px"><div class="plr"><span style="color:var(--green)">💳 Paiement</span><span style="color:var(--green)">${pp}%</span></div><div class="pt"><div class="pf" style="width:${pp}%;background:var(--green)"></div></div></div>`:''}
+      ${cp !== null ? `<div style="margin-top:8px"><div class="plr"><span style="color:var(--blue)">🏗️ Construction</span><span style="color:var(--blue)">${cp}%</span></div><div class="pt"><div class="pf" style="width:${cp}%;background:var(--blue)"></div></div></div>` : ""}
+      ${pp > 0 ? `<div style="margin-top:8px"><div class="plr"><span style="color:var(--green)">💳 Paiement</span><span style="color:var(--green)">${pp}%</span></div><div class="pt"><div class="pf" style="width:${pp}%;background:var(--green)"></div></div></div>` : ""}
     </div>
   </div>`;
-}
+      }
 
-function buildCancelCard(q){
-  const ex=q._ex||{};
-  const dv=`DV-${String(q.id).padStart(4,'0')}`;
-  return `<div class="qcard cancelled">
+      function buildCancelCard(q) {
+        const ex = q._ex || {};
+        const dv = `DV-${String(q.id).padStart(4, "0")}`;
+        return `<div class="qcard cancelled">
     <div class="qh">
       <div class="qi" style="background:rgba(255,95,109,.15)">❌</div>
       <div class="qm">
         <div class="qnum" style="color:var(--muted);text-decoration:line-through">${dv}</div>
-        <div class="qsub">${esc(q.model||q.chalet_type||'—')} · ${esc(q.wilaya||'—')} · ${fmtD(q.created_at)}</div>
+        <div class="qsub">${esc(q.model || q.chalet_type || "—")} · ${esc(q.wilaya || "—")} · ${fmtD(q.created_at)}</div>
       </div>
       <div class="qact">
         <span class="stb" style="background:rgba(255,95,109,.15);color:var(--red)">Annulé</span>
       </div>
     </div>
-    ${ex.cancel_reason?`<div style="padding:12px 22px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)"><i class="fa-solid fa-circle-info" style="color:var(--red)"></i> Motif : ${esc(ex.cancel_reason)}</div>`:''}
+    ${ex.cancel_reason ? `<div style="padding:12px 22px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)"><i class="fa-solid fa-circle-info" style="color:var(--red)"></i> Motif : ${esc(ex.cancel_reason)}</div>` : ""}
   </div>`;
-}
+      }
 
-function openQ(id){
-  const q=allD.find(x=>x.id===id);if(!q)return;curQ=q;
-  swTabM('resume');
-  const ex=q._ex||{};
-  const st=ex.status||q.status||'Nouveau';
-  const dv=`DV-${String(q.id).padStart(4,'0')}`;
-  const tot=ex.facture_finale||q.total_price||0;
-  const v=(ex.versements||[]).reduce((s,x)=>s+(x.montant||0),0);
-  const sol=Math.max(0,tot-v);
-  const pp=payPct(ex,q);
-  const cp=cPct(ex);
-  const gp=gPct({...q,status:st},ex);
-  const editable=EDIT.includes(st);
-  const cancellable=!ARC.includes(st)&&!CAN.includes(st);
-  set('mTitle',`${dv} — ${q.client_name||'Mon devis'}`);
-  document.getElementById('mBadge').innerHTML=badge(st);
-  set('mDates',`Créé le ${fmtD(q.created_at)}`);
-  const cb=document.getElementById('mCall');if(q.phone&&cb)cb.href='tel:'+q.phone;
-  set('mModel',q.model||q.chalet_type||'—');set('mWilaya',q.wilaya||'—');
-  set('mPrice',fmtP(q.total_price));
-  document.getElementById('mFacture').textContent=ex.facture_finale?fmtP(ex.facture_finale):'En attente de facturation';
-  document.getElementById('mOptions').textContent=Array.isArray(q.options)&&q.options.length?q.options.map(o=>o.name||o).join(' · '):'Aucune option sélectionnée';
-  set('mMessage',q.message||'—');
-  set('mGpct',gp+'%');document.getElementById('mGbar').style.width=gp+'%';
-  const vb=document.getElementById('mVisiteBox');
-  if(q.visite_requested){vb.style.display='block';set('mVdate',q.visite_date||'—');set('mVheure',q.visite_heure||'—');const c=ex.visite_confirmed||q.visite_confirmed;document.getElementById('mVstatus').innerHTML=c?'<span style="color:var(--green);font-weight:700">✅ Visite confirmée — votre agent vous attend !</span>':'<span style="color:var(--purple);font-weight:700">⏳ En attente de confirmation de l\'agent</span>'}else vb.style.display='none';
-  const nb=document.getElementById('mNoteBox');
-  const agNote=(ex.agent_note||q.agent_note||'').split('\n').filter(l=>!l.includes('[MSG CLIENT')&&!l.includes('[AGENT→CLIENT')&&!l.includes('[ANNULATION')).join('\n').trim();
-  if(agNote){nb.style.display='block';document.getElementById('mNote').textContent=agNote}else nb.style.display='none';
-  // Timeline
-  const ev=[];
-  if(q.created_at)ev.push({done:true,icon:'📋',label:'Demande soumise',sub:`Devis ${dv} créé`,date:fmtD(q.created_at)});
-  if(st!=='Nouveau')ev.push({done:true,icon:'📞',label:'Prise en charge',sub:'Un agent commercial a ouvert votre dossier',date:''});
-  if(q.visite_requested){const c2=ex.visite_confirmed||q.visite_confirmed;ev.push({done:!!c2,icon:'🏠',label:c2?'Visite confirmée':'Visite demandée',sub:c2?`Date confirmée: ${q.visite_date||''} à ${q.visite_heure||''}`:''});}
-  if(ex.date_debut_construction)ev.push({done:cp>0,icon:'🏗️',label:`Construction (${cp}%)`,sub:`Début: ${ex.date_debut_construction}${ex.date_livraison_prevue?' · Prévue: '+ex.date_livraison_prevue:''}`});
-  if(ex.date_livraison_reelle)ev.push({done:true,icon:'📦',label:'Livraison effectuée',sub:`Livré le ${ex.date_livraison_reelle}`});
-  if(pp>=100)ev.push({done:true,icon:'💰',label:'Paiement complet',sub:'Dossier entièrement soldé'});
-  if(CAN.includes(st))ev.push({done:true,icon:'❌',label:'Annulé par le client',sub:ex.cancel_reason||''});
-  const ai=ev.findIndex(e=>!e.done);
-  document.getElementById('mTimeline').innerHTML=ev.map((e,i)=>`<div style="display:flex;align-items:flex-start;gap:12px;padding:8px 0">
+      function openQ(id) {
+        const q = allD.find((x) => x.id === id);
+        if (!q) return;
+        curQ = q;
+        swTabM("resume");
+        const ex = q._ex || {};
+        const st = ex.status || q.status || "Nouveau";
+        const dv = `DV-${String(q.id).padStart(4, "0")}`;
+        const tot = ex.facture_finale || q.total_price || 0;
+        const v = (ex.versements || []).reduce(
+          (s, x) => s + (x.montant || 0),
+          0,
+        );
+        const sol = Math.max(0, tot - v);
+        const pp = payPct(ex, q);
+        const cp = cPct(ex);
+        const gp = gPct({ ...q, status: st }, ex);
+        const editable = EDIT.includes(st);
+        const cancellable = !ARC.includes(st) && !CAN.includes(st);
+        set("mTitle", `${dv} — ${q.client_name || "Mon devis"}`);
+        document.getElementById("mBadge").innerHTML = badge(st);
+        set("mDates", `Créé le ${fmtD(q.created_at)}`);
+        const cb = document.getElementById("mCall");
+        if (q.phone && cb) cb.href = "tel:" + q.phone;
+        set("mModel", q.model || q.chalet_type || "—");
+        set("mWilaya", q.wilaya || "—");
+        set("mPrice", fmtP(q.total_price));
+        document.getElementById("mFacture").textContent = ex.facture_finale
+          ? fmtP(ex.facture_finale)
+          : "En attente de facturation";
+        document.getElementById("mOptions").textContent =
+          Array.isArray(q.options) && q.options.length
+            ? q.options.map((o) => o.name || o).join(" · ")
+            : "Aucune option sélectionnée";
+        set("mMessage", q.message || "—");
+        set("mGpct", gp + "%");
+        document.getElementById("mGbar").style.width = gp + "%";
+        const vb = document.getElementById("mVisiteBox");
+        if (q.visite_requested) {
+          vb.style.display = "block";
+          set("mVdate", q.visite_date || "—");
+          set("mVheure", q.visite_heure || "—");
+          const c = ex.visite_confirmed || q.visite_confirmed;
+          document.getElementById("mVstatus").innerHTML = c
+            ? '<span style="color:var(--green);font-weight:700">✅ Visite confirmée — votre agent vous attend !</span>'
+            : '<span style="color:var(--purple);font-weight:700">⏳ En attente de confirmation de l\'agent</span>';
+        } else vb.style.display = "none";
+        const nb = document.getElementById("mNoteBox");
+        const agNote = (ex.agent_note || q.agent_note || "")
+          .split("\n")
+          .filter(
+            (l) =>
+              !l.includes("[MSG CLIENT") &&
+              !l.includes("[AGENT→CLIENT") &&
+              !l.includes("[ANNULATION"),
+          )
+          .join("\n")
+          .trim();
+        if (agNote) {
+          nb.style.display = "block";
+          document.getElementById("mNote").textContent = agNote;
+        } else nb.style.display = "none";
+        // Timeline
+        const ev = [];
+        if (q.created_at)
+          ev.push({
+            done: true,
+            icon: "📋",
+            label: "Demande soumise",
+            sub: `Devis ${dv} créé`,
+            date: fmtD(q.created_at),
+          });
+        if (st !== "Nouveau")
+          ev.push({
+            done: true,
+            icon: "📞",
+            label: "Prise en charge",
+            sub: "Un agent commercial a ouvert votre dossier",
+            date: "",
+          });
+        if (q.visite_requested) {
+          const c2 = ex.visite_confirmed || q.visite_confirmed;
+          ev.push({
+            done: !!c2,
+            icon: "🏠",
+            label: c2 ? "Visite confirmée" : "Visite demandée",
+            sub: c2
+              ? `Date confirmée: ${q.visite_date || ""} à ${q.visite_heure || ""}`
+              : "",
+          });
+        }
+        if (ex.date_debut_construction)
+          ev.push({
+            done: cp > 0,
+            icon: "🏗️",
+            label: `Construction (${cp}%)`,
+            sub: `Début: ${ex.date_debut_construction}${ex.date_livraison_prevue ? " · Prévue: " + ex.date_livraison_prevue : ""}`,
+          });
+        if (ex.date_livraison_reelle)
+          ev.push({
+            done: true,
+            icon: "📦",
+            label: "Livraison effectuée",
+            sub: `Livré le ${ex.date_livraison_reelle}`,
+          });
+        if (pp >= 100)
+          ev.push({
+            done: true,
+            icon: "💰",
+            label: "Paiement complet",
+            sub: "Dossier entièrement soldé",
+          });
+        if (CAN.includes(st))
+          ev.push({
+            done: true,
+            icon: "❌",
+            label: "Annulé par le client",
+            sub: ex.cancel_reason || "",
+          });
+        const ai = ev.findIndex((e) => !e.done);
+        document.getElementById("mTimeline").innerHTML = ev
+          .map(
+            (
+              e,
+              i,
+            ) => `<div style="display:flex;align-items:flex-start;gap:12px;padding:8px 0">
     <div style="display:flex;flex-direction:column;align-items:center">
-      <div class="sdot ${e.done?'sd-done':i===ai?'sd-active':'sd-todo'}">${e.done?'✓':i===ai?e.icon:(i+1)}</div>
-      ${i<ev.length-1?`<div style="width:2px;height:16px;margin-left:15px;margin-top:2px;background:${e.done?'var(--green)':'var(--border)'}"></div>`:''}
+      <div class="sdot ${e.done ? "sd-done" : i === ai ? "sd-active" : "sd-todo"}">${e.done ? "✓" : i === ai ? e.icon : i + 1}</div>
+      ${i < ev.length - 1 ? `<div style="width:2px;height:16px;margin-left:15px;margin-top:2px;background:${e.done ? "var(--green)" : "var(--border)"}"></div>` : ""}
     </div>
     <div style="flex:1;padding-top:4px">
-      <div style="font-weight:700;font-size:13px;color:${e.done?'#fff':i===ai?'var(--gold)':'var(--muted)'}">${e.icon} ${e.label}</div>
-      <div style="font-size:12px;color:var(--muted);margin-top:2px">${e.sub||''}</div>
-      ${e.date?`<div style="font-size:11px;color:var(--muted)">${e.date}</div>`:''}
+      <div style="font-weight:700;font-size:13px;color:${e.done ? "#fff" : i === ai ? "var(--gold)" : "var(--muted)"}">${e.icon} ${e.label}</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:2px">${e.sub || ""}</div>
+      ${e.date ? `<div style="font-size:11px;color:var(--muted)">${e.date}</div>` : ""}
     </div>
-  </div>`).join('');
-  set('mCpct',cp+'%');document.getElementById('mCbar').style.width=cp+'%';
-  set('mDelai',ex.delai_fabrication?ex.delai_fabrication+' semaines':'—');
-  set('mDebut',fmtD(ex.date_debut_construction));
-  set('mLprev',ex.date_livraison_prevue?fmtD(ex.date_livraison_prevue):'—');
-  set('mLreel',ex.date_livraison_reelle?fmtD(ex.date_livraison_reelle):'Pas encore livré');
-  document.getElementById('mCnote').textContent=ex.construction_note||'—';
-  set('mPtotal',fmtP(tot));set('mPverse',fmtP(v));set('mPsolde',sol<=0?'SOLDÉ ✅':fmtP(sol));set('mPpct',pp+'%');
-  document.getElementById('mPbar').style.width=pp+'%';
-  document.getElementById('mPcomplet').style.display=pp>=100?'block':'none';
-  const ve=document.getElementById('mVersements');
-  ve.innerHTML=(ex.versements||[]).length?(ex.versements||[]).map((vr,i)=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(34,211,122,.07);border:1px solid rgba(34,211,122,.2);border-radius:12px;margin-bottom:8px"><div><div style="font-weight:800;color:var(--green);font-size:15px">+ ${fmtP(vr.montant)}</div><div style="font-size:12px;color:#9CA3AF">${vr.note||'—'} · ${vr.date||'—'}</div></div><div style="font-size:11px;color:var(--green);font-weight:700">Versement ${i+1}</div></div>`).join(''):'<div style="text-align:center;color:var(--muted);padding:20px;font-size:13px">Aucun versement enregistré.</div>';
-  renderChat(q.id);
-  const bm=document.getElementById('btnMod'),ba=document.getElementById('btnAnn');
-  if(bm)bm.style.display=editable?'flex':'none';
-  if(ba)ba.style.display=cancellable?'flex':'none';
-  document.getElementById('modal').classList.add('open');
-}
+  </div>`,
+          )
+          .join("");
+        set("mCpct", cp + "%");
+        document.getElementById("mCbar").style.width = cp + "%";
+        set(
+          "mDelai",
+          ex.delai_fabrication ? ex.delai_fabrication + " semaines" : "—",
+        );
+        set("mDebut", fmtD(ex.date_debut_construction));
+        set(
+          "mLprev",
+          ex.date_livraison_prevue ? fmtD(ex.date_livraison_prevue) : "—",
+        );
+        set(
+          "mLreel",
+          ex.date_livraison_reelle
+            ? fmtD(ex.date_livraison_reelle)
+            : "Pas encore livré",
+        );
+        document.getElementById("mCnote").textContent =
+          ex.construction_note || "—";
+        set("mPtotal", fmtP(tot));
+        set("mPverse", fmtP(v));
+        set("mPsolde", sol <= 0 ? "SOLDÉ ✅" : fmtP(sol));
+        set("mPpct", pp + "%");
+        document.getElementById("mPbar").style.width = pp + "%";
+        document.getElementById("mPcomplet").style.display =
+          pp >= 100 ? "block" : "none";
+        const ve = document.getElementById("mVersements");
+        ve.innerHTML = (ex.versements || []).length
+          ? (ex.versements || [])
+              .map(
+                (vr, i) =>
+                  `<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(34,211,122,.07);border:1px solid rgba(34,211,122,.2);border-radius:12px;margin-bottom:8px"><div><div style="font-weight:800;color:var(--green);font-size:15px">+ ${fmtP(vr.montant)}</div><div style="font-size:12px;color:#9CA3AF">${vr.note || "—"} · ${vr.date || "—"}</div></div><div style="font-size:11px;color:var(--green);font-weight:700">Versement ${i + 1}</div></div>`,
+              )
+              .join("")
+          : '<div style="text-align:center;color:var(--muted);padding:20px;font-size:13px">Aucun versement enregistré.</div>';
+        renderChat(q.id);
+        const bm = document.getElementById("btnMod"),
+          ba = document.getElementById("btnAnn");
+        if (bm) bm.style.display = editable ? "flex" : "none";
+        if (ba) ba.style.display = cancellable ? "flex" : "none";
+        document.getElementById("modal").classList.add("open");
+      }
 
-function renderChat(qid){
-  const el=document.getElementById('mChat');if(!el)return;
-  const ms=loadMs(qid);
-  let agentReplies=[];
-  if(user?.email){try{agentReplies=JSON.parse(localStorage.getItem('cm_client_replies_'+user.email)||'[]');}catch(e){}}
-  const all=[...ms];
-  agentReplies.forEach(r=>{
-    if(!all.some(m=>m.from==='agent'&&m.text===r.reply))
-      all.push({from:'agent',name:'Agent Chalet Mobile',text:r.reply,time:r.date?new Date(r.date).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'',date:r.date,isReply:true});
-  });
-  all.sort((a,b)=>new Date(a.date||0)-new Date(b.date||0));
-  if(!all.length){el.innerHTML='<div style="text-align:center;color:var(--muted);padding:24px;font-size:13px"><div style="font-size:28px;opacity:.3;margin-bottom:8px">💬</div>Aucun message pour l\'instant.<br><small>Envoyez un message, votre agent répondra sous 24h.</small></div>';return;}
-  el.innerHTML=all.map(m=>{
-    const isMe=m.from==='client';
-    return`<div style="display:flex;flex-direction:column;align-items:${isMe?'flex-end':'flex-start'};margin:6px 0;gap:2px">
-      <div class="${isMe?'msg-me':'msg-ag'}" style="${m.isReply?'border:1px solid #facc15;':''}">${m.isReply?'<div style="font-size:10px;color:#d97706;font-weight:700;margin-bottom:3px">✉️ Réponse de votre agent</div>':''}${esc(m.text)}</div>
-      <div class="msg-meta" style="text-align:${isMe?'right':'left'}">${isMe?'<b>Vous</b>':esc(m.name||'Agent')} · ${m.time||''}</div>
+      function renderChat(qid) {
+        const el = document.getElementById("mChat");
+        if (!el) return;
+        const ms = loadMs(qid);
+        let agentReplies = [];
+        if (user?.email) {
+          try {
+            agentReplies = JSON.parse(
+              localStorage.getItem("cm_client_replies_" + user.email) || "[]",
+            );
+          } catch (e) {}
+        }
+        const all = [...ms];
+        agentReplies.forEach((r) => {
+          if (!all.some((m) => m.from === "agent" && m.text === r.reply))
+            all.push({
+              from: "agent",
+              name: "Agent Chalet Mobile",
+              text: r.reply,
+              time: r.date
+                ? new Date(r.date).toLocaleTimeString("fr-FR", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })
+                : "",
+              date: r.date,
+              isReply: true,
+            });
+        });
+        all.sort((a, b) => new Date(a.date || 0) - new Date(b.date || 0));
+        if (!all.length) {
+          el.innerHTML =
+            '<div style="text-align:center;color:var(--muted);padding:24px;font-size:13px"><div style="font-size:28px;opacity:.3;margin-bottom:8px">💬</div>Aucun message pour l\'instant.<br><small>Envoyez un message, votre agent répondra sous 24h.</small></div>';
+          return;
+        }
+        el.innerHTML = all
+          .map((m) => {
+            const isMe = m.from === "client";
+            return `<div style="display:flex;flex-direction:column;align-items:${isMe ? "flex-end" : "flex-start"};margin:6px 0;gap:2px">
+      <div class="${isMe ? "msg-me" : "msg-ag"}" style="${m.isReply ? "border:1px solid #facc15;" : ""}">${m.isReply ? '<div style="font-size:10px;color:#d97706;font-weight:700;margin-bottom:3px">✉️ Réponse de votre agent</div>' : ""}${esc(m.text)}</div>
+      <div class="msg-meta" style="text-align:${isMe ? "right" : "left"}">${isMe ? "<b>Vous</b>" : esc(m.name || "Agent")} · ${m.time || ""}</div>
     </div>`;
-  }).join('');
-  el.scrollTop=el.scrollHeight;
-}
+          })
+          .join("");
+        el.scrollTop = el.scrollHeight;
+      }
 
-function sendMsg(){
-  if(!curQ)return;
-  const inp=document.getElementById('mChatInput');
-  const t=(inp?.value||'').trim();if(!t)return;
-  saveMs(curQ.id,'client',t);inp.value='';renderChat(curQ.id);
-}
+      function sendMsg() {
+        if (!curQ) return;
+        const inp = document.getElementById("mChatInput");
+        const t = (inp?.value || "").trim();
+        if (!t) return;
+        saveMs(curQ.id, "client", t);
+        inp.value = "";
+        renderChat(curQ.id);
+      }
 
-function goModifier(){if(!curQ)return;closeM();goModDirect(curQ.id)}
+      function goModifier() {
+        if (!curQ) return;
+        closeM();
+        goModDirect(curQ.id);
+      }
 
-function goModDirect(id){
-  const q=allD.find(x=>x.id===id);if(!q)return;
-  const pf={editMode:true,editId:q.id,wilaya:q.wilaya||'',phone:q.phone||'',email:user?.email||'',model:q.model||q.chalet_type||'Mobile Basic',chalet_type:q.chalet_type||'mobile',surface:q.surface||'',message:q.message||'',options:q.options||[],total_price:q.total_price||0,client_name:q.client_name||user?.full_name||''};
-  localStorage.setItem('cm_sq_prefill',JSON.stringify(pf));
-  toast('Redirection vers le formulaire de devis...','info');
-  setTimeout(()=>{location.href='/features/quote/simulate-quote.html?edit='+q.id},600);
-}
+      function goModDirect(id) {
+        const q = allD.find((x) => x.id === id);
+        if (!q) return;
+        const pf = {
+          editMode: true,
+          editId: q.id,
+          wilaya: q.wilaya || "",
+          phone: q.phone || "",
+          email: user?.email || "",
+          model: q.model || q.chalet_type || "Mobile Basic",
+          chalet_type: q.chalet_type || "mobile",
+          surface: q.surface || "",
+          message: q.message || "",
+          options: q.options || [],
+          total_price: q.total_price || 0,
+          client_name: q.client_name || user?.full_name || "",
+        };
+        localStorage.setItem("cm_sq_prefill", JSON.stringify(pf));
+        toast("Redirection vers le formulaire de devis...", "info");
+        setTimeout(() => {
+          location.href = "/features/quote/simulate-quote.html?edit=" + q.id;
+        }, 600);
+      }
 
-function confirmCancel(){
-  if(!curQ)return;
-  const dv=`DV-${String(curQ.id).padStart(4,'0')}`;
-  document.getElementById('cancelRef').textContent=dv;
-  document.getElementById('cancelReason').value='';
-  document.getElementById('cancelMod').classList.add('open');
-}
-function closeCancelMod(){document.getElementById('cancelMod').classList.remove('open')}
+      function confirmCancel() {
+        if (!curQ) return;
+        const dv = `DV-${String(curQ.id).padStart(4, "0")}`;
+        document.getElementById("cancelRef").textContent = dv;
+        document.getElementById("cancelReason").value = "";
+        document.getElementById("cancelMod").classList.add("open");
+      }
+      function closeCancelMod() {
+        document.getElementById("cancelMod").classList.remove("open");
+      }
 
-function execCancel(){
-  if(!curQ)return;
-  const reason=document.getElementById('cancelReason').value.trim();
-  const ex=loadEx(curQ.id);
-  const newEx={...ex,status:'Annule',cancel_reason:reason||'Non spécifié',cancel_date:new Date().toISOString()};
-  localStorage.setItem('cm_q_extra_'+curQ.id,JSON.stringify(newEx));
-  // Agent notification
-  const notifs=JSON.parse(localStorage.getItem('cm_agent_notifs')||'[]');
-  notifs.unshift({type:'cancel',id:curQ.id,dv:`DV-${String(curQ.id).padStart(4,'0')}`,client:user.full_name||user.email||'Client',email:user.email||'',model:curQ.model||curQ.chalet_type||'—',wilaya:curQ.wilaya||'—',reason:reason||'Non spécifié',date:new Date().toISOString(),read:false});
-  localStorage.setItem('cm_agent_notifs',JSON.stringify(notifs.slice(0,100)));
-  // Backend sync
-  const tok = Auth.getToken();
-  if(tok){
-    // NOTE: backend does not yet accept "Annule" (AUDIT_REPORT.md M1) — the
-    // .catch keeps the cancel working locally until the status is whitelisted.
-    QuoteService.updateStatus(curQ.id, CONFIG.STATUS.CANCELLED).catch(()=>{});
-    const note=`[ANNULATION CLIENT ${new Date().toLocaleString('fr-FR')}]\nMotif: ${reason||'Non spécifié'}`;
-    QuoteService.updateNote(curQ.id, note).catch(()=>{});
-  }
-  const idx=allD.findIndex(q=>q.id===curQ.id);
-  if(idx>=0)allD[idx]._ex=newEx;
-  closeCancelMod();closeM();
-  toast(`Devis DV-${String(curQ.id).padStart(4,'0')} annulé. Votre agent a été notifié.`,'info');
-  renderAll();
-}
+      function execCancel() {
+        if (!curQ) return;
+        const reason = document.getElementById("cancelReason").value.trim();
+        const ex = loadEx(curQ.id);
+        const newEx = {
+          ...ex,
+          status: "Annule",
+          cancel_reason: reason || "Non spécifié",
+          cancel_date: new Date().toISOString(),
+        };
+        localStorage.setItem("cm_q_extra_" + curQ.id, JSON.stringify(newEx));
+        // Agent notification
+        const notifs = JSON.parse(
+          localStorage.getItem("cm_agent_notifs") || "[]",
+        );
+        notifs.unshift({
+          type: "cancel",
+          id: curQ.id,
+          dv: `DV-${String(curQ.id).padStart(4, "0")}`,
+          client: user.full_name || user.email || "Client",
+          email: user.email || "",
+          model: curQ.model || curQ.chalet_type || "—",
+          wilaya: curQ.wilaya || "—",
+          reason: reason || "Non spécifié",
+          date: new Date().toISOString(),
+          read: false,
+        });
+        localStorage.setItem(
+          "cm_agent_notifs",
+          JSON.stringify(notifs.slice(0, 100)),
+        );
+        // Backend sync
+        const tok = Auth.getToken();
+        if (tok) {
+          // NOTE: backend does not yet accept "Annule" (AUDIT_REPORT.md M1) — the
+          // .catch keeps the cancel working locally until the status is whitelisted.
+          QuoteService.updateStatus(curQ.id, CONFIG.STATUS.CANCELLED).catch(
+            () => {},
+          );
+          const note = `[ANNULATION CLIENT ${new Date().toLocaleString("fr-FR")}]\nMotif: ${reason || "Non spécifié"}`;
+          QuoteService.updateNote(curQ.id, note).catch(() => {});
+        }
+        const idx = allD.findIndex((q) => q.id === curQ.id);
+        if (idx >= 0) allD[idx]._ex = newEx;
+        closeCancelMod();
+        closeM();
+        toast(
+          `Devis DV-${String(curQ.id).padStart(4, "0")} annulé. Votre agent a été notifié.`,
+          "info",
+        );
+        renderAll();
+      }
 
-function switchTab(tab){
-  curTab=tab;
-  ['actifs','archives','annules'].forEach(t=>{
-    document.getElementById('tab-'+t).classList.toggle('active',t===tab);
-    document.getElementById('panel-'+t).style.display=t===tab?'block':'none';
-  });
-}
+      function switchTab(tab) {
+        curTab = tab;
+        ["actifs", "archives", "annules"].forEach((t) => {
+          document
+            .getElementById("tab-" + t)
+            .classList.toggle("active", t === tab);
+          document.getElementById("panel-" + t).style.display =
+            t === tab ? "block" : "none";
+        });
+      }
 
-function swTabM(t){
-  const tabs=['resume','timeline','construction','paiement','messages'];
-  document.querySelectorAll('.mtab').forEach((b,i)=>b.classList.toggle('active',tabs[i]===t));
-  document.querySelectorAll('.tp').forEach(p=>p.classList.remove('on'));
-  const p=document.getElementById('tp-'+t);if(p)p.classList.add('on');
-  if(t==='messages'&&curQ)renderChat(curQ.id);
-}
+      function swTabM(t) {
+        const tabs = [
+          "resume",
+          "timeline",
+          "construction",
+          "paiement",
+          "messages",
+        ];
+        document
+          .querySelectorAll(".mtab")
+          .forEach((b, i) => b.classList.toggle("active", tabs[i] === t));
+        document
+          .querySelectorAll(".tp")
+          .forEach((p) => p.classList.remove("on"));
+        const p = document.getElementById("tp-" + t);
+        if (p) p.classList.add("on");
+        if (t === "messages" && curQ) renderChat(curQ.id);
+      }
 
-function filterKpi(type){
-  if(type==='done')switchTab('archives');
-  else if(type==='build'){switchTab('actifs');document.getElementById('filterSt').value='En construction';renderAll()}
-  else{switchTab('actifs');document.getElementById('filterSt').value='';renderAll()}
-}
+      function filterKpi(type) {
+        if (type === "done") switchTab("archives");
+        else if (type === "build") {
+          switchTab("actifs");
+          document.getElementById("filterSt").value = "En construction";
+          renderAll();
+        } else {
+          switchTab("actifs");
+          document.getElementById("filterSt").value = "";
+          renderAll();
+        }
+      }
 
-function closeM(){document.getElementById('modal').classList.remove('open');curQ=null}
+      function closeM() {
+        document.getElementById("modal").classList.remove("open");
+        curQ = null;
+      }
 
-function doLogout(){ Auth.logout(); }
-function doLogoutIndex(){ Auth.logout(); }
+      function doLogout() {
+        Auth.logout();
+      }
+      function doLogoutIndex() {
+        Auth.logout();
+      }
 
-async function btnRefresh(btn){
-  const icon = document.getElementById('refreshIcon');
-  if(btn) btn.disabled = true;
-  if(icon) icon.style.animation = 'spin 0.6s linear infinite';
-  // Add spin animation if not present
-  if(!document.getElementById('spin-style')){
-    const s=document.createElement('style');
-    s.id='spin-style';
-    s.textContent='@keyframes spin{to{transform:rotate(360deg)}}';
-    document.head.appendChild(s);
-  }
-  await loadAll();
-  if(icon){ icon.style.animation=''; }
-  if(btn){ btn.disabled=false; }
-  toast('Données actualisées ✅','ok');
-}
+      async function btnRefresh(btn) {
+        const icon = document.getElementById("refreshIcon");
+        if (btn) btn.disabled = true;
+        if (icon) icon.style.animation = "spin 0.6s linear infinite";
+        // Add spin animation if not present
+        if (!document.getElementById("spin-style")) {
+          const s = document.createElement("style");
+          s.id = "spin-style";
+          s.textContent = "@keyframes spin{to{transform:rotate(360deg)}}";
+          document.head.appendChild(s);
+        }
+        await loadAll();
+        if (icon) {
+          icon.style.animation = "";
+        }
+        if (btn) {
+          btn.disabled = false;
+        }
+        toast("Données actualisées ✅", "ok");
+      }
 
-document.addEventListener('DOMContentLoaded',init);
-</script>
-<script src="/features/chatbot/chatbot.js"></script>
-</body>
+      document.addEventListener("DOMContentLoaded", init);
+    </script>
+    <script src="/features/chatbot/chatbot.js"></script>
+  </body>
 </html>
