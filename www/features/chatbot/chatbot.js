@@ -260,22 +260,22 @@ const CSS = `
 // ══════════════════════════════════════════════════════════════
 const CATALOG = [
   { id:'compact',   name:'Chalet Compact',      size:'40m²',  price:135, type:'habitation',
-    page:'compact.html',   img:'images/wh_compact.jpeg',    tags:['économique','studio','solo','couple'],
+    page:'/features/model/compact.html',   img:'/shared/images/wh_compact.jpeg',    tags:['économique','studio','solo','couple'],
     rooms:1, bathrooms:1, desc:'Idéal pour une personne seule ou un jeune couple. Compact et fonctionnel.', rating:4.6 },
   { id:'classique', name:'Chalet Classique',    size:'60m²',  price:180, type:'habitation',
-    page:'classique.html', img:'images/wh_collection.jpeg', tags:['standard','couple','famille'],
+    page:'/features/model/classique.html', img:'/shared/images/wh_collection.jpeg', tags:['standard','couple','famille'],
     rooms:2, bathrooms:1, desc:'Le meilleur rapport qualité-prix. Parfait pour une petite famille.', rating:4.8 },
   { id:'mer',       name:'Chalet Bord de Mer',  size:'55m²',  price:269, type:'vacances',
-    page:'mer.html',       img:'images/wh_mer.jpeg',        tags:['mer','tourisme','été','location'],
+    page:'/features/model/mer.html',       img:'/shared/images/wh_mer.jpeg',        tags:['mer','tourisme','été','location'],
     rooms:2, bathrooms:1, desc:'Design côtier moderne. Idéal pour la location saisonnière au bord de mer.', rating:4.9 },
   { id:'familial',  name:'Chalet Familial',     size:'80m²',  price:315, type:'habitation',
-    page:'fam.html',       img:'images/wh_collection2.jpeg',tags:['famille','spacieux','enfants'],
+    page:'/features/model/fam.html',       img:'/shared/images/wh_collection2.jpeg',tags:['famille','spacieux','enfants'],
     rooms:3, bathrooms:2, desc:'Grand espace pour toute la famille. 3 chambres avec double salle de bain.', rating:4.7 },
   { id:'luxe',      name:'Chalet Luxe Montagne',size:'100m²', price:450, type:'vacances',
-    page:'luxe.html',      img:'images/wh_luxe.jpeg',       tags:['luxe','premium','montagne','4 étoiles'],
+    page:'/features/model/luxe.html',      img:'/shared/images/wh_luxe.jpeg',       tags:['luxe','premium','montagne','4 étoiles'],
     rooms:4, bathrooms:2, desc:'Le summum du confort. Finitions premium, salon panoramique, tout équipé.', rating:5.0 },
   { id:'bureau',    name:'Bureau Modulaire Pro',size:'50m²',  price:220, type:'bureau',
-    page:'bureaux.html',   img:'images/wh_bureaux.jpeg',    tags:['bureau','commerce','startup','pro'],
+    page:'/features/model/bureaux.html',   img:'/shared/images/wh_bureaux.jpeg',    tags:['bureau','commerce','startup','pro'],
     rooms:0, bathrooms:1, desc:'Espace professionnel clé en main. Open space + bureau privé + salle de réunion.', rating:4.7 },
 ];
 
@@ -479,7 +479,7 @@ function hideTyping(){$('_cmTy')?.remove();}
 
 function chaletCard(c){
   return`<a href="${c.page}" class="cm-card">
-    <img src="${c.img}" alt="${c.name}" onerror="this.src='images/wh_collection.jpeg'">
+    <img src="${c.img}" alt="${c.name}" onerror="this.src='/shared/images/wh_collection.jpeg'">
     <div class="cm-card-body">
       <div class="cm-card-name">🏡 ${c.name} — ${c.size}</div>
       <div class="cm-card-price">💰 ${c.price} millions DA</div>
@@ -553,7 +553,7 @@ function showComparateur(){
   const html=`<div class="cm-compare" id="_compareGrid">
     ${CATALOG.map(c=>`
       <div class="cm-compare-col" id="_cmp_${c.id}" onclick="toggleCompare('${c.id}')">
-        <img src="${c.img}" onerror="this.src='images/wh_collection.jpeg'" alt="${c.name}">
+        <img src="${c.img}" onerror="this.src='/shared/images/wh_collection.jpeg'" alt="${c.name}">
         <div class="name">${c.name}</div>
         <div class="price">${c.size} · ${c.price}M DA</div>
       </div>`).join('')}
@@ -698,7 +698,7 @@ function replyInfo(intent,text,budget=null){
     case 'durabilite':
       addMsg(`⏳ Durée de vie estimée : <b>30 à 50 ans</b> avec entretien normal. Panneaux 18mm haute densité résistant aux intempéries algériennes.`);addChips([...D]);return;
     case 'suivi_commande':
-      addMsg(`📊 Suivi en temps réel dans votre <a href="suivi-client.html" style="color:var(--cm-gold2);font-weight:700">espace personnel →</a><br>Notifications à chaque étape : fabrication, contrôle qualité, expédition, livraison.`);return;
+      addMsg(`📊 Suivi en temps réel dans votre <a href="/features/client-tracking/suivi-client.html" style="color:var(--cm-gold2);font-weight:700">espace personnel →</a><br>Notifications à chaque étape : fabrication, contrôle qualité, expédition, livraison.`);return;
     case 'comparaison':case '__comparaison':
       showComparateur();return;
     case 'calculateur':case '__calculateur':
@@ -785,7 +785,7 @@ async function confirmDevis(){
   }catch(e){}
   const dvNum='DV-'+String(newQ.id).slice(-4).padStart(4,'0');
   addMsg(`<div class="cm-success"><div class="cm-si">🎉</div><p>Demande envoyée avec succès !</p><div class="cm-sub2">Numéro de dossier : <b>${dvNum}</b><br>Un agent vous contacte sous <b>24h</b> au <b>${esc(d.tel||'numéro fourni')}</b>.<br>${d.visite==='Oui'?'📅 Une visite sera programmée avec vous.':''}</div></div>`);
-  addMsg(`Suivez votre dossier dans votre <a href="suivi-client.html" style="color:var(--cm-gold2);font-weight:700">espace personnel →</a>`);
+  addMsg(`Suivez votre dossier dans votre <a href="/features/client-tracking/suivi-client.html" style="color:var(--cm-gold2);font-weight:700">espace personnel →</a>`);
   addChips([{label:'📂 Mes devis',value:'__suivi'},{label:'⭐ Laisser un avis',value:'__satisfaction'},{label:'❓ Autre question',value:'__menu'}]);
   STATE.flow='idle';setProgress(0);
 }
@@ -858,7 +858,7 @@ async function processInput(text){
     '__cancel':       ()=>{STATE.busy=false;addMsg('Pas de souci 😊 Comment puis-je vous aider ?');addChips([{label:'Demander un devis',emoji:'📋',value:'__devis'},{label:'Voir les modèles',emoji:'🏡',value:'__modeles'},{label:'Poser une question',emoji:'❓',value:'__question'}]);},
     '__edit_devis':   ()=>{STATE.busy=false;startDevis();},
     '__menu':         ()=>{STATE.busy=false;addMsg('Que puis-je faire pour vous ? 😊');showMenu();},
-    '__suivi':        ()=>{STATE.busy=false;window.location.href='suivi-client.html';},
+    '__suivi':        ()=>{STATE.busy=false;window.location.href='/features/client-tracking/suivi-client.html';},
     '__modeles':      ()=>{STATE.busy=false;addMsg('Voici toute notre gamme 👇');CATALOG.forEach(c=>addMsg(chaletCard(c)));addChips([{label:'⚖️ Comparer',value:'__comparaison'},{label:'📋 Demander un devis',value:'__devis'}]);},
     '__prix':         ()=>{STATE.busy=false;replyInfo('prix',text);},
     '__visite':       ()=>{STATE.busy=false;replyInfo('visite',text);},

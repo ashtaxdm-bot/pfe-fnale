@@ -2,7 +2,7 @@
  * chatService.js — Owns chatbot ↔ backend communication.
  *
  * ⚠ The backend does NOT yet expose a chat endpoint. The current chatbot pages
- * (chalet-m1.html, chalet-m1-duo-final.html, models.html) try to call the
+ * (models-gallery.html and the model pages) try to call the
  * Anthropic API directly from the browser, which cannot work (no key / CORS) —
  * see AUDIT_REPORT.md H2 & H4.
  *

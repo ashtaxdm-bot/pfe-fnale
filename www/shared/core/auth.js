@@ -7,6 +7,24 @@ const Auth = (function () {
 
   const KEYS = { token: 'cm_token', user: 'cm_user' };
 
+  // ── Central route map (absolute paths — feature-based structure) ──
+  const ROUTES = {
+    home:     '/index.html',
+    login:    '/features/auth/login.html',
+    register: '/features/auth/register.html',
+    quote:    '/features/quote/simulate-quote.html',
+    tracking: '/features/client-tracking/suivi-client.html',
+    agent:    '/features/agent/AGENT.html',
+    admin:    '/features/admin/ADMIN-dashboard.html',
+    models:   '/features/model/models-gallery.html',
+  };
+
+  // Page basenames requiring login. Detection uses pathname.split('/').pop(),
+  // so basenames keep working after the move into feature subfolders.
+  const PROTECTED = new Set([
+    'suivi-client.html', 'simulate-quote.html', 'AGENT.html', 'ADMIN-dashboard.html'
+  ]);
+
   // ── Lire la session ──────────────────────────────────────
   function getToken() {
     return localStorage.getItem(KEYS.token) || sessionStorage.getItem(KEYS.token) || null;
@@ -47,7 +65,7 @@ const Auth = (function () {
     sessionStorage.removeItem(KEYS.token);
     sessionStorage.removeItem(KEYS.user);
     _broadcast('logout', {});
-    const dest = redirectTo || 'login.html';
+    const dest = redirectTo || ROUTES.login;
     if (window.location.href.indexOf(dest) === -1) {
       window.location.href = dest;
     }
@@ -59,13 +77,13 @@ const Auth = (function () {
     if (!isLoggedIn()) {
       // Save intended destination
       sessionStorage.setItem('cm_redirect_after_login', window.location.href);
-      window.location.href = 'login.html';
+      window.location.href = ROUTES.login;
       return false;
     }
     if (roles) {
       const allowed = Array.isArray(roles) ? roles : [roles];
       if (!allowed.includes(getRole())) {
-        window.location.href = 'index.html';
+        window.location.href = ROUTES.home;
         return false;
       }
     }
@@ -85,11 +103,11 @@ const Auth = (function () {
 
     // Default redirect by role
     const routes = {
-      admin: 'ADMIN-dashboard.html',
-      agent: 'AGENT.html',
-      client: 'index.html'
+      admin: ROUTES.admin,
+      agent: ROUTES.agent,
+      client: ROUTES.home
     };
-    window.location.href = routes[role] || 'index.html';
+    window.location.href = routes[role] || ROUTES.home;
   }
 
   // ── Mettre à jour la navbar ──────────────────────────────
@@ -140,7 +158,7 @@ const Auth = (function () {
         if (!isLoggedIn()) {
           e.preventDefault();
           sessionStorage.setItem('cm_redirect_after_login', el.href || '');
-          window.location.href = 'login.html';
+          window.location.href = ROUTES.login;
         }
       });
     });
@@ -166,9 +184,8 @@ const Auth = (function () {
         sessionStorage.removeItem(KEYS.user);
         // If on protected page, redirect
         const page = window.location.pathname.split('/').pop();
-        const protectedPages = ['suivi-client.html', 'simulate-quote.html', 'AGENT.html', 'ADMIN-dashboard.html'];
-        if (protectedPages.includes(page)) {
-          window.location.href = 'login.html';
+        if (PROTECTED.has(page)) {
+          window.location.href = ROUTES.login;
         } else {
           updateNavbar();
         }
@@ -184,9 +201,8 @@ const Auth = (function () {
     if (e.key === KEYS.token || e.key === KEYS.user) {
       updateNavbar();
       const page = window.location.pathname.split('/').pop();
-      const protectedPages = ['suivi-client.html', 'AGENT.html', 'ADMIN-dashboard.html'];
-      if (!e.newValue && protectedPages.includes(page)) {
-        window.location.href = 'login.html';
+      if (!e.newValue && PROTECTED.has(page)) {
+        window.location.href = ROUTES.login;
       }
     }
   });
