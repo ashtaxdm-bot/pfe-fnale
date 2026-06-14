@@ -1930,6 +1930,7 @@
         document.getElementById("loggedContent").style.display = "block";
         set("hdrUser", user.full_name || user.email || "");
         loadAll();
+        loadStaffContacts();
         setInterval(() => {
           loadAll();
           if (curQ) {
@@ -2311,61 +2312,71 @@
         document.getElementById("modal").classList.add("open");
       }
 
-      function renderChat(qid) {
+      // ── Messagerie client ↔ équipe (DB /api/internal) ──
+      let staffContacts = [];
+      async function loadStaffContacts() {
+        try { const d = await api.get("/internal/contacts"); staffContacts = d.contacts || []; }
+        catch (e) { staffContacts = []; }
+      }
+      function recipientFor(q) {
+        if (!staffContacts.length) return null;
+        if (q && q.assigned_agent_id) {
+          const a = staffContacts.find((s) => s.id === q.assigned_agent_id);
+          if (a) return a.id;
+        }
+        const admin = staffContacts.find((s) => s.role === "admin");
+        return (admin || staffContacts[0]).id;
+      }
+
+      async function renderChat(qid) {
         const el = document.getElementById("mChat");
         if (!el) return;
-        const ms = loadMs(qid);
-        let agentReplies = [];
-        if (user?.email) {
-          try {
-            agentReplies = JSON.parse(
-              localStorage.getItem("cm_client_replies_" + user.email) || "[]",
-            );
-          } catch (e) {}
-        }
-        const all = [...ms];
-        agentReplies.forEach((r) => {
-          if (!all.some((m) => m.from === "agent" && m.text === r.reply))
-            all.push({
-              from: "agent",
-              name: "Agent Chalet Mobile",
-              text: r.reply,
-              time: r.date
-                ? new Date(r.date).toLocaleTimeString("fr-FR", {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })
-                : "",
-              date: r.date,
-              isReply: true,
-            });
-        });
-        all.sort((a, b) => new Date(a.date || 0) - new Date(b.date || 0));
-        if (!all.length) {
-          el.innerHTML =
-            '<div style="text-align:center;color:var(--muted);padding:24px;font-size:13px"><div style="font-size:28px;opacity:.3;margin-bottom:8px">💬</div>Aucun message pour l\'instant.<br><small>Envoyez un message, votre agent répondra sous 24h.</small></div>';
+        if (!staffContacts.length) await loadStaffContacts();
+        const q = (allD || []).find((x) => x.id === qid) || curQ;
+        const rid = recipientFor(q);
+        if (!rid || !user || !user.id) {
+          el.innerHTML = '<div style="text-align:center;color:var(--muted);padding:24px;font-size:13px">Messagerie indisponible.</div>';
           return;
         }
-        el.innerHTML = all
-          .map((m) => {
-            const isMe = m.from === "client";
-            return `<div style="display:flex;flex-direction:column;align-items:${isMe ? "flex-end" : "flex-start"};margin:6px 0;gap:2px">
-      <div class="${isMe ? "msg-me" : "msg-ag"}" style="${m.isReply ? "border:1px solid #facc15;" : ""}">${m.isReply ? '<div style="font-size:10px;color:#d97706;font-weight:700;margin-bottom:3px">✉️ Réponse de votre agent</div>' : ""}${esc(m.text)}</div>
-      <div class="msg-meta" style="text-align:${isMe ? "right" : "left"}">${isMe ? "<b>Vous</b>" : esc(m.name || "Agent")} · ${m.time || ""}</div>
+        window._chatRecipient = rid;
+        let all = [];
+        try {
+          const d = await api.get("/internal/messages");
+          const me = user.id;
+          all = (d.messages || []).filter(
+            (m) => (m.sender_id === me && m.receiver_id === rid) ||
+                   (m.receiver_id === me && m.sender_id === rid));
+        } catch (e) {
+          el.innerHTML = '<div style="text-align:center;color:var(--muted);padding:24px;font-size:13px">Impossible de charger la messagerie.</div>';
+          return;
+        }
+        if (!all.length) {
+          el.innerHTML = '<div style="text-align:center;color:var(--muted);padding:24px;font-size:13px"><div style="font-size:28px;opacity:.3;margin-bottom:8px">💬</div>Aucun message pour l\'instant.<br><small>Envoyez un message, l\'équipe répondra rapidement.</small></div>';
+          return;
+        }
+        const me = user.id;
+        el.innerHTML = all.map((m) => {
+          const isMe = m.sender_id === me;
+          const ts = new Date(m.created_at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+          return `<div style="display:flex;flex-direction:column;align-items:${isMe ? "flex-end" : "flex-start"};margin:6px 0;gap:2px">
+      <div class="${isMe ? "msg-me" : "msg-ag"}">${esc(m.content)}</div>
+      <div class="msg-meta" style="text-align:${isMe ? "right" : "left"}">${isMe ? "<b>Vous</b>" : esc(m.sender_name || "Équipe")} · ${ts}</div>
     </div>`;
-          })
-          .join("");
+        }).join("");
         el.scrollTop = el.scrollHeight;
       }
 
-      function sendMsg() {
-        if (!curQ) return;
+      async function sendMsg() {
         const inp = document.getElementById("mChatInput");
         const t = (inp?.value || "").trim();
         if (!t) return;
-        saveMs(curQ.id, "client", t);
+        const rid = window._chatRecipient || recipientFor(curQ);
+        if (!rid) { toast("Messagerie indisponible.", "err"); return; }
         inp.value = "";
-        renderChat(curQ.id);
+        try {
+          await api.post("/internal/messages", { receiver_id: rid, content: t });
+          renderChat(curQ ? curQ.id : null);
+        } catch (e) { toast("Erreur d'envoi.", "err"); }
       }
 
       function goModifier() {

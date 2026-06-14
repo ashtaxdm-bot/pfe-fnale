@@ -4296,138 +4296,115 @@
           .join("");
       }
 
-      // ══ MESSAGERIE INTERNE ADMIN ↔ AGENT ══
-      const CM_CHAT = "cm_chat_";
+      // ══ MESSAGERIE INTERNE (DB /api/internal) — admin ↔ agents & clients ══
       let adActiveAgent = null;
+      let adIntMsgs = [];
+      let adIntPoll = null;
+      let adIntContactsCache = [];
 
-      function loadAdminIntContacts() {
-        const agents = allU.filter(
-          (u) => u.role === "agent" && u.account_status === "approved",
-        );
+      async function loadAdminIntContacts() {
         const el = document.getElementById("adIntContacts");
         if (!el) return;
-        if (!agents.length) {
-          el.innerHTML =
-            '<div style="text-align:center;color:#9ca3af;padding:20px;font-size:13px">Aucun agent approuvé.</div>';
+        try {
+          const d = await api("/api/internal/contacts");
+          adIntContactsCache = d.contacts || [];
+        } catch (e) {
+          el.innerHTML = '<div style="text-align:center;color:#9ca3af;padding:20px;font-size:13px">Messagerie indisponible.</div>';
           return;
         }
-        el.innerHTML = agents
-          .map((a) => {
-            const msgs = JSON.parse(
-              localStorage.getItem(CM_CHAT + a.id) || "[]",
-            );
-            const unread = msgs.filter((m) => m.from === "agent").length;
-            const isActive = adActiveAgent === a.id;
-            return `<button onclick="openAdChat(${a.id})" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;cursor:pointer;border:none;background:${isActive ? "#fffbeb" : "none"};width:100%;text-align:left;font-family:inherit;transition:.15s" onmouseover="this.style.background='#fffbeb'" onmouseout="this.style.background='${isActive ? "#fffbeb" : "none"}'">
-      <div style="width:38px;height:38px;border-radius:10px;background:#3b82f6;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex-shrink:0">${(a.full_name || "A")[0].toUpperCase()}</div>
-      <div style="flex:1;min-width:0"><div style="font-weight:700;font-size:13px">${esc(a.full_name || "—")}</div><div style="font-size:11px;color:#6b7280">👤 Agent</div></div>
-      ${unread > 0 ? `<span style="background:#ef4444;color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:20px">${unread}</span>` : ""}
+        if (!adIntContactsCache.length) {
+          el.innerHTML = '<div style="text-align:center;color:#9ca3af;padding:20px;font-size:13px">Aucun contact.</div>';
+          return;
+        }
+        el.innerHTML = adIntContactsCache.map((a) => {
+          const isActive = adActiveAgent === a.id;
+          const col = a.role === "admin" ? "#7c3aed" : a.role === "agent" ? "#3b82f6" : "#10b981";
+          const lbl = a.role === "admin" ? "🛡️ Admin" : a.role === "agent" ? "👤 Agent" : "🧑 Client";
+          return `<button onclick="openAdChat(${a.id})" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;cursor:pointer;border:none;background:${isActive ? "#fffbeb" : "none"};width:100%;text-align:left;font-family:inherit" onmouseover="this.style.background='#fffbeb'" onmouseout="this.style.background='${isActive ? "#fffbeb" : "none"}'">
+      <div style="width:38px;height:38px;border-radius:10px;background:${col};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex-shrink:0">${esc((a.full_name || "?")[0].toUpperCase())}</div>
+      <div style="flex:1;min-width:0"><div style="font-weight:700;font-size:13px">${esc(a.full_name || "—")}</div><div style="font-size:11px;color:#6b7280">${lbl}</div></div>
     </button>`;
-          })
-          .join("");
+        }).join("");
       }
 
-      function openAdChat(agentId) {
-        adActiveAgent = agentId;
-        const agent = allU.find((u) => u.id === agentId);
-        if (!agent) return;
+      function openAdChat(contactId) {
+        adActiveAgent = contactId;
+        const contact = adIntContactsCache.find((u) => u.id === contactId);
+        if (!contact) return;
         loadAdminIntContacts();
         const noChat = document.getElementById("adIntNoChat");
         const header = document.getElementById("adIntHeader");
         const body = document.getElementById("adIntBody");
         const input = document.getElementById("adIntInputArea");
         if (noChat) noChat.style.display = "none";
-        if (header) {
-          header.style.display = "flex";
-          header.style.flexDirection = "column";
-        }
-        if (body) {
-          body.style.display = "flex";
-          body.style.flexDirection = "column";
-        }
+        if (header) { header.style.display = "flex"; header.style.flexDirection = "column"; }
+        if (body) { body.style.display = "flex"; body.style.flexDirection = "column"; }
         if (input) input.style.display = "block";
         const av = document.getElementById("adIntPartnerAv");
-        if (av) av.textContent = (agent.full_name || "A")[0].toUpperCase();
+        if (av) av.textContent = (contact.full_name || "?")[0].toUpperCase();
         const pn = document.getElementById("adIntPartnerName");
-        if (pn) pn.textContent = agent.full_name || "—";
+        if (pn) pn.textContent = contact.full_name || "—";
         const pr = document.getElementById("adIntPartnerRole");
-        if (pr) pr.textContent = "👤 Agent Commercial";
-        const cb = document.getElementById("adIntCallBtn");
-        if (cb) cb.href = "tel:" + (agent.phone || "");
-        const wb = document.getElementById("adIntWaBtn");
-        if (wb)
-          wb.href = "https://wa.me/" + (agent.phone || "").replace(/\D/g, "");
-        const mb = document.getElementById("adIntMailBtn");
-        if (mb) mb.href = "mailto:" + (agent.email || "");
-        renderAdChat(agentId);
+        if (pr) pr.textContent = contact.role === "admin" ? "🛡️ Administrateur" : contact.role === "agent" ? "👤 Agent Commercial" : "🧑 Client";
+        const cb = document.getElementById("adIntCallBtn"); if (cb) cb.href = "tel:" + (contact.phone || "");
+        const wb = document.getElementById("adIntWaBtn"); if (wb) wb.href = "https://wa.me/" + (contact.phone || "").replace(/\D/g, "");
+        const mb = document.getElementById("adIntMailBtn"); if (mb) mb.href = "mailto:" + (contact.email || "");
+        loadAdIntMessages();
         document.getElementById("adIntInput")?.focus();
-        if (window._adChatInterval) clearInterval(window._adChatInterval);
-        window._adChatInterval = setInterval(() => {
-          if (adActiveAgent) renderAdChat(adActiveAgent);
-        }, 3000);
+        if (adIntPoll) clearInterval(adIntPoll);
+        adIntPoll = setInterval(loadAdIntMessages, 4000);
       }
 
-      function renderAdChat(agentId) {
+      async function loadAdIntMessages() {
+        if (!adActiveAgent) return;
+        try {
+          const d = await api("/api/internal/messages");
+          const me = user.id;
+          adIntMsgs = (d.messages || []).filter(
+            (m) => (m.sender_id === me && m.receiver_id === adActiveAgent) ||
+                   (m.receiver_id === me && m.sender_id === adActiveAgent));
+          renderAdChat();
+          (d.messages || []).forEach((m) => {
+            if (m.receiver_id === me && m.sender_id === adActiveAgent && !m.is_read)
+              api("/api/internal/messages/" + m.id + "/read", { method: "PUT" }).catch(() => {});
+          });
+        } catch (e) {}
+      }
+
+      function renderAdChat() {
         const el = document.getElementById("adIntBody");
         if (!el) return;
-        const msgs = JSON.parse(
-          localStorage.getItem(CM_CHAT + agentId) || "[]",
-        );
-        if (!msgs.length) {
-          el.innerHTML =
-            '<div style="text-align:center;color:#9ca3af;padding:32px;font-size:13px">💬 Aucun message — écrivez le premier !</div>';
+        if (!adIntMsgs.length) {
+          el.innerHTML = '<div style="text-align:center;color:#9ca3af;padding:32px;font-size:13px">💬 Aucun message — écrivez le premier !</div>';
           return;
         }
+        const me = user.id;
         let lastDate = "";
-        el.innerHTML = msgs
-          .map((m) => {
-            const isMe = m.from === "admin";
-            const d = new Date(m.date || Date.now());
-            const ds = d.toLocaleDateString("fr-FR", {
-              day: "2-digit",
-              month: "short",
-            });
-            let div = "";
-            if (ds !== lastDate) {
-              lastDate = ds;
-              div = `<div style="text-align:center;font-size:10px;color:#94a3b8;margin:8px 0;display:flex;align-items:center;gap:6px"><span style="flex:1;height:1px;background:#e5e7eb"></span>${ds}<span style="flex:1;height:1px;background:#e5e7eb"></span></div>`;
-            }
-            return (
-              div +
-              `<div style="display:flex;flex-direction:column;align-items:${isMe ? "flex-end" : "flex-start"};margin:3px 0">
-      <div style="max-width:80%;background:${isMe ? "linear-gradient(135deg,#facc15,#eab308)" : "#fff"};border:1px solid ${isMe ? "transparent" : "#e5e7eb"};color:#111;padding:8px 12px;border-radius:${isMe ? "14px 14px 4px 14px" : "14px 14px 14px 4px"};font-size:13px;${isMe ? "font-weight:600" : ""}box-shadow:0 1px 4px rgba(0,0,0,.05)">${esc(m.text)}</div>
-      <div style="font-size:10px;color:#94a3b8;margin-top:2px">${isMe ? "<b>Vous (Admin)</b>" : esc(m.name || "Agent")} · ${m.time || ""}</div>
-    </div>`
-            );
-          })
-          .join("");
+        el.innerHTML = adIntMsgs.map((m) => {
+          const isMe = m.sender_id === me;
+          const dt = new Date(m.created_at);
+          const ds = dt.toLocaleDateString("fr-FR", { day: "2-digit", month: "short" });
+          const ts = dt.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+          let div = "";
+          if (ds !== lastDate) { lastDate = ds; div = `<div style="text-align:center;font-size:10px;color:#94a3b8;margin:8px 0;display:flex;align-items:center;gap:6px"><span style="flex:1;height:1px;background:#e5e7eb"></span>${ds}<span style="flex:1;height:1px;background:#e5e7eb"></span></div>`; }
+          return div + `<div style="display:flex;flex-direction:column;align-items:${isMe ? "flex-end" : "flex-start"};margin:3px 0">
+      <div style="max-width:80%;background:${isMe ? "linear-gradient(135deg,#facc15,#eab308)" : "#fff"};border:1px solid ${isMe ? "transparent" : "#e5e7eb"};color:#111;padding:8px 12px;border-radius:${isMe ? "14px 14px 4px 14px" : "14px 14px 14px 4px"};font-size:13px;${isMe ? "font-weight:600" : ""}box-shadow:0 1px 4px rgba(0,0,0,.05)">${esc(m.content)}</div>
+      <div style="font-size:10px;color:#94a3b8;margin-top:2px">${isMe ? "<b>Vous</b>" : esc(m.sender_name || "")} · ${ts}</div>
+    </div>`;
+        }).join("");
         el.scrollTop = el.scrollHeight;
       }
 
-      function sendAdIntMsg() {
+      async function sendAdIntMsg() {
         if (!adActiveAgent) return;
         const inp = document.getElementById("adIntInput");
         const text = (inp?.value || "").trim();
         if (!text) return;
-        const msgs = JSON.parse(
-          localStorage.getItem(CM_CHAT + adActiveAgent) || "[]",
-        );
-        msgs.push({
-          from: "admin",
-          name: user?.full_name || "Admin",
-          text,
-          time: new Date().toLocaleTimeString("fr-FR", {
-            hour: "2-digit",
-            minute: "2-digit",
-          }),
-          date: new Date().toISOString(),
-        });
-        localStorage.setItem(
-          CM_CHAT + adActiveAgent,
-          JSON.stringify(msgs.slice(-300)),
-        );
         inp.value = "";
-        renderAdChat(adActiveAgent);
+        try {
+          await api("/api/internal/messages", { method: "POST", body: JSON.stringify({ receiver_id: adActiveAgent, content: text }) });
+          await loadAdIntMessages();
+        } catch (e) { toast("Erreur d'envoi du message", "err"); }
       }
       document
         .getElementById("adIntInput")
