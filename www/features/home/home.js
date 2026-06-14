@@ -4,35 +4,41 @@ const menuBtn = document.getElementById("menuBtn");
 const mobileMenu = document.getElementById("mobileMenu");
 const navbar = document.getElementById("navbar");
 
-menuBtn.addEventListener("click", () => {
-    mobileMenu.classList.toggle("hidden");
-});
+if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+    });
+}
 
-window.addEventListener("scroll", () => {
-    if (window.scrollY > 20) {
-        navbar.classList.add("bg-white/80", "backdrop-blur", "shadow-sm");
-    } else {
-        navbar.classList.remove("bg-white/80", "backdrop-blur", "shadow-sm");
-    }
-});
+if (navbar) {
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 20) {
+            navbar.classList.add("bg-white/80", "backdrop-blur", "shadow-sm");
+        } else {
+            navbar.classList.remove("bg-white/80", "backdrop-blur", "shadow-sm");
+        }
+    });
+}
 
 /* Hero Background Slider */
 const images = [
-  "images/k.jpeg",
-  "images/kk.jpeg"
+  "/shared/images/k.jpeg",
+  "/shared/images/kk.jpeg"
 ];
 
 let bgIndex = 0;
 const heroBg = document.getElementById("heroBg");
 
-setInterval(() => {
-    heroBg.style.opacity = "0";
-    setTimeout(() => {
-      bgIndex = (bgIndex + 1) % images.length;
-heroBg.src = images[bgIndex];
-        heroBg.style.opacity = "1";
-    }, 600);
-}, 5000);
+if (heroBg) {
+    setInterval(() => {
+        heroBg.style.opacity = "0";
+        setTimeout(() => {
+          bgIndex = (bgIndex + 1) % images.length;
+          heroBg.src = images[bgIndex];
+          heroBg.style.opacity = "1";
+        }, 600);
+    }, 5000);
+}
 
 /* Tabs */
 const tabs = document.querySelectorAll(".tab-btn");
@@ -40,11 +46,12 @@ const indicator = document.getElementById("tabIndicator");
 const locationInput = document.getElementById("locationInput");
 
 function moveIndicator(tab) {
+    if (!indicator || !tab) return;
     indicator.style.width = tab.offsetWidth + "px";
     indicator.style.left = tab.offsetLeft + "px";
 }
 
-moveIndicator(tabs[0]);
+if (tabs.length) moveIndicator(tabs[0]);
 
 tabs.forEach(tab => {
     tab.addEventListener("click", () => {
@@ -56,7 +63,7 @@ tabs.forEach(tab => {
 
         moveIndicator(tab);
 
-        locationInput.placeholder =
+        if (locationInput) locationInput.placeholder =
             tab.dataset.type === "buy"
                 ? "Enter location to buy"
                 : tab.dataset.type === "rent"
@@ -69,6 +76,7 @@ tabs.forEach(tab => {
 document.addEventListener("DOMContentLoaded", () => {
     const heroText = document.getElementById("heroText");
     const heroCard = document.getElementById("heroCard");
+    if (!heroText || !heroCard) return;
 
     heroText.getBoundingClientRect();
     heroCard.getBoundingClientRect();
@@ -142,6 +150,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const prev = document.getElementById("testimonialPrev");
     const next = document.getElementById("testimonialNext");
     const cards = document.querySelectorAll(".testimonial-card");
+    if (!track || !cards.length) return;
 
     let index = 0;
 
@@ -153,14 +162,14 @@ document.addEventListener("DOMContentLoaded", () => {
         cards[index]?.classList.add("active");
     }
 
-    next.addEventListener("click", () => {
+    if (next) next.addEventListener("click", () => {
         if (index < cards.length - 1) {
             index++;
             updateSlider();
         }
     });
 
-    prev.addEventListener("click", () => {
+    if (prev) prev.addEventListener("click", () => {
         if (index > 0) {
             index--;
             updateSlider();
