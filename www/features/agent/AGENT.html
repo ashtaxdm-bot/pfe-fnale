@@ -4597,77 +4597,72 @@ ${vers.length ? `<h3>Versements reçus</h3><table><tr><th>Date</th><th>Montant</
       }
 
       // ══ MESSAGERIE AGENT ↔ ADMIN ══
-      const AG_MSG_KEY = "cm_internal_msgs";
-      const ADMIN_ID = "admin_main";
+      // ══ Messagerie Agent ↔ Admin (DB /api/internal) ══
+      let agAdminId = null;
+      let agMsgPoll = null;
 
-      function agLoadMsgs() {
+      async function agResolveAdmin() {
+        if (agAdminId) return agAdminId;
         try {
-          // Load messages sent by admin to this agent
-          const agId = user?.id;
-          const fromAdmin = JSON.parse(
-            localStorage.getItem(AG_MSG_KEY + "_" + agId) || "[]",
-          );
-          const fromAgent = JSON.parse(
-            localStorage.getItem(AG_MSG_KEY + "_agent_" + agId) || "[]",
-          );
-          return [...fromAdmin, ...fromAgent].sort(
-            (a, b) => new Date(a.date) - new Date(b.date),
-          );
-        } catch {
-          return [];
-        }
+          const d = await apiFetch("/api/internal/contacts");
+          const admins = (d.contacts || []).filter((c) => c.role === "admin");
+          if (admins.length) agAdminId = admins[0].id;
+        } catch (e) {}
+        return agAdminId;
       }
 
-      function agSaveMsg(text) {
-        const agId = user?.id;
-        const msgs = JSON.parse(
-          localStorage.getItem(AG_MSG_KEY + "_agent_" + agId) || "[]",
-        );
-        msgs.push({
-          from: "agent",
-          text,
-          time: new Date().toLocaleTimeString("fr-FR", {
-            hour: "2-digit",
-            minute: "2-digit",
-          }),
-          date: new Date().toISOString(),
-        });
-        localStorage.setItem(
-          AG_MSG_KEY + "_agent_" + agId,
-          JSON.stringify(msgs.slice(-100)),
-        );
-      }
-
-      function renderAgMsgView() {
-        const msgs = agLoadMsgs();
+      async function renderAgMsgView() {
         const el = document.getElementById("ag-msgList");
-        if (!msgs.length) {
-          el.innerHTML =
-            '<div style="text-align:center;color:#9ca3af;padding:32px;font-size:13px"><div style="font-size:32px;margin-bottom:8px">💬</div>Aucun message avec l\'administration.</div>';
+        if (!el) return;
+        const adminId = await agResolveAdmin();
+        if (!adminId || !user) {
+          el.innerHTML = '<div style="text-align:center;color:#9ca3af;padding:32px;font-size:13px">Messagerie indisponible.</div>';
           return;
         }
-        el.innerHTML = msgs
-          .map((m) => {
-            const isAgent = m.from === "agent";
+        let msgs = [];
+        try {
+          const d = await apiFetch("/api/internal/messages");
+          const me = user.id;
+          msgs = (d.messages || []).filter(
+            (m) => (m.sender_id === me && m.receiver_id === adminId) ||
+                   (m.receiver_id === me && m.sender_id === adminId));
+          (d.messages || []).forEach((m) => {
+            if (m.receiver_id === me && m.sender_id === adminId && !m.is_read)
+              apiFetch("/api/internal/messages/" + m.id + "/read", { method: "PUT" }).catch(() => {});
+          });
+        } catch (e) {
+          el.innerHTML = '<div style="text-align:center;color:#9ca3af;padding:32px;font-size:13px">Erreur de chargement.</div>';
+          return;
+        }
+        if (!msgs.length) {
+          el.innerHTML = '<div style="text-align:center;color:#9ca3af;padding:32px;font-size:13px"><div style="font-size:32px;margin-bottom:8px">💬</div>Aucun message avec l\'administration.</div>';
+        } else {
+          const me = user.id;
+          el.innerHTML = msgs.map((m) => {
+            const isAgent = m.sender_id === me;
+            const ts = new Date(m.created_at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
             return `<div style="display:flex;flex-direction:column;align-items:${isAgent ? "flex-end" : "flex-start"};margin:6px 0">
-            <div style="max-width:82%;background:${isAgent ? "linear-gradient(135deg,#facc15,#eab308)" : "#fff"};border:1px solid ${isAgent ? "transparent" : "#e5e7eb"};padding:9px 13px;border-radius:${isAgent ? "14px 14px 4px 14px" : "14px 14px 14px 4px"};font-size:13px;line-height:1.4;color:#111;box-shadow:0 2px 6px rgba(0,0,0,.06)">
-                ${esc(m.text)}
-            </div>
-            <div style="font-size:10px;color:#9ca3af;margin-top:3px">${isAgent ? "<b>Vous</b>" : "Admin"} · ${m.time}</div>
+            <div style="max-width:82%;background:${isAgent ? "linear-gradient(135deg,#facc15,#eab308)" : "#fff"};border:1px solid ${isAgent ? "transparent" : "#e5e7eb"};padding:9px 13px;border-radius:${isAgent ? "14px 14px 4px 14px" : "14px 14px 14px 4px"};font-size:13px;line-height:1.4;color:#111;box-shadow:0 2px 6px rgba(0,0,0,.06)">${esc(m.content)}</div>
+            <div style="font-size:10px;color:#9ca3af;margin-top:3px">${isAgent ? "<b>Vous</b>" : "Admin"} · ${ts}</div>
         </div>`;
-          })
-          .join("");
+          }).join("");
+        }
         el.scrollTop = el.scrollHeight;
+        if (!agMsgPoll) agMsgPoll = setInterval(renderAgMsgView, 5000);
       }
 
-      function agSendMsg() {
+      async function agSendMsg() {
         const input = document.getElementById("ag-msgInput");
         const text = (input?.value || "").trim();
         if (!text) return;
-        agSaveMsg(text);
-        renderAgMsgView();
+        const adminId = await agResolveAdmin();
+        if (!adminId) { toast("Administration introuvable.", "err"); return; }
         input.value = "";
-        toast("Message envoyé à l'admin !", "ok");
+        try {
+          await apiFetch("/api/internal/messages", { method: "POST", body: JSON.stringify({ receiver_id: adminId, content: text }) });
+          await renderAgMsgView();
+          toast("Message envoyé à l'admin !", "ok");
+        } catch (e) { toast("Erreur d'envoi", "err"); }
       }
 
       function agQuickMsg(text) {
