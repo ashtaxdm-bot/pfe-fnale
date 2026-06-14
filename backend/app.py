@@ -11,10 +11,13 @@ WWW_DIR  = os.path.join(BASE_DIR, '..', 'www')
 
 
 def _init_db_safe(app):
-    """Init DB — SQLite si MySQL indisponible."""
+    """Init migration-safe : la base MySQL existe déjà (importée depuis le dump).
+    On ne crée/supprime JAMAIS de tables — on vérifie la connexion puis on seed
+    les comptes par défaut s'ils manquent (idempotent)."""
     with app.app_context():
         try:
-            db.create_all()
+            from sqlalchemy import text
+            db.session.execute(text("SELECT 1"))   # sanity check (pas de create_all)
             _seed_admin(app)
             print(f"[DB] OK ({getattr(Config,'DB_ENGINE','?')})")
         except Exception as e:
@@ -96,29 +99,27 @@ def create_app():
 
     @app.route("/init-db")
     def init_db():
+        # Migration-safe : ne crée plus les tables (importées). Seed idempotent.
         try:
-            db.create_all()
             _seed_admin(app)
-            engine = getattr(Config, 'DB_ENGINE', 'sqlite')
+            engine = getattr(Config, 'DB_ENGINE', 'mysql')
             return jsonify({
                 "success": True,
-                "message": f"✅ Base initialisée ({engine})",
-                "db_engine": engine,
-                "logins": {
-                    "admin": {"email": "admin@chaletmobile.dz", "password": "Admin123!"},
-                    "agent": {"email": "agent@chaletmobile.dz", "password": "Agent123!"}
-                }
+                "message": f"✅ Comptes par défaut vérifiés ({engine}). Tables gérées via le dump SQL.",
+                "db_engine": engine
             }), 200
         except Exception as e:
             return jsonify({"success": False, "message": str(e)}), 500
 
     @app.route("/reset-db")
     def reset_db():
-        try:
-            db.drop_all(); db.create_all(); _seed_admin(app)
-            return jsonify({"success": True, "message": "✅ Base réinitialisée."}), 200
-        except Exception as e:
-            return jsonify({"success": False, "message": str(e)}), 500
+        # DÉSACTIVÉ : la base MySQL est la source de vérité. On ne drop/recrée plus
+        # les tables (cela détruirait les données réelles). Voir AUDIT_REPORT.md C1.
+        return jsonify({
+            "success": False,
+            "message": "Réinitialisation désactivée : MySQL est la source de vérité. "
+                       "Restaurez via le dump SQL si nécessaire."
+        }), 403
 
     @app.errorhandler(404)
     def not_found(_): return jsonify({"success": False, "message": "Route introuvable."}), 404
