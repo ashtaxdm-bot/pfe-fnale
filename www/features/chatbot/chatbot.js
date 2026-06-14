@@ -258,92 +258,19 @@
   // ══════════════════════════════════════════════════════════════
   // CATALOGUE ENRICHI
   // ══════════════════════════════════════════════════════════════
-  const CATALOG = [
-    {
-      id: "compact",
-      name: "Chalet Compact",
-      size: "40m²",
-      price: 135,
-      type: "habitation",
-      page: "/features/model/compact.html",
-      img: "/shared/images/wh_compact.jpeg",
-      tags: ["économique", "studio", "solo", "couple"],
-      rooms: 1,
-      bathrooms: 1,
-      desc: "Idéal pour une personne seule ou un jeune couple. Compact et fonctionnel.",
-      rating: 4.6,
-    },
-    {
-      id: "classique",
-      name: "Chalet Classique",
-      size: "60m²",
-      price: 180,
-      type: "habitation",
-      page: "/features/model/classique.html",
-      img: "/shared/images/wh_collection.jpeg",
-      tags: ["standard", "couple", "famille"],
-      rooms: 2,
-      bathrooms: 1,
-      desc: "Le meilleur rapport qualité-prix. Parfait pour une petite famille.",
-      rating: 4.8,
-    },
-    {
-      id: "mer",
-      name: "Chalet Bord de Mer",
-      size: "55m²",
-      price: 269,
-      type: "vacances",
-      page: "/features/model/mer.html",
-      img: "/shared/images/wh_mer.jpeg",
-      tags: ["mer", "tourisme", "été", "location"],
-      rooms: 2,
-      bathrooms: 1,
-      desc: "Design côtier moderne. Idéal pour la location saisonnière au bord de mer.",
-      rating: 4.9,
-    },
-    {
-      id: "familial",
-      name: "Chalet Familial",
-      size: "80m²",
-      price: 315,
-      type: "habitation",
-      page: "/features/model/fam.html",
-      img: "/shared/images/wh_collection2.jpeg",
-      tags: ["famille", "spacieux", "enfants"],
-      rooms: 3,
-      bathrooms: 2,
-      desc: "Grand espace pour toute la famille. 3 chambres avec double salle de bain.",
-      rating: 4.7,
-    },
-    {
-      id: "luxe",
-      name: "Chalet Luxe Montagne",
-      size: "100m²",
-      price: 450,
-      type: "vacances",
-      page: "/features/model/luxe.html",
-      img: "/shared/images/wh_luxe.jpeg",
-      tags: ["luxe", "premium", "montagne", "4 étoiles"],
-      rooms: 4,
-      bathrooms: 2,
-      desc: "Le summum du confort. Finitions premium, salon panoramique, tout équipé.",
-      rating: 5.0,
-    },
-    {
-      id: "bureau",
-      name: "Bureau Modulaire Pro",
-      size: "50m²",
-      price: 220,
-      type: "bureau",
-      page: "/features/model/bureaux.html",
-      img: "/shared/images/wh_bureaux.jpeg",
-      tags: ["bureau", "commerce", "startup", "pro"],
-      rooms: 0,
-      bathrooms: 1,
-      desc: "Espace professionnel clé en main. Open space + bureau privé + salle de réunion.",
-      rating: 4.7,
-    },
-  ];
+  // Catalogue chargé depuis la base (source de vérité) — /api/models
+  let CATALOG = [];
+  (function loadCatalog(){
+    fetch('/api/models').then(function(r){return r.json();}).then(function(d){
+      if(d && d.models){
+        CATALOG = d.models.map(function(m){
+          return { id:m.slug, name:m.name, size:m.size_m2, price:m.base_price, type:m.type,
+                   page:'/features/model/model.html?id='+m.slug, img:m.image, tags:m.tags||[],
+                   rooms:m.rooms, bathrooms:m.bathrooms, desc:m.description, rating:m.rating };
+        });
+      }
+    }).catch(function(){});
+  })();
 
   // ══════════════════════════════════════════════════════════════
   // ÉTAT

@@ -810,16 +810,22 @@ async function loadClientNotifications() {
 // ── TEMOIGNAGES DYNAMIQUES ──
 let testimonialStorage = JSON.parse(localStorage.getItem('cm_testimonials')||'[]');
 
-function renderTestimonials() {
+async function renderTestimonials() {
   const container = document.getElementById('dynamicTestimonials');
   if(!container) return;
   
-  const combined = [
-    {name:"Sonia B.",role:"Cliente",text:"Nous avons trouvé rapidement le chalet adapté à notre famille. Le processus était clair, fluide et rassurant.",rating:5,avatar:"S",date:"Mars 2026"},
-    {name:"Karim M.",role:"Investisseur",text:"J'ai pu investir dans un chalet moderne avec un excellent accompagnement. Très bonne expérience du début à la fin.",rating:5,avatar:"K",date:"Fév. 2026"},
-    {name:"Nadia A.",role:"Propriétaire",text:"Design moderne, service sérieux et réponse rapide. Je recommande vraiment Chalet Mobile.",rating:4,avatar:"N",date:"Janv. 2026"},
-    ...testimonialStorage
-  ];
+  let combined = [];
+  try {
+    const r = await fetch('/api/testimonials');
+    const d = await r.json();
+    combined = (d && d.testimonials) || [];
+  } catch(e) { combined = testimonialStorage; }
+  if(!combined.length){
+    container.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#9ca3af">Aucun avis pour le moment.</p>';
+    const a=document.getElementById('avgRating'); if(a) a.textContent='—';
+    const c=document.getElementById('totalReviews'); if(c) c.textContent='0 avis';
+    return;
+  }
 
   const avgRating = combined.reduce((s,t)=>s+t.rating,0)/combined.length;
   const totalRev = combined.length;
