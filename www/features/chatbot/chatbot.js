@@ -1848,26 +1848,23 @@ RÈGLES :
 5. Oriente toujours vers une action concrète (devis, visite, agent)
 6. Mentionne la note client quand pertinent (ex: "notre Chalet Luxe est noté 5/5")`;
 
+  // Appelle le proxy IA côté serveur (/api/chat) qui détient la clé Claude.
+  // Renvoie le texte de réponse, ou null (le chatbot retombe alors sur ses réponses locales).
   async function askClaude(text) {
     try {
-      const r = await fetch(CFG.API_URL, {
+      const r = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          model: CFG.MODEL,
-          max_tokens: CFG.MAX_TOKENS,
-          system: SYSTEM_PROMPT,
-          messages: [
-            ...STATE.history
-              .slice(-CFG.HISTORY_KEEP)
-              .map((m) => ({ role: m.r, content: m.c })),
-            { role: "user", content: text },
-          ],
+          message: text,
+          history: STATE.history
+            .slice(-CFG.HISTORY_KEEP)
+            .map((m) => ({ role: m.r, content: m.c })),
         }),
       });
       if (!r.ok) return null;
       const d = await r.json();
-      return d.content?.[0]?.text || null;
+      return d && d.reply ? d.reply : null;
     } catch (e) {
       return null;
     }

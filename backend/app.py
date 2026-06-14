@@ -3,7 +3,7 @@ from flask import Flask, send_from_directory, jsonify, request
 from config import Config
 from extensions import db, jwt
 from flask_cors import CORS
-from routes import auth_bp, quote_bp, contact_bp, internal_bp, catalog_bp
+from routes import auth_bp, quote_bp, contact_bp, internal_bp, catalog_bp, chat_bp
 from models.user import User
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -98,6 +98,7 @@ def create_app():
     app.register_blueprint(contact_bp)
     app.register_blueprint(internal_bp)
     app.register_blueprint(catalog_bp)
+    app.register_blueprint(chat_bp)
 
     @app.after_request
     def cors_fix(resp):
