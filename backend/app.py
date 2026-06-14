@@ -3,7 +3,7 @@ from flask import Flask, send_from_directory, jsonify, request
 from config import Config
 from extensions import db, jwt
 from flask_cors import CORS
-from routes import auth_bp, quote_bp, contact_bp, internal_bp
+from routes import auth_bp, quote_bp, contact_bp, internal_bp, catalog_bp
 from models.user import User
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -17,8 +17,16 @@ def _init_db_safe(app):
     with app.app_context():
         try:
             from sqlalchemy import text
-            db.session.execute(text("SELECT 1"))   # sanity check (pas de create_all)
+            db.session.execute(text("SELECT 1"))   # sanity check (pas de create_all global)
+            # Créer UNIQUEMENT les nouvelles tables catalogue si absentes
+            # (checkfirst=True → ne touche jamais les tables existantes).
+            from models.catalog_model import CatalogModel
+            from models.catalog_option import CatalogOption
+            from models.testimonial import Testimonial
+            for _m in (CatalogModel, CatalogOption, Testimonial):
+                _m.__table__.create(bind=db.engine, checkfirst=True)
             _seed_admin(app)
+            _seed_catalog(app)
             print(f"[DB] OK ({getattr(Config,'DB_ENGINE','?')})")
         except Exception as e:
             print(f"[DB] Erreur: {e}")
@@ -45,6 +53,35 @@ def _seed_admin(app):
         print(f"[Seed] {e}")
 
 
+def _seed_catalog(app):
+    """Insère le catalogue initial (modèles, options, avis) depuis catalog_seed.json
+    UNIQUEMENT si les tables sont vides. Idempotent — la base reste la source de vérité."""
+    import json
+    from models.catalog_model import CatalogModel
+    from models.catalog_option import CatalogOption
+    from models.testimonial import Testimonial
+    seed_path = os.path.join(BASE_DIR, "catalog_seed.json")
+    if not os.path.exists(seed_path):
+        return
+    try:
+        with app.app_context():
+            data = json.load(open(seed_path, encoding="utf-8"))
+            if CatalogModel.query.count() == 0:
+                for m in data.get("models", []):
+                    db.session.add(CatalogModel(**m))
+            if CatalogOption.query.count() == 0:
+                for o in data.get("options", []):
+                    db.session.add(CatalogOption(**o))
+            if Testimonial.query.count() == 0:
+                for t in data.get("testimonials", []):
+                    db.session.add(Testimonial(**t))
+            db.session.commit()
+    except Exception as e:
+        try: db.session.rollback()
+        except: pass
+        print(f"[SeedCatalog] {e}")
+
+
 def create_app():
     app = Flask(__name__, static_folder=None)
     app.config.from_object(Config)
@@ -60,6 +97,7 @@ def create_app():
     app.register_blueprint(quote_bp)
     app.register_blueprint(contact_bp)
     app.register_blueprint(internal_bp)
+    app.register_blueprint(catalog_bp)
 
     @app.after_request
     def cors_fix(resp):

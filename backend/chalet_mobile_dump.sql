@@ -1,6 +1,6 @@
 -- MariaDB dump 10.19  Distrib 10.4.32-MariaDB, for Win64 (AMD64)
 --
--- Host: localhost    Database: chalet_mobile_db
+-- Host: 127.0.0.1    Database: chalet_mobile_db
 -- ------------------------------------------------------
 -- Server version	10.4.32-MariaDB
 
@@ -14,6 +14,75 @@
 /*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `catalog_models`
+--
+
+DROP TABLE IF EXISTS `catalog_models`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `catalog_models` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `slug` varchar(60) NOT NULL,
+  `name` varchar(150) NOT NULL,
+  `size_m2` varchar(20) DEFAULT NULL,
+  `base_price` int(11) NOT NULL,
+  `type` varchar(50) DEFAULT NULL,
+  `image` varchar(255) DEFAULT NULL,
+  `description` text DEFAULT NULL,
+  `rooms` int(11) DEFAULT NULL,
+  `bathrooms` int(11) DEFAULT NULL,
+  `rating` float DEFAULT NULL,
+  `tags` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`tags`)),
+  `active` tinyint(1) NOT NULL,
+  `sort_order` int(11) DEFAULT NULL,
+  `created_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `slug` (`slug`)
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `catalog_models`
+--
+
+LOCK TABLES `catalog_models` WRITE;
+/*!40000 ALTER TABLE `catalog_models` DISABLE KEYS */;
+INSERT INTO `catalog_models` VALUES (1,'compact','Chalet Compact','40m²',135,'habitation','/shared/images/wh_compact.jpeg','Idéal pour une personne seule ou un jeune couple. Compact et fonctionnel.',1,1,4.6,'[\"\\u00e9conomique\", \"studio\", \"solo\", \"couple\"]',1,0,'2026-06-14 18:34:36'),(2,'classique','Chalet Classique','60m²',180,'habitation','/shared/images/wh_collection.jpeg','Le meilleur rapport qualité-prix. Parfait pour une petite famille.',2,1,4.8,'[\"standard\", \"couple\", \"famille\"]',1,1,'2026-06-14 18:34:36'),(3,'mer','Chalet Bord de Mer','55m²',269,'vacances','/shared/images/wh_mer.jpeg','Design côtier moderne. Idéal pour la location saisonnière au bord de mer.',2,1,4.9,'[\"mer\", \"tourisme\", \"\\u00e9t\\u00e9\", \"location\"]',1,2,'2026-06-14 18:34:36'),(4,'familial','Chalet Familial','80m²',315,'habitation','/shared/images/wh_collection2.jpeg','Grand espace pour toute la famille. 3 chambres avec double salle de bain.',3,2,4.7,'[\"famille\", \"spacieux\", \"enfants\"]',1,3,'2026-06-14 18:34:36'),(5,'luxe','Chalet Luxe Montagne','100m²',450,'vacances','/shared/images/wh_luxe.jpeg','Le summum du confort. Finitions premium, salon panoramique, tout équipé.',4,2,5,'[\"luxe\", \"premium\", \"montagne\", \"4 \\u00e9toiles\"]',1,4,'2026-06-14 18:34:36'),(6,'bureau','Bureau Modulaire Pro','50m²',220,'bureau','/shared/images/wh_bureaux.jpeg','Espace professionnel clé en main. Open space + bureau privé + salle de réunion.',0,1,4.7,'[\"bureau\", \"commerce\", \"startup\", \"pro\"]',1,5,'2026-06-14 18:34:36');
+/*!40000 ALTER TABLE `catalog_models` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `catalog_options`
+--
+
+DROP TABLE IF EXISTS `catalog_options`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `catalog_options` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(150) NOT NULL,
+  `price` int(11) NOT NULL,
+  `category` varchar(80) DEFAULT NULL,
+  `description` text DEFAULT NULL,
+  `image` varchar(255) DEFAULT NULL,
+  `active` tinyint(1) NOT NULL,
+  `sort_order` int(11) DEFAULT NULL,
+  `created_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=25 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `catalog_options`
+--
+
+LOCK TABLES `catalog_options` WRITE;
+/*!40000 ALTER TABLE `catalog_options` DISABLE KEYS */;
+INSERT INTO `catalog_options` VALUES (1,'Fenêtre coulissante sans rideau',21000,'Fenêtres','Ouverture moderne avec finition simple.','/shared/images/fenetre-coulissante-sans-rideau.jpg',1,0,'2026-06-14 18:34:36'),(2,'Fenêtre coulissante avec rideau',26000,'Fenêtres','Confort visuel et meilleure intimité.','/shared/images/fenetre-coulissante-avec-rideau.jpg',1,1,'2026-06-14 18:34:36'),(3,'Fenêtre ouvrante sans rideau',23000,'Fenêtres','Aération pratique et design épuré.','/shared/images/fenetre-ouvrante-sans-rideau.jpg',1,2,'2026-06-14 18:34:36'),(4,'Fenêtre ouvrante avec rideau',28000,'Fenêtres','Finition élégante avec habillage intérieur.','/shared/images/fenetre-ouvrante-avec-rideau.png',1,3,'2026-06-14 18:34:36'),(5,'Changement couleur effet bois',10000,'Fenêtres','Aspect bois plus chaleureux et premium.','/shared/images/changement-couleur-effet-bois.png',1,4,'2026-06-14 18:34:36'),(6,'Moustiquaire 1x1m',4000,'Fenêtres','Protection simple contre les insectes.','/shared/images/moustiquaire-1x1.jpg',1,5,'2026-06-14 18:34:36'),(7,'Porte principale sans rideau',77000,'Portes','Entrée sobre et résistante.','/shared/images/porte-principale-sans-rideau',1,6,'2026-06-14 18:34:36'),(8,'Porte principale avec rideau',90000,'Portes','Version plus confortable avec finition rideau.','/shared/images/porte-principale-avec-rideau.jpg',1,7,'2026-06-14 18:34:36'),(9,'Porte chambre effet bois',42000,'Portes','Style chaleureux pour l’intérieur.','/shared/images/porte-chambre-effet-bois.jpg',1,8,'2026-06-14 18:34:36'),(10,'Barreaudage métallique basique',200000,'Sécurité','Protection essentielle pour ouvertures.','/shared/images/barreaudage-metallique-basique.jpg',1,9,'2026-06-14 18:34:36'),(11,'Barreaudage acier renforcé',180000,'Sécurité','Niveau de sécurité supérieur et durable.','/shared/images/barreaudage-acier-renforce.jpg',1,10,'2026-06-14 18:34:36'),(12,'Bloc sanitaire complet',88000,'Sanitaire','Installation pratique et prête à l’usage.','/shared/images/bloc-sanitaire-complet.jpg',1,11,'2026-06-14 18:34:36'),(13,'Cumulus 50L',25000,'Sanitaire','Eau chaude adaptée à un usage quotidien.','/shared/images/cumulus.jpg',1,12,'2026-06-14 18:34:36'),(14,'Climatiseur 12000 BTU',75000,'Électroménager & Confort','Confort thermique pour un espace plus grand.','/shared/images/climatiseur-12000-btu.webp',1,13,'2026-06-14 18:34:36'),(15,'Climatiseur 9000 BTU',65000,'Électroménager & Confort','Solution compacte et efficace.','/shared/images/climatiseur-9000-btu.jpg',1,14,'2026-06-14 18:34:36'),(16,'Bain d\'huile 13 éléments',11000,'Électroménager & Confort','Chauffage d’appoint pratique et mobile.','/shared/images/bain-huile-13-elements.jpg',1,15,'2026-06-14 18:34:36'),(17,'TV 43 pouces',30000,'Électroménager & Confort','Équipement multimédia pour plus de confort.','/shared/images/tv-43-pouces.jpg',1,16,'2026-06-14 18:34:36'),(18,'Plaque cuisson 4 feux',45000,'Électroménager & Confort','Cuisine plus pratique au quotidien.','/shared/images/plaque-cuisson-4-feux.jpg',1,17,'2026-06-14 18:34:36'),(19,'Réfrigérateur 360L',49000,'Électroménager & Confort','Capacité confortable pour un usage prolongé.','/shared/images/refrigerateur-360l.jpg',1,18,'2026-06-14 18:34:36'),(20,'Micro-ondes',20000,'Électroménager & Confort','Pratique pour réchauffer rapidement.','/shared/images/micro-ondes.jpg',1,19,'2026-06-14 18:34:36'),(21,'Plancher panneaux 18mm',2600,'Finitions','Base solide pour la finition intérieure.','/shared/images/plancher-panneaux-18mm.png',1,20,'2026-06-14 18:34:36'),(22,'Revêtement sol Jerflex',1600,'Finitions','Finition moderne et facile d’entretien.','/shared/images/revetement-sol-jerflex.jpg',1,21,'2026-06-14 18:34:36'),(23,'Casquette métallique',50000,'Finitions','Protection supplémentaire en façade extérieure.','/shared/images/casquette-metallique.jpg',1,22,'2026-06-14 18:34:36'),(24,'Habillage extérieur décoratif',600000,'Finitions','Aspect extérieur plus premium et attractif.','/shared/images/habillage-exterieur-decoratif.jpg',1,23,'2026-06-14 18:34:36');
+/*!40000 ALTER TABLE `catalog_options` ENABLE KEYS */;
+UNLOCK TABLES;
 
 --
 -- Table structure for table `contact_messages`
@@ -139,6 +208,37 @@ INSERT INTO `quote_requests` VALUES (1,'acil','0566554455','ashtaxdm@gmail.com',
 UNLOCK TABLES;
 
 --
+-- Table structure for table `testimonials`
+--
+
+DROP TABLE IF EXISTS `testimonials`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `testimonials` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(120) NOT NULL,
+  `role` varchar(80) DEFAULT NULL,
+  `text` text NOT NULL,
+  `rating` int(11) DEFAULT NULL,
+  `date` varchar(40) DEFAULT NULL,
+  `active` tinyint(1) NOT NULL,
+  `sort_order` int(11) DEFAULT NULL,
+  `created_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `testimonials`
+--
+
+LOCK TABLES `testimonials` WRITE;
+/*!40000 ALTER TABLE `testimonials` DISABLE KEYS */;
+INSERT INTO `testimonials` VALUES (1,'Sonia B.','Cliente','Nous avons trouvé rapidement le chalet adapté à notre famille. Le processus était clair, fluide et rassurant.',5,'Mars 2026',1,0,'2026-06-14 18:34:36'),(2,'Karim M.','Investisseur','J\'ai pu investir dans un chalet moderne avec un excellent accompagnement. Très bonne expérience du début à la fin.',5,'Fév. 2026',1,1,'2026-06-14 18:34:36'),(3,'Nadia A.','Propriétaire','Design moderne, service sérieux et réponse rapide. Je recommande vraiment Chalet Mobile.',4,'Janv. 2026',1,2,'2026-06-14 18:34:36');
+/*!40000 ALTER TABLE `testimonials` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `users`
 --
 
@@ -156,7 +256,7 @@ CREATE TABLE `users` (
   `created_at` datetime DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `email` (`email`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -165,7 +265,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'Administrateur Chalet Mobile','admin@chaletmobile.dz',NULL,'scrypt:32768:8:1$5HNq6maGnGSVurCO$48a684eda33c193a22623d6ea4ae860f0d05a00b31ce6e87a63462382234e2a1248cd85f0349957bd8f0806f6d4f2c3cfa5cd1e588f5ac63bac5a71e8dc39e3f','admin','approved','2026-04-12 18:18:43'),(2,'y','y@gmail.com','0566554455','scrypt:32768:8:1$jgDRYekGjAHKruhs$75859e86bbb3c9d7920799190755cc8810235e05730db72e85b05d7ef18d329876db6174335e82a8c6e99853960141a5df2b91737cf991eab46801d06acf6cf9','agent','approved','2026-04-12 18:20:52'),(3,'acil','ashtaxdm@gmail.com','0566554455','scrypt:32768:8:1$aSfYgewd0sEin4ko$f5b3fbbde4b8bb5b0adafeea776e133d22dd8aefc6227651a1e040dd198b5fb1886d990ba3e99c1ca083edc4b2ef977943eb4dc89c8d02861a0194f1d3eb7552','client','approved','2026-04-12 18:22:00'),(4,'ACILLL','a@gmail.com','0566556677','scrypt:32768:8:1$3ivzyt0xZWqi4bJv$a59c47459e76baf553372c0eba6a13f6ab231d9da34e9204038759058aa5a7e323e1ad961c8cc38fca1dc6c8cbc8d473d784feaa64332207f65b6f61060a8c18','agent','approved','2026-04-14 14:24:28'),(9,'amina','amina@gmail.com','0666718306','scrypt:32768:8:1$650WRS0yMGl4Cqaf$27aec1f18a57a2d2ac7e77f8471e127817f9d3e4ea1a2ce082d7565d4bad1fd7826612e22faf69d03ed781aff2651a538d6b8519520d2e904bdbd5385a5bb03d','agent','pending','2026-05-16 15:13:32');
+INSERT INTO `users` VALUES (1,'Administrateur Chalet Mobile','admin@chaletmobile.dz',NULL,'scrypt:32768:8:1$qDbQBLCWZ3mikIKA$d3373954734bef9249f5267b2e077728de406d0da49bf347143e274a73cc58c6634124d5b24cc3c36c84e292f0795fa994caaa009ba1ee809079c33514c9b4e1','admin','approved','2026-04-12 18:18:43'),(2,'y','y@gmail.com','0566554455','scrypt:32768:8:1$jgDRYekGjAHKruhs$75859e86bbb3c9d7920799190755cc8810235e05730db72e85b05d7ef18d329876db6174335e82a8c6e99853960141a5df2b91737cf991eab46801d06acf6cf9','agent','approved','2026-04-12 18:20:52'),(3,'acil','ashtaxdm@gmail.com','0566554455','scrypt:32768:8:1$aSfYgewd0sEin4ko$f5b3fbbde4b8bb5b0adafeea776e133d22dd8aefc6227651a1e040dd198b5fb1886d990ba3e99c1ca083edc4b2ef977943eb4dc89c8d02861a0194f1d3eb7552','client','approved','2026-04-12 18:22:00'),(4,'ACILLL','a@gmail.com','0566556677','scrypt:32768:8:1$3ivzyt0xZWqi4bJv$a59c47459e76baf553372c0eba6a13f6ab231d9da34e9204038759058aa5a7e323e1ad961c8cc38fca1dc6c8cbc8d473d784feaa64332207f65b6f61060a8c18','agent','approved','2026-04-14 14:24:28'),(9,'amina','amina@gmail.com','0666718306','scrypt:32768:8:1$650WRS0yMGl4Cqaf$27aec1f18a57a2d2ac7e77f8471e127817f9d3e4ea1a2ce082d7565d4bad1fd7826612e22faf69d03ed781aff2651a538d6b8519520d2e904bdbd5385a5bb03d','agent','pending','2026-05-16 15:13:32'),(10,'Agent Commercial','agent@chaletmobile.dz','0550000001','scrypt:32768:8:1$43u6ZAA3EcCtPfdG$0fd828932e298241ccdfd0d058269c12ba6d24d1cbdf03bbaf8cf149ec80e81619100946d0795f8756b8f2f945a74e75d84a1d02925b6883e31b91e3675eabac','agent','approved','2026-06-14 18:19:32');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -178,4 +278,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-06-07 16:47:31
+-- Dump completed on 2026-06-14 19:37:01
