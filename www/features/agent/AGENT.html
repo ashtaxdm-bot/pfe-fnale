@@ -4537,7 +4537,10 @@ ${vers.length ? `<h3>Versements reçus</h3><table><tr><th>Date</th><th>Montant</
           closeMod("qModal");
           await loadAll();
         } catch (e) {
-          toast(e.message, "err");
+          const offline = (e instanceof TypeError) || /failed to fetch|networkerror/i.test(e.message || "");
+          saveQExtra(curQ.id, { status: "Visite programmee", visite_date: date, visite_heure: heure, visite_confirmed: true });
+          toast(offline ? "Serveur injoignable — démarrez le serveur (XAMPP MySQL + python app.py)." : (e.message || "Erreur"), "err");
+          if (offline) closeMod("qModal");
         }
       }
 
