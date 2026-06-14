@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalogue — Admin Chalet Mobile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#e2e8f0}
+    .tab{padding:10px 18px;border-radius:10px;cursor:pointer;font-weight:700;background:#1e293b;color:#94a3b8}
+    .tab.on{background:#facc15;color:#111}
+    table{width:100%;border-collapse:collapse;background:#1e293b;border-radius:12px;overflow:hidden}
+    th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #334155;font-size:14px}
+    th{background:#0b1220;color:#94a3b8;text-transform:uppercase;font-size:11px;letter-spacing:.04em}
+    .btn{padding:7px 14px;border:none;border-radius:9px;font-weight:700;cursor:pointer;font-size:13px}
+    .btn-y{background:#facc15;color:#111}.btn-d{background:#7f1d1d;color:#fecaca}.btn-e{background:#1d4ed8;color:#dbeafe}
+    .field{width:100%;padding:9px 11px;border-radius:9px;border:1px solid #334155;background:#0b1220;color:#e2e8f0;margin-bottom:8px}
+    label.fl{font-size:12px;color:#94a3b8;display:block;margin-bottom:2px}
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-start;justify-content:center;padding:30px;overflow:auto;z-index:50}
+    .modal.on{display:flex}
+    .card{background:#1e293b;border-radius:16px;padding:24px;max-width:640px;width:100%}
+    .badge{padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+    .on-b{background:#064e3b;color:#6ee7b7}.off-b{background:#7f1d1d;color:#fecaca}
+  </style>
+  <script src="/shared/core/config.js"></script>
+  <script src="/shared/core/auth.js"></script>
+  <script src="/shared/core/api.js"></script>
+</head>
+<body>
+  <div class="max-w-6xl mx-auto px-6 py-8">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <a href="/features/admin/ADMIN-dashboard.html" class="text-yellow-400 text-sm font-semibold">&larr; Tableau de bord</a>
+        <h1 class="text-3xl font-extrabold mt-1">Gestion du catalogue</h1>
+        <p class="text-slate-400 text-sm">La base est la source de vérité — toute modification est immédiatement visible sur le site.</p>
+      </div>
+      <a href="#" onclick="Auth.logout();return false;" class="btn btn-d">Déconnexion</a>
+    </div>
+
+    <div class="flex gap-3 mb-6">
+      <div class="tab on" data-e="models" onclick="switchTab('models')">🏠 Modèles</div>
+      <div class="tab" data-e="options" onclick="switchTab('options')">🧩 Options</div>
+      <div class="tab" data-e="testimonials" onclick="switchTab('testimonials')">⭐ Avis</div>
+    </div>
+
+    <div class="flex justify-between items-center mb-3">
+      <h2 id="secTitle" class="text-xl font-bold">Modèles</h2>
+      <button class="btn btn-y" onclick="openForm(null)">+ Ajouter</button>
+    </div>
+    <div id="tableWrap" class="overflow-auto"><p class="text-slate-400">Chargement…</p></div>
+  </div>
+
+  <!-- Form modal -->
+  <div id="modal" class="modal">
+    <div class="card">
+      <div class="flex justify-between items-center mb-4">
+        <h3 id="formTitle" class="text-xl font-bold">Ajouter</h3>
+        <button onclick="closeForm()" class="text-slate-400 text-2xl leading-none">&times;</button>
+      </div>
+      <div id="formFields"></div>
+      <div id="formErr" class="text-red-400 text-sm mb-2"></div>
+      <div class="flex justify-end gap-2">
+        <button class="btn" style="background:#334155;color:#cbd5e1" onclick="closeForm()">Annuler</button>
+        <button class="btn btn-y" onclick="submitForm()">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (!Auth.requireRole) { /* older auth.js */ }
+    // admin guard
+    (function(){ var u=Auth.getUser(); if(!Auth.getToken()||!u||u.role!=='admin'){ location.href='/features/auth/login.html'; } })();
+
+    var ENTITIES = {
+      models: { title:'Modèles', path:'/models', listKey:'models', itemKey:'model',
+        fields:[
+          {k:'name',l:'Nom',req:true},{k:'slug',l:'Slug (unique)',req:true},
+          {k:'base_price',l:'Prix (M DA)',t:'number'},{k:'size_m2',l:'Surface (ex: 40m²)'},
+          {k:'type',l:'Type (habitation/vacances/bureau)'},{k:'rooms',l:'Chambres',t:'number'},
+          {k:'bathrooms',l:'Salles de bain',t:'number'},{k:'rating',l:'Note (0-5)',t:'number',step:'0.1'},
+          {k:'image',l:'Image (/shared/images/...)'},{k:'tags',l:'Tags (séparés par des virgules)',tags:true},
+          {k:'description',l:'Description',ta:true},{k:'sort_order',l:'Ordre',t:'number'},{k:'active',l:'Actif',bool:true},
+        ], cols:[['name','Nom'],['slug','Slug'],['base_price','M DA'],['size_m2','Surface'],['type','Type'],['active','Actif']] },
+      options: { title:'Options / équipements', path:'/options', listKey:'options', itemKey:'option',
+        fields:[
+          {k:'name',l:'Nom',req:true},{k:'price',l:'Prix (DA)',t:'number'},{k:'category',l:'Catégorie'},
+          {k:'image',l:'Image (/shared/images/...)'},{k:'description',l:'Description',ta:true},
+          {k:'sort_order',l:'Ordre',t:'number'},{k:'active',l:'Actif',bool:true},
+        ], cols:[['name','Nom'],['price','Prix DA'],['category','Catégorie'],['active','Actif']] },
+      testimonials: { title:'Avis clients', path:'/testimonials', listKey:'testimonials', itemKey:'testimonial',
+        fields:[
+          {k:'name',l:'Nom',req:true},{k:'role',l:'Rôle'},{k:'rating',l:'Note (1-5)',t:'number'},
+          {k:'date',l:'Date (ex: Mars 2026)'},{k:'text',l:'Avis',ta:true,req:true},
+          {k:'sort_order',l:'Ordre',t:'number'},{k:'active',l:'Actif',bool:true},
+        ], cols:[['name','Nom'],['role','Rôle'],['rating','Note'],['active','Actif']] },
+    };
+
+    var current='models', cache=[], editId=null;
+    function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+    function toast(m){ /* simple */ }
+
+    function switchTab(e){
+      current=e; editId=null;
+      document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.dataset.e===e);});
+      document.getElementById('secTitle').textContent=ENTITIES[e].title;
+      loadList();
+    }
+
+    async function loadList(){
+      var ent=ENTITIES[current], wrap=document.getElementById('tableWrap');
+      wrap.innerHTML='<p class="text-slate-400">Chargement…</p>';
+      try{
+        var d=await api.get(ent.path+'?all=1');
+        cache=d[ent.listKey]||[];
+        if(!cache.length){ wrap.innerHTML='<p class="text-slate-400">Aucun élément.</p>'; return; }
+        var head='<tr>'+ent.cols.map(function(c){return '<th>'+c[1]+'</th>';}).join('')+'<th>Actions</th></tr>';
+        var rows=cache.map(function(it){
+          var tds=ent.cols.map(function(c){
+            var v=it[c[0]];
+            if(c[0]==='active') v=v?'<span class="badge on-b">Actif</span>':'<span class="badge off-b">Inactif</span>';
+            else v=esc(v);
+            return '<td>'+v+'</td>';
+          }).join('');
+          return '<tr>'+tds+'<td><button class="btn btn-e" onclick="openForm('+it.id+')">Éditer</button> '
+            +'<button class="btn btn-d" onclick="del('+it.id+')">Supprimer</button></td></tr>';
+        }).join('');
+        wrap.innerHTML='<table>'+head+rows+'</table>';
+      }catch(e){ wrap.innerHTML='<p class="text-red-400">Erreur: '+esc(e.message)+'</p>'; }
+    }
+
+    function openForm(id){
+      var ent=ENTITIES[current]; editId=id;
+      var item = id!=null ? cache.find(function(x){return x.id===id;}) : {};
+      document.getElementById('formTitle').textContent=(id!=null?'Éditer ':'Ajouter ')+ent.title.toLowerCase();
+      document.getElementById('formErr').textContent='';
+      document.getElementById('formFields').innerHTML = ent.fields.map(function(f){
+        var val = item[f.k];
+        if(f.tags) val=(val||[]).join(', ');
+        if(f.bool){
+          return '<label class="fl">'+f.l+'</label><select class="field" data-k="'+f.k+'">'
+            +'<option value="true"'+((val===false)?'':' selected')+'>Oui</option>'
+            +'<option value="false"'+((val===false)?' selected':'')+'>Non</option></select>';
+        }
+        if(f.ta) return '<label class="fl">'+f.l+'</label><textarea class="field" rows="3" data-k="'+f.k+'">'+esc(val||'')+'</textarea>';
+        return '<label class="fl">'+f.l+'</label><input class="field" type="'+(f.t||'text')+'"'+(f.step?(' step="'+f.step+'"'):'')+' data-k="'+f.k+'" value="'+esc(val==null?'':val)+'">';
+      }).join('');
+      document.getElementById('modal').classList.add('on');
+    }
+    function closeForm(){ document.getElementById('modal').classList.remove('on'); }
+
+    async function submitForm(){
+      var ent=ENTITIES[current]; var body={};
+      document.querySelectorAll('#formFields [data-k]').forEach(function(el){
+        var k=el.dataset.k, f=ent.fields.find(function(x){return x.k===k;}), v=el.value;
+        if(f.bool) body[k]=(v==='true');
+        else if(f.tags) body[k]=v.split(',').map(function(s){return s.trim();}).filter(Boolean);
+        else if(f.t==='number') body[k]=v===''?0:Number(v);
+        else body[k]=v;
+      });
+      try{
+        if(editId!=null) await api.put(ent.path+'/'+editId, body);
+        else await api.post(ent.path, body);
+        closeForm(); loadList();
+      }catch(e){ document.getElementById('formErr').textContent=e.message||'Erreur'; }
+    }
+
+    async function del(id){
+      if(!confirm('Supprimer définitivement cet élément ? Il disparaîtra du site immédiatement.')) return;
+      try{ await api.delete(ENTITIES[current].path+'/'+id); loadList(); }
+      catch(e){ alert('Erreur: '+(e.message||'')); }
+    }
+
+    loadList();
+  </script>
+</body>
+</html>
