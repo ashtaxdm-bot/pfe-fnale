@@ -14,12 +14,18 @@ window.AppState = (function () {
   var data = {};
   var subs = {};
 
-  function get(key) { return data[key]; }
+  function get(key) {
+    return data[key];
+  }
 
   function set(key, value) {
     data[key] = value;
     (subs[key] || []).forEach(function (fn) {
-      try { fn(value); } catch (e) { /* a subscriber error must not break others */ }
+      try {
+        fn(value);
+      } catch (e) {
+        /* a subscriber error must not break others */
+      }
     });
     return value;
   }
@@ -27,21 +33,33 @@ window.AppState = (function () {
   function subscribe(key, fn) {
     (subs[key] = subs[key] || []).push(fn);
     return function unsubscribe() {
-      subs[key] = (subs[key] || []).filter(function (f) { return f !== fn; });
+      subs[key] = (subs[key] || []).filter(function (f) {
+        return f !== fn;
+      });
     };
   }
 
   // Optional persistence helpers (sessionStorage, JSON-encoded).
   function persist(key) {
-    try { sessionStorage.setItem("cm_state_" + key, JSON.stringify(data[key])); } catch (e) {}
+    try {
+      sessionStorage.setItem("cm_state_" + key, JSON.stringify(data[key]));
+    } catch (e) {}
   }
   function restore(key, fallback) {
     try {
       var raw = sessionStorage.getItem("cm_state_" + key);
       data[key] = raw ? JSON.parse(raw) : fallback;
-    } catch (e) { data[key] = fallback; }
+    } catch (e) {
+      data[key] = fallback;
+    }
     return data[key];
   }
 
-  return { get: get, set: set, subscribe: subscribe, persist: persist, restore: restore };
+  return {
+    get: get,
+    set: set,
+    subscribe: subscribe,
+    persist: persist,
+    restore: restore,
+  };
 })();

@@ -18,9 +18,12 @@
  */
 (function () {
   function token() {
-    if (window.Auth && typeof Auth.getToken === "function") return Auth.getToken();
+    if (window.Auth && typeof Auth.getToken === "function")
+      return Auth.getToken();
     // Fallback if auth.js is not loaded on this page.
-    return localStorage.getItem("cm_token") || localStorage.getItem("token") || null;
+    return (
+      localStorage.getItem("cm_token") || localStorage.getItem("token") || null
+    );
   }
 
   // Resolve a path to a full request URL.
@@ -52,9 +55,12 @@
     var res = await fetch(resolve(url), opts);
 
     var ct = res.headers.get("content-type") || "";
-    var data = ct.indexOf("application/json") !== -1
-      ? await res.json().catch(function () { return {}; })
-      : {};
+    var data =
+      ct.indexOf("application/json") !== -1
+        ? await res.json().catch(function () {
+            return {};
+          })
+        : {};
 
     if (!res.ok || data.success === false) {
       throw new Error(data.message || "Erreur " + res.status);
@@ -67,9 +73,17 @@
       opts = opts || {};
       return request(url, opts.method, opts.body != null ? opts.body : null);
     },
-    get:    function (u)    { return request(u, "GET"); },
-    post:   function (u, b) { return request(u, "POST", b); },
-    put:    function (u, b) { return request(u, "PUT", b); },
-    delete: function (u, b) { return request(u, "DELETE", b); },
+    get: function (u) {
+      return request(u, "GET");
+    },
+    post: function (u, b) {
+      return request(u, "POST", b);
+    },
+    put: function (u, b) {
+      return request(u, "PUT", b);
+    },
+    delete: function (u, b) {
+      return request(u, "DELETE", b);
+    },
   };
 })();

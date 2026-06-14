@@ -28,7 +28,8 @@
         if (window.console) console.warn("[include] " + e.message);
       }
     }
-    if (window.Auth && typeof Auth.updateNavbar === "function") Auth.updateNavbar();
+    if (window.Auth && typeof Auth.updateNavbar === "function")
+      Auth.updateNavbar();
   }
 
   if (document.readyState === "loading") {
