@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modèle — Chalet Mobile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#F8F8F8;color:#1E1E1E}
+    .chip{display:inline-block;background:#FEF9C3;color:#92400e;border:1px solid #fde68a;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;margin:0 6px 6px 0}
+    .spec{background:#fff;border:1px solid #eef0f3;border-radius:14px;padding:14px 16px;text-align:center}
+    .spec b{display:block;font-size:20px;color:#111}
+  </style>
+  <script src="/shared/core/config.js"></script>
+  <script src="/shared/core/auth.js"></script>
+  <script src="/shared/core/api.js"></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-white shadow-sm" style="height:64px">
+    <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+      <a href="/index.html" class="flex items-center gap-2" style="text-decoration:none">
+        <img src="/shared/images/logo.png" alt="Logo" class="h-9" onerror="this.style.display='none'">
+        <span style="font-size:20px;font-weight:900;color:#111">Chalet <span style="color:#d97706">Mobile</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold">
+        <a href="/index.html" style="color:#374151;text-decoration:none">Accueil</a>
+        <a href="/features/model/models-gallery.html" style="color:#374151;text-decoration:none">Modèles</a>
+        <a href="/features/quote/simulate-quote.html" style="color:#374151;text-decoration:none">Demander un devis</a>
+        <a href="/features/auth/login.html" id="navLoginBtn" style="color:#374151;text-decoration:none">Connexion</a>
+        <span id="navUserDisplay" class="auth-user-display" style="display:none;font-weight:700;color:#111"><span class="auth-user-name"></span></span>
+        <a href="#" id="navLogoutBtn" class="auth-logout-btn" onclick="Auth.logout();return false;" style="display:none;color:#dc2626;text-decoration:none">Déconnexion</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 pt-24 pb-20">
+    <a href="/features/model/models-gallery.html" class="text-sm text-yellow-700 font-semibold">&larr; Retour aux modèles</a>
+
+    <div id="modelContent" class="mt-6">
+      <p class="text-muted text-center py-20">Chargement du modèle…</p>
+    </div>
+  </main>
+
+  <script>
+  (function(){
+    function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+    function qid(){ return new URLSearchParams(location.search).get('id')||''; }
+    function stars(n){ n=Math.round(n||0); return '★'.repeat(n)+'☆'.repeat(Math.max(0,5-n)); }
+
+    function render(m){
+      var tags=(m.tags||[]).map(function(t){return '<span class="chip">'+esc(t)+'</span>';}).join('');
+      document.title = m.name + ' — Chalet Mobile';
+      return ''
+        + '<div class="grid md:grid-cols-2 gap-10 items-start">'
+        +   '<div class="rounded-3xl overflow-hidden shadow-lg bg-white">'
+        +     '<img src="'+esc(m.image)+'" alt="'+esc(m.name)+'" class="w-full h-80 object-cover" onerror="this.src=\'/shared/images/wh_collection.jpeg\'">'
+        +   '</div>'
+        +   '<div>'
+        +     '<p class="text-yellow-600 text-sm font-semibold uppercase tracking-wide">'+esc(m.type||'Chalet')+'</p>'
+        +     '<h1 class="text-4xl font-bold mt-1 mb-2">'+esc(m.name)+'</h1>'
+        +     '<p class="text-yellow-500 mb-4">'+stars(m.rating)+' <span class="text-gray-400 text-sm">('+esc(m.rating)+')</span></p>'
+        +     '<p class="text-gray-600 leading-relaxed mb-6">'+esc(m.description)+'</p>'
+        +     '<div class="grid grid-cols-3 gap-3 mb-6">'
+        +       '<div class="spec"><b>'+esc(m.size_m2||'—')+'</b>Surface</div>'
+        +       '<div class="spec"><b>'+esc(m.rooms||0)+'</b>Chambres</div>'
+        +       '<div class="spec"><b>'+esc(m.bathrooms||0)+'</b>Salles de bain</div>'
+        +     '</div>'
+        +     '<div class="mb-6">'+tags+'</div>'
+        +     '<div class="flex items-end justify-between gap-4 bg-white border rounded-2xl p-5">'
+        +       '<div><p class="text-sm text-muted text-gray-500">À partir de</p><p class="text-3xl font-bold">'+esc(m.base_price)+' M DA</p></div>'
+        +       '<a href="/features/quote/simulate-quote.html" class="bg-primary text-white px-6 py-3 rounded-2xl font-semibold" style="background:#FFC107;color:#111">Demander un devis</a>'
+        +     '</div>'
+        +   '</div>'
+        + '</div>';
+    }
+
+    async function load(){
+      var box=document.getElementById('modelContent');
+      var id=qid();
+      if(!id){ box.innerHTML='<p class="text-center py-20 text-red-600">Modèle non spécifié. <a class="underline" href="/features/model/models-gallery.html">Voir les modèles</a></p>'; return; }
+      try{
+        var r=await fetch('/api/models/'+encodeURIComponent(id));
+        if(r.status===404){ box.innerHTML='<p class="text-center py-20 text-gray-600">Ce modèle n\'existe plus. <a class="underline" href="/features/model/models-gallery.html">Voir les modèles disponibles</a></p>'; return; }
+        var d=await r.json();
+        box.innerHTML = render(d.model);
+      }catch(e){ box.innerHTML='<p class="text-center py-20 text-red-600">Erreur de chargement.</p>'; }
+    }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',load); else load();
+  })();
+  </script>
+  <script src="/features/chatbot/chatbot.js"></script>
+</body>
+</html>
