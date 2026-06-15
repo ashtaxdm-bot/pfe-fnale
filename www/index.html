@@ -32,6 +32,11 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
+    <!-- Typo moderne -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+
     <style>
         html {
             scroll-behavior: smooth;
@@ -40,7 +45,14 @@
         body {
             background: #F8F8F8;
             color: #1E1E1E;
-            font-family: Arial, Helvetica, sans-serif;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Sora', 'Inter', system-ui, sans-serif;
+            letter-spacing: -0.02em;
         }
 
         .input-field {
@@ -95,6 +107,281 @@
             }
         }
 
+        /* ───────────── DESIGN SYSTEM ───────────── */
+        :root {
+            --primary: #FFC107;
+            --primary-600: #E0A800;
+            --primary-700: #B88600;
+            --ink: #1E1E1E;
+            --muted: #6B7280;
+        }
+
+        /* Eyebrow label above section titles */
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-700);
+            font-size: .78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+        }
+        .eyebrow::before {
+            content: "";
+            width: 26px;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--primary);
+        }
+        .eyebrow.center { justify-content: center; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .55rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: .9rem;
+            line-height: 1;
+            padding: .95rem 2rem;
+            cursor: pointer;
+            text-decoration: none;
+            white-space: nowrap;
+            border: 1px solid transparent;
+            transition: transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: var(--ink);
+            box-shadow: 0 10px 26px rgba(255, 193, 7, .42);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 38px rgba(255, 193, 7, .55);
+        }
+        .btn-ghost {
+            background: #fff;
+            color: var(--ink);
+            border-color: #e5e7eb;
+        }
+        .btn-ghost:hover {
+            transform: translateY(-2px);
+            border-color: #d1d5db;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, .08);
+        }
+        .btn-dark {
+            background: var(--ink);
+            color: #fff;
+        }
+        .btn-dark:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 34px rgba(0, 0, 0, .3);
+        }
+        .btn .fa-arrow-right { transition: transform .2s ease; }
+        .btn:hover .fa-arrow-right { transform: translateX(4px); }
+
+        /* Feature card (Équipements) */
+        .feature-card {
+            position: relative;
+            height: 100%;
+            background: #fff;
+            border: 1px solid #f0f0f0;
+            border-radius: 24px;
+            padding: 30px;
+            overflow: hidden;
+            transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+        }
+        /* accent bar that grows on hover */
+        .feature-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #FFD54A, #FFC107);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .35s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 50px rgba(0, 0, 0, .12);
+            border-color: rgba(255, 193, 7, .55);
+        }
+        .feature-card:hover::before { transform: scaleX(1); }
+        .feature-card:hover .feature-ico {
+            transform: scale(1.08) rotate(-4deg);
+        }
+        .feature-ico { transition: transform .35s ease; }
+        .feature-ico {
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            margin-bottom: 22px;
+            font-size: 20px;
+            color: var(--ink);
+            background: linear-gradient(135deg, #FFD54A, #FFC107);
+            box-shadow: 0 8px 18px rgba(255, 193, 7, .35);
+        }
+
+        /* Reveal-on-scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+        .reveal.in { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { opacity: 1; transform: none; transition: none; }
+        }
+
+        /* Story reveal (dim → focus as you scroll) */
+        .story-line {
+            opacity: .22;
+            transform: translateY(8px);
+            transition: opacity .6s ease, transform .6s ease, color .6s ease;
+        }
+        .story-line.active { opacity: 1; transform: none; }
+
+        /* Inputs (contact form) */
+        .form-input {
+            width: 100%;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 14px 16px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .form-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(255, 193, 7, .14);
+        }
+
+        /* Nicer native select arrow alignment */
+        select.form-input { appearance: none; -webkit-appearance: none; cursor: pointer; }
+
+        /* ───────────── HEADER / NAVBAR ───────────── */
+        .site-header {
+            background: rgba(255, 255, 255, .85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, .06);
+            transition: box-shadow .3s ease, background .3s ease;
+        }
+        .site-header.scrolled {
+            background: rgba(255, 255, 255, .96);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, .07);
+        }
+        .brand-name {
+            font-family: 'Sora', 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: 20px;
+            color: #111;
+            white-space: nowrap;
+            letter-spacing: -.02em;
+        }
+        .brand-name span { color: var(--primary-700); }
+
+        /* Nav links with animated underline */
+        .nav-link {
+            position: relative;
+            color: #374151;
+            text-decoration: none;
+            padding: 6px 2px;
+            transition: color .2s ease;
+        }
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0; right: 0;
+            bottom: -3px;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform .25s ease;
+        }
+        .nav-link:hover { color: var(--ink); }
+        .nav-link:hover::after { transform: scaleX(1); }
+
+        /* Round icon button (bell …) */
+        .icon-btn {
+            position: relative;
+            width: 40px; height: 40px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            color: #374151;
+            transition: background .2s, border-color .2s, color .2s;
+        }
+        .icon-btn:hover { background: #fef3c7; border-color: #fde68a; color: #92400e; }
+
+        /* Compact button size modifier */
+        .btn-sm { padding: .62rem 1.2rem; font-size: .82rem; }
+
+        /* User pill */
+        .user-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 999px;
+            padding: 4px 14px 4px 4px;
+            transition: border-color .2s, background .2s;
+        }
+        .user-pill:hover { border-color: #fde68a; background: #fffbeb; }
+        .user-av {
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFD54A, #FFC107);
+            color: #1E1E1E;
+            font-weight: 800;
+            font-size: 13px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        /* Logout button (subtle, turns red on hover) */
+        .logout-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: transparent;
+            border: 1px solid #e5e7eb;
+            color: #6b7280;
+            padding: 8px 13px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 12.5px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: .2s;
+        }
+        .logout-btn:hover { background: #fef2f2; border-color: #fecaca; color: #dc2626; }
+
+        /* Mobile menu links */
+        .mobile-link {
+            padding: 12px 24px;
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #374151;
+            text-decoration: none;
+            transition: background .15s, color .15s;
+        }
+        .mobile-link:hover { background: #fffbeb; color: #92400e; }
 
         </style>
 <script src="/shared/core/config.js"></script>
@@ -107,214 +394,269 @@
 <body class="bg-softbg text-darktext">
 
     <!-- ================= NAVBAR ================= -->
-    <header id="navbar" class="fixed top-0 left-0 w-full z-50 bg-white shadow-sm" style="height:64px">
+    <header id="navbar" class="site-header fixed top-0 left-0 w-full z-50" style="height:64px">
         <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between gap-4">
 
             <!-- Logo -->
-            <a href="/index.html" class="flex items-center gap-2 flex-shrink-0 text-decoration-none" style="text-decoration:none">
+            <a href="/index.html" class="flex items-center gap-2 flex-shrink-0 no-underline">
                 <img src="/shared/images/logo.png" alt="Logo Chalet Mobile" class="h-9" onerror="this.style.display='none'">
-                <span style="font-size:20px;font-weight:900;color:#111;white-space:nowrap">Chalet <span style="color:#d97706">Mobile</span></span>
+                <span class="brand-name">Chalet <span>Mobile</span></span>
             </a>
 
             <!-- Nav links -->
-            <nav class="hidden md:flex items-center gap-6 text-sm font-semibold flex-1 justify-center">
-                <a href="#home"     style="color:#374151;text-decoration:none" onmouseover="this.style.color='#d97706'" onmouseout="this.style.color='#374151'">Accueil</a>
-                <a href="#properties" style="color:#374151;text-decoration:none" onmouseover="this.style.color='#d97706'" onmouseout="this.style.color='#374151'">Équipements</a>
-                <a href="/features/model/models-gallery.html" style="color:#374151;text-decoration:none" onmouseover="this.style.color='#d97706'" onmouseout="this.style.color='#374151'">Modèles</a>
-                <a href="#featured"   style="color:#374151;text-decoration:none" onmouseover="this.style.color='#d97706'" onmouseout="this.style.color='#374151'">Chalet vedette</a>
-                <a href="#contact"    style="color:#374151;text-decoration:none" onmouseover="this.style.color='#d97706'" onmouseout="this.style.color='#374151'">Contact</a>
-                <a href="/features/auth/login.html" id="navLoginLink" style="color:#374151;text-decoration:none" onmouseover="this.style.color='#d97706'" onmouseout="this.style.color='#374151'">Connexion</a>
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold flex-1 justify-center">
+                <a href="#home" class="nav-link">Accueil</a>
+                <a href="#properties" class="nav-link">Équipements</a>
+                <a href="/features/model/models-gallery.html" class="nav-link">Modèles</a>
+                <a href="#featured" class="nav-link">Chalet vedette</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="/features/auth/login.html" id="navLoginLink" class="nav-link">Connexion</a>
             </nav>
 
-            <!-- Right zone: bell + user + CTA — all on same line -->
-            <div class="hidden md:flex items-center gap-2 flex-shrink-0">
-                <!-- 🔔 Bell -->
-                <div id="notifBell" onclick="toggleNotifPanel()" style="position:relative;cursor:pointer;width:36px;height:36px;border-radius:10px;background:#f9fafb;border:1px solid #e5e7eb;display:flex;align-items:center;justify-content:center" onmouseover="this.style.background='#fef3c7'" onmouseout="this.style.background='#f9fafb'">
-                    <svg style="width:18px;height:18px;color:#374151" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-                    <span id="notifCount" style="display:none;position:absolute;top:-4px;right:-4px;background:#ef4444;color:#fff;border-radius:50%;min-width:16px;height:16px;font-size:9px;font-weight:900;align-items:center;justify-content:center;padding:0 3px;line-height:16px;text-align:center">0</span>
+            <!-- Right zone: bell + user + CTA -->
+            <div class="hidden md:flex items-center gap-2.5 flex-shrink-0">
+                <!-- Bell -->
+                <div id="notifBell" onclick="toggleNotifPanel()" class="icon-btn" aria-label="Notifications">
+                    <svg style="width:18px;height:18px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                    <span id="notifCount" style="display:none;position:absolute;top:-5px;right:-5px;background:#ef4444;color:#fff;border-radius:50%;min-width:17px;height:17px;font-size:9px;font-weight:900;align-items:center;justify-content:center;padding:0 3px;line-height:17px;text-align:center">0</span>
                     <!-- Notif panel -->
-                    <div id="notifPanel" onclick="event.stopPropagation()" style="display:none;position:absolute;top:44px;right:-8px;width:320px;background:#fff;border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,.18);z-index:9999;border:1px solid #e5e7eb;overflow:hidden">
-                        <div style="background:#111827;padding:10px 14px;display:flex;justify-content:space-between;align-items:center">
-                            <span style="color:#facc15;font-weight:700;font-size:13px">🔔 Mes notifications</span>
-                            <button onclick="toggleNotifPanel()" style="background:none;border:none;color:#9ca3af;cursor:pointer;font-size:16px;line-height:1">×</button>
+                    <div id="notifPanel" onclick="event.stopPropagation()" style="display:none;position:absolute;top:48px;right:-8px;width:320px;background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.16);z-index:9999;border:1px solid #e5e7eb;overflow:hidden;cursor:default">
+                        <div style="background:#1E1E1E;padding:12px 16px;display:flex;justify-content:space-between;align-items:center">
+                            <span style="color:#FFC107;font-weight:700;font-size:13px">🔔 Mes notifications</span>
+                            <button onclick="toggleNotifPanel()" style="background:none;border:none;color:#9ca3af;cursor:pointer;font-size:18px;line-height:1">×</button>
                         </div>
-                        <div id="notifList" style="max-height:300px;overflow-y:auto;padding:6px">
+                        <div id="notifList" style="max-height:320px;overflow-y:auto;padding:6px">
                             <div style="text-align:center;color:#9ca3af;padding:20px;font-size:13px">Aucune notification.</div>
                         </div>
                         <div style="padding:10px 14px;border-top:1px solid #f0f0f0;text-align:center">
-                            <a id="notifFooterLink" href="/features/client-tracking/suivi-client.html" onclick="toggleNotifPanel()" style="color:#d97706;font-weight:700;font-size:12px;text-decoration:none">📦 Mes devis & suivi →</a>
+                            <a id="notifFooterLink" href="/features/client-tracking/suivi-client.html" onclick="toggleNotifPanel()" style="color:#B88600;font-weight:700;font-size:12px;text-decoration:none">📦 Mes devis & suivi →</a>
                         </div>
                     </div>
                 </div>
-                <!-- User badge + suivi link (affiché si connecté) -->
-                <div id="navUserZone" style="display:none;align-items:center;gap:6px">
-                    <a id="navUserLink" href="/features/client-tracking/suivi-client.html" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:#f9fafb;border:1px solid #e5e7eb;border-radius:99px;padding:4px 12px 4px 4px">
-                        <div id="navUserAv" style="width:28px;height:28px;border-radius:50%;background:#facc15;color:#111;font-weight:900;font-size:12px;display:grid;place-items:center;flex-shrink:0">?</div>
+
+                <!-- User pill + logout (affiché si connecté) -->
+                <div id="navUserZone" style="display:none;align-items:center;gap:8px">
+                    <a id="navUserLink" href="/features/client-tracking/suivi-client.html" class="user-pill">
+                        <span id="navUserAv" class="user-av">?</span>
                         <span id="navUserName" style="font-size:13px;font-weight:700;color:#111;white-space:nowrap">—</span>
                     </a>
-                    <button onclick="doLogoutIndex()" style="background:#fee2e2;border:1px solid #fca5a5;color:#dc2626;padding:4px 12px;border-radius:99px;font-weight:700;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap">Déconnexion</button>
+                    <button onclick="doLogoutIndex()" class="logout-btn" title="Se déconnecter">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    </button>
                 </div>
+
                 <!-- CTA -->
-                <a href="/features/quote/simulate-quote.html" onclick="checkAuthDevis(event)" style="background:#facc15;color:#111;padding:8px 16px;border-radius:99px;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap">Demander un devis</a>
+                <a href="/features/quote/simulate-quote.html" onclick="checkAuthDevis(event)" class="btn btn-primary btn-sm">Demander un devis</a>
             </div>
 
-            <button id="menuBtn" class="md:hidden text-xl" style="background:none;border:none;cursor:pointer;padding:6px"><i class="fa-solid fa-bars"></i></button>
+            <button id="menuBtn" class="md:hidden icon-btn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
         </div>
 
         <!-- Mobile menu -->
-        <div id="mobileMenu" class="hidden md:hidden bg-white border-t" style="border-color:#f0f0f0">
-            <nav style="display:flex;flex-direction:column;padding:8px 0">
-                <a href="#home"       style="padding:11px 24px;font-size:14px;font-weight:600;color:#374151;text-decoration:none">Accueil</a>
-                <a href="#properties" style="padding:11px 24px;font-size:14px;font-weight:600;color:#374151;text-decoration:none">Équipements</a>
-                <a href="/features/model/models-gallery.html" style="padding:11px 24px;font-size:14px;font-weight:600;color:#374151;text-decoration:none">Modèles</a>
-                <a href="#featured"   style="padding:11px 24px;font-size:14px;font-weight:600;color:#374151;text-decoration:none">Chalet vedette</a>
-                <a href="#contact"    style="padding:11px 24px;font-size:14px;font-weight:600;color:#374151;text-decoration:none">Contact</a>
-                <a href="/features/client-tracking/suivi-client.html" style="padding:11px 24px;font-size:14px;font-weight:600;color:#d97706;text-decoration:none">📦 Mes devis</a>
-                <a href="/features/auth/login.html" id="mobileLoginLink" style="padding:11px 24px;font-size:14px;font-weight:600;color:#374151;text-decoration:none">Connexion</a>
-                <div style="padding:12px 24px">
-                    <a href="/features/quote/simulate-quote.html" onclick="checkAuthDevis(event)" style="background:#facc15;color:#111;padding:10px;border-radius:99px;font-weight:700;font-size:13px;text-decoration:none;display:block;text-align:center">Demander un devis</a>
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t shadow-sm" style="border-color:#f0f0f0">
+            <nav class="flex flex-col py-2">
+                <a href="#home" class="mobile-link">Accueil</a>
+                <a href="#properties" class="mobile-link">Équipements</a>
+                <a href="/features/model/models-gallery.html" class="mobile-link">Modèles</a>
+                <a href="#featured" class="mobile-link">Chalet vedette</a>
+                <a href="#contact" class="mobile-link">Contact</a>
+                <a href="/features/client-tracking/suivi-client.html" class="mobile-link" style="color:#B88600">📦 Mes devis</a>
+                <a href="/features/auth/login.html" id="mobileLoginLink" class="mobile-link">Connexion</a>
+                <a href="#" id="mobileLogoutLink" onclick="doLogoutIndex();return false;" class="mobile-link" style="display:none;color:#dc2626"><i class="fa-solid fa-arrow-right-from-bracket mr-2"></i>Déconnexion</a>
+                <div class="px-6 py-3">
+                    <a href="/features/quote/simulate-quote.html" onclick="checkAuthDevis(event)" class="btn btn-primary w-full">Demander un devis</a>
                 </div>
             </nav>
         </div>
     </header>
 
     <!-- ================= HERO ================= -->
-    <section id="home" class="relative min-h-screen pt-32 overflow-hidden">
+    <section id="home" class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden">
+        <!-- Background image + layered overlays -->
         <div class="absolute inset-0">
             <img id="heroBg" src="/shared/images/k.jpeg" class="w-full h-full object-cover transition-opacity duration-1000" />
-            <div class="absolute inset-0 bg-black/40"></div>
+            <!-- darker on the left for text readability -->
+            <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/20"></div>
+            <!-- warm tint rising from the bottom -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#1E1E1E]/80 via-transparent to-transparent"></div>
         </div>
 
-        <div class="relative max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-14 items-center min-h-[80vh]">
-            <div id="heroText" class="opacity-100 text-white">
-                <h1 class="text-4xl md:text-6xl font-bold leading-tight">
-                    Trouvez le chalet <br />
-                    qui vous ressemble <span class="text-primary">en Algérie</span>
+        <!-- decorative brand glow -->
+        <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-primary/20 blur-3xl"></div>
+
+        <div class="relative max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center w-full">
+
+            <!-- Left: text -->
+            <div id="heroText" class="opacity-100 text-white text-center lg:text-left">
+                <span class="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 backdrop-blur px-4 py-1.5 text-xs font-semibold tracking-wide">
+                    <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                    Livraison &amp; montage inclus partout en Algérie
+                </span>
+
+                <h1 class="mt-6 text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.1] tracking-tight">
+                    Trouvez le chalet <br class="hidden sm:block" />
+                    qui vous ressemble
+                    <span class="bg-gradient-to-r from-primary to-amber-400 bg-clip-text text-transparent">en Algérie</span>
                 </h1>
 
-                <p class="mt-6 max-w-md text-gray-200">
+                <p class="mt-6 max-w-xl mx-auto lg:mx-0 text-base sm:text-lg text-gray-200/90 leading-relaxed">
                     Chalets fixes et mobiles modernes, conçus pour le confort,
                     l’investissement et la résidence principale.
                 </p>
 
-                <div class="mt-10 flex flex-wrap gap-5">
+                <div class="mt-9 flex flex-wrap justify-center lg:justify-start gap-4">
                     <a href="#featured"
-                        class="bg-primary text-white px-8 py-3 rounded-full text-sm hover:scale-105 transition">
+                        class="group inline-flex items-center gap-2 bg-primary text-darktext px-8 py-3.5 rounded-full text-sm font-bold shadow-[0_8px_30px_rgba(255,193,7,0.45)] hover:shadow-[0_12px_40px_rgba(255,193,7,0.6)] hover:-translate-y-0.5 transition">
                         Découvrir nos chalets
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
                     </a>
                     <a href="#contact"
-                        class="border border-white/40 text-white px-8 py-3 rounded-full text-sm hover:bg-white hover:text-black transition">
+                        class="inline-flex items-center gap-2 border border-white/40 bg-white/5 backdrop-blur text-white px-8 py-3.5 rounded-full text-sm font-semibold hover:bg-white hover:text-darktext transition">
+                        <i class="fa-solid fa-headset"></i>
                         Contacter un conseiller
                     </a>
                 </div>
+
+                <!-- trust stats -->
+                <div class="mt-12 flex flex-wrap justify-center lg:justify-start items-center gap-8 sm:gap-10">
+                    <div>
+                        <div class="text-3xl font-extrabold text-primary">+200</div>
+                        <div class="text-xs text-gray-300 mt-1">Chalets livrés</div>
+                    </div>
+                    <div class="hidden sm:block w-px h-10 bg-white/15"></div>
+                    <div>
+                        <div class="text-3xl font-extrabold text-primary">58</div>
+                        <div class="text-xs text-gray-300 mt-1">Wilayas couvertes</div>
+                    </div>
+                    <div class="hidden sm:block w-px h-10 bg-white/15"></div>
+                    <div>
+                        <div class="text-3xl font-extrabold text-primary flex items-center gap-1.5">4.9 <i class="fa-solid fa-star text-lg"></i></div>
+                        <div class="text-xs text-gray-300 mt-1">Note clients</div>
+                    </div>
+                </div>
             </div>
 
-            <div id="heroCard" class="opacity-100 bg-white/90 backdrop-blur-xl rounded-3xl shadow-soft p-6">
-                <div class="relative flex gap-8 mb-6 text-sm font-medium">
+            <!-- Right: search card -->
+            <div id="heroCard" class="opacity-100 bg-white/95 backdrop-blur-xl rounded-3xl shadow-[0_20px_60px_rgba(0,0,0,0.35)] border border-white/40 p-6 sm:p-8 w-full max-w-md mx-auto lg:ml-auto">
+                <h3 class="text-darktext font-bold text-lg">Trouvez votre chalet idéal</h3>
+                <p class="text-muted text-sm mb-5">Sélectionnez vos critères pour commencer</p>
+
+                <div class="relative flex gap-6 mb-6 text-sm font-semibold border-b border-gray-100">
                     <span id="tabIndicator"
-                        class="absolute bottom-0 left-0 h-[2px] bg-primary transition-all duration-300"></span>
-                    <button data-type="buy" class="tab-btn text-primary">Acheter</button>
-                    <button data-type="rent" class="tab-btn text-muted">Louer</button>
-                    <button data-type="invest" class="tab-btn text-muted">Investir</button>
+                        class="absolute -bottom-px left-0 h-[3px] rounded-full bg-primary transition-all duration-300"></span>
+                    <button data-type="buy" class="tab-btn text-primary pb-3">Acheter</button>
+                    <button data-type="rent" class="tab-btn text-muted pb-3">Louer</button>
+                    <button data-type="invest" class="tab-btn text-muted pb-3">Investir</button>
                 </div>
 
                 <div class="grid gap-4">
                     <div class="relative">
                         <i class="fa-solid fa-location-dot input-icon"></i>
-                        <input id="locationInput" class="input-field pl-12" placeholder="Entrez la wilaya" />
+                        <input id="locationInput" class="input-field pl-11" placeholder="Entrez la wilaya" />
                     </div>
 
-                    <div class="grid grid-cols-2 gap-4">
-                        <select class="input-field pl-4">
-                            <option>Type de chalet</option>
-                            <option>Chalet mobile</option>
-                            <option>Chalet fixe</option>
-                            <option>Chalet familial</option>
-                        </select>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="relative">
+                            <i class="fa-solid fa-house-chimney input-icon"></i>
+                            <select class="input-field pl-11 pr-9 appearance-none cursor-pointer">
+                                <option>Type de chalet</option>
+                                <option>Chalet mobile</option>
+                                <option>Chalet fixe</option>
+                                <option>Chalet familial</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down pointer-events-none" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#9CA3AF;font-size:12px"></i>
+                        </div>
 
-                        <select class="input-field pl-4">
-                            <option>Budget</option>
-                            <option>Moins de 10 000 000 DA</option>
-                            <option>10 000 000 à 30 000 000 DA</option>
-                            <option>Plus de 30 000 000 DA</option>
-                        </select>
+                        <div class="relative">
+                            <i class="fa-solid fa-wallet input-icon"></i>
+                            <select class="input-field pl-11 pr-9 appearance-none cursor-pointer">
+                                <option>Budget</option>
+                                <option>Moins de 10 000 000 DA</option>
+                                <option>10 000 000 à 30 000 000 DA</option>
+                                <option>Plus de 30 000 000 DA</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down pointer-events-none" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#9CA3AF;font-size:12px"></i>
+                        </div>
                     </div>
 
-                    <button class="bg-primary text-white py-3 rounded-xl font-medium hover:scale-[1.03] transition">
+                    <button class="group flex items-center justify-center gap-2 bg-primary text-darktext py-3.5 rounded-xl font-bold shadow-[0_8px_24px_rgba(255,193,7,0.4)] hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(255,193,7,0.55)] transition">
+                        <i class="fa-solid fa-magnifying-glass"></i>
                         Rechercher
                     </button>
                 </div>
+
+                <p class="mt-4 text-center text-xs text-muted">
+                    <i class="fa-solid fa-shield-halved text-primary"></i>
+                    Sans engagement · Réponse sous 24h
+                </p>
             </div>
         </div>
+
+        <!-- scroll-down indicator -->
+        <a href="#properties" class="hidden md:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-white/70 hover:text-white transition">
+            <span class="text-[11px] tracking-[0.2em]">DÉFILER</span>
+            <i class="fa-solid fa-chevron-down animate-bounce"></i>
+        </a>
     </section>
 
     <!-- ================= EQUIPEMENTS ================= -->
-    <section id="properties" class="py-32 bg-softbg overflow-hidden">
-        <div class="max-w-5xl mx-auto px-6 text-center mb-16">
-            <h2 class="text-4xl md:text-5xl font-bold mb-4">
-                Équipements & Caractéristiques
+    <section id="properties" class="py-24 bg-softbg overflow-hidden">
+        <div class="max-w-5xl mx-auto px-6 text-center mb-14 reveal">
+            <span class="eyebrow center">Équipements</span>
+            <h2 class="text-3xl md:text-5xl font-bold mt-4 mb-4">
+                Tout le confort, déjà inclus
             </h2>
-            <p class="text-muted text-lg">
-                Tous les équipements nécessaires pour votre confort au quotidien
+            <p class="text-muted text-lg max-w-2xl mx-auto">
+                Chaque chalet est livré équipé des éléments essentiels pour bien vivre au quotidien.
             </p>
         </div>
 
-        <div class="relative max-w-6xl mx-auto">
-            <button id="scrollPrev"
-                class="absolute -left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white shadow-soft flex items-center justify-center hover:scale-110 transition">
-                <i class="fa-solid fa-arrow-left"></i>
-            </button>
-
-            <button id="scrollNext"
-                class="absolute -right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white shadow-soft flex items-center justify-center hover:scale-110 transition">
-                <i class="fa-solid fa-arrow-right"></i>
-            </button>
-
+        <div class="max-w-6xl mx-auto px-6 reveal">
             <div id="propertyScroller"
-                class="flex gap-8 px-10 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar">
-                <div class="snap-start bg-white p-8 rounded-3xl shadow-soft min-w-[320px] hover:-translate-y-2 hover:shadow-xl transition duration-300">
-                    <div class="bg-primary w-14 h-14 flex items-center justify-center rounded-xl mb-6">
-                        <i class="fa-solid fa-mountain text-white text-xl"></i>
+                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="feature-card">
+                    <div class="feature-ico">
+                        <i class="fa-solid fa-mountain text-xl"></i>
                     </div>
                     <h3 class="text-lg font-semibold mb-3">Vue panoramique</h3>
                     <p class="text-muted">Vues imprenables sur les montagnes depuis chaque fenêtre.</p>
                 </div>
 
-                <div class="snap-start bg-white p-8 rounded-3xl shadow-soft min-w-[320px] hover:-translate-y-2 hover:shadow-xl transition duration-300">
-                    <div class="bg-primary w-14 h-14 flex items-center justify-center rounded-xl mb-6">
-                        <i class="fa-solid fa-fire text-white text-xl"></i>
+                <div class="feature-card">
+                    <div class="feature-ico">
+                        <i class="fa-solid fa-fire text-xl"></i>
                     </div>
                     <h3 class="text-lg font-semibold mb-3">Chauffage premium</h3>
                     <p class="text-muted">Système de chauffage moderne avec cheminée intégrée.</p>
                 </div>
 
-                <div class="snap-start bg-white p-8 rounded-3xl shadow-soft min-w-[320px] hover:-translate-y-2 hover:shadow-xl transition duration-300">
-                    <div class="bg-primary w-14 h-14 flex items-center justify-center rounded-xl mb-6">
-                        <i class="fa-solid fa-utensils text-white text-xl"></i>
+                <div class="feature-card">
+                    <div class="feature-ico">
+                        <i class="fa-solid fa-utensils text-xl"></i>
                     </div>
                     <h3 class="text-lg font-semibold mb-3">Cuisine équipée</h3>
                     <p class="text-muted">Cuisine moderne avec équipements haut de gamme.</p>
                 </div>
 
-                <div class="snap-start bg-white p-8 rounded-3xl shadow-soft min-w-[320px] hover:-translate-y-2 hover:shadow-xl transition duration-300">
-                    <div class="bg-primary w-14 h-14 flex items-center justify-center rounded-xl mb-6">
-                        <i class="fa-solid fa-wifi text-white text-xl"></i>
+                <div class="feature-card">
+                    <div class="feature-ico">
+                        <i class="fa-solid fa-wifi text-xl"></i>
                     </div>
                     <h3 class="text-lg font-semibold mb-3">WiFi haute vitesse</h3>
                     <p class="text-muted">Connexion rapide et stable dans tout le chalet.</p>
                 </div>
 
-                <div class="snap-start bg-white p-8 rounded-3xl shadow-soft min-w-[320px] hover:-translate-y-2 hover:shadow-xl transition duration-300">
-                    <div class="bg-primary w-14 h-14 flex items-center justify-center rounded-xl mb-6">
-                        <i class="fa-solid fa-shield-halved text-white text-xl"></i>
+                <div class="feature-card">
+                    <div class="feature-ico">
+                        <i class="fa-solid fa-shield-halved text-xl"></i>
                     </div>
                     <h3 class="text-lg font-semibold mb-3">Sécurité maximale</h3>
                     <p class="text-muted">Isolation renforcée et sécurité avancée.</p>
                 </div>
 
-                <div class="snap-start bg-white p-8 rounded-3xl shadow-soft min-w-[320px] hover:-translate-y-2 hover:shadow-xl transition duration-300">
-                    <div class="bg-primary w-14 h-14 flex items-center justify-center rounded-xl mb-6">
-                        <i class="fa-solid fa-screwdriver-wrench text-white text-xl"></i>
+                <div class="feature-card">
+                    <div class="feature-ico">
+                        <i class="fa-solid fa-screwdriver-wrench text-xl"></i>
                     </div>
                     <h3 class="text-lg font-semibold mb-3">Installation clé en main</h3>
                     <p class="text-muted">Service complet de la conception à la livraison.</p>
@@ -324,39 +666,37 @@
     </section>
 
     <!-- ================= STORY ================= -->
-    <section id="story" class="py-32 bg-white overflow-hidden">
+    <section id="story" class="py-24 bg-white overflow-hidden">
         <div class="max-w-6xl mx-auto px-6">
-            <div class="mb-20">
-                <span class="text-primary text-sm font-semibold uppercase tracking-wide">
-                    Notre philosophie
-                </span>
+            <div class="mb-16 reveal">
+                <span class="eyebrow">Notre philosophie</span>
                 <h2 class="text-3xl md:text-5xl font-bold mt-4 leading-tight max-w-3xl">
                     L’immobilier doit sembler simple, transparent et humain.
                 </h2>
             </div>
 
-            <div class="space-y-20">
-                <div class="story-line opacity-100">
-                    <p class="text-2xl md:text-4xl font-semibold max-w-4xl">
+            <div class="space-y-14 md:space-y-16">
+                <div class="story-line">
+                    <p class="text-2xl md:text-4xl font-semibold max-w-4xl leading-snug">
                         Nous ne listons pas des milliers de chalets au hasard.
                     </p>
                 </div>
 
-                <div class="story-line opacity-100">
-                    <p class="text-2xl md:text-4xl font-semibold max-w-4xl">
-                        Nous sélectionnons des solutions qui correspondent à de vrais modes de vie, à de vrais budgets et à de vraies attentes.
+                <div class="story-line">
+                    <p class="text-2xl md:text-4xl font-semibold max-w-4xl leading-snug">
+                        Nous sélectionnons des solutions qui correspondent à de vrais modes de vie, à de vrais budgets et à de <span class="text-amber-600">vraies attentes</span>.
                     </p>
                 </div>
 
-                <div class="story-line opacity-100">
-                    <p class="text-2xl md:text-4xl font-semibold max-w-4xl">
+                <div class="story-line">
+                    <p class="text-2xl md:text-4xl font-semibold max-w-4xl leading-snug">
                         Chaque modèle est étudié avec soin pour offrir confort, qualité et confiance.
                     </p>
                 </div>
 
-                <div class="story-line opacity-100">
-                    <p class="text-2xl md:text-4xl font-semibold max-w-4xl">
-                        Vous pouvez ainsi vous concentrer sur votre projet, sans stress ni complications.
+                <div class="story-line">
+                    <p class="text-2xl md:text-4xl font-semibold max-w-4xl leading-snug">
+                        Vous pouvez ainsi vous concentrer sur votre projet, <span class="text-amber-600">sans stress ni complications</span>.
                     </p>
                 </div>
             </div>
@@ -364,31 +704,33 @@
     </section>
 
     <!-- ================= FEATURED ================= -->
-    <section id="featured" class="py-32 bg-sand overflow-hidden">
+    <section id="featured" class="py-24 bg-sand overflow-hidden">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="mb-20 max-w-3xl">
-                <span class="text-primary text-sm font-semibold uppercase tracking-wide">
-                    Chalet vedette
-                </span>
+            <div class="mb-14 max-w-3xl reveal">
+                <span class="eyebrow">Chalet vedette</span>
                 <h2 class="text-3xl md:text-5xl font-bold mt-4 leading-tight">
                     Un espace conçu pour le confort et la vie moderne.
                 </h2>
             </div>
 
-            <div class="grid lg:grid-cols-2 gap-16 items-center">
-                <div class="relative group overflow-hidden rounded-[2rem] shadow-soft">
+            <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+                <div class="relative group overflow-hidden rounded-[2rem] shadow-soft reveal">
                     <img src="/shared/images/bb.jpeg" alt="Chalet Mobile Premium"
-                        class="w-full h-[520px] object-cover transition-transform duration-700 group-hover:scale-110" />
-                    <div class="absolute top-6 left-6 bg-white/90 backdrop-blur px-5 py-3 rounded-full font-semibold shadow">
+                        class="w-full h-[360px] sm:h-[460px] lg:h-[540px] object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/40 to-transparent"></div>
+                    <div class="absolute top-5 left-5 bg-white/95 backdrop-blur px-5 py-2.5 rounded-full text-sm font-bold shadow-soft">
                         À partir de 6 800 000 DA
+                    </div>
+                    <div class="absolute top-5 right-5 bg-primary text-darktext px-4 py-2 rounded-full text-xs font-bold shadow-soft">
+                        <i class="fa-solid fa-star"></i> Best-seller
                     </div>
                 </div>
 
-                <div class="space-y-8">
+                <div class="space-y-7 reveal">
                     <div>
-                        <h3 class="text-3xl font-bold">Chalet Mobile Premium 90m²</h3>
-                        <p class="text-muted mt-2">
-                            <i class="fa-solid fa-location-dot mr-1"></i>
+                        <h3 class="text-2xl md:text-3xl font-bold">Chalet Mobile Premium 90m²</h3>
+                        <p class="text-muted mt-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-dot text-amber-500"></i>
                             Disponible dans toute l’Algérie
                         </p>
                     </div>
@@ -399,21 +741,32 @@
                         avancée et finitions haut de gamme.
                     </p>
 
-                    <div class="flex flex-wrap gap-6 text-sm text-muted">
-                        <span><i class="fa-solid fa-bed mr-2"></i> 3 chambres</span>
-                        <span><i class="fa-solid fa-bath mr-2"></i> 1 salle de bain</span>
-                        <span><i class="fa-solid fa-ruler-combined mr-2"></i> 80 m²</span>
-                        <span><i class="fa-solid fa-truck mr-2"></i> Installation rapide</span>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl">
+                        <div class="bg-white rounded-2xl px-4 py-3 text-center border border-black/5">
+                            <i class="fa-solid fa-bed text-amber-500"></i>
+                            <div class="text-sm font-semibold mt-1">3 chambres</div>
+                        </div>
+                        <div class="bg-white rounded-2xl px-4 py-3 text-center border border-black/5">
+                            <i class="fa-solid fa-bath text-amber-500"></i>
+                            <div class="text-sm font-semibold mt-1">1 SDB</div>
+                        </div>
+                        <div class="bg-white rounded-2xl px-4 py-3 text-center border border-black/5">
+                            <i class="fa-solid fa-ruler-combined text-amber-500"></i>
+                            <div class="text-sm font-semibold mt-1">90 m²</div>
+                        </div>
+                        <div class="bg-white rounded-2xl px-4 py-3 text-center border border-black/5">
+                            <i class="fa-solid fa-truck text-amber-500"></i>
+                            <div class="text-sm font-semibold mt-1">Pose rapide</div>
+                        </div>
                     </div>
 
-                    <div class="flex flex-wrap gap-5 pt-4">
-                        <a href="/features/quote/simulate-quote.html" onclick="checkAuthDevis(event)"
-                            class="bg-primary text-white px-8 py-3 rounded-full text-sm font-medium hover:scale-105 transition">
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="/features/quote/simulate-quote.html" onclick="checkAuthDevis(event)" class="btn btn-primary">
                             Demander un devis
+                            <i class="fa-solid fa-arrow-right"></i>
                         </a>
 
-                        <a href="/features/model/models-gallery.html"
-                            class="border border-gray-300 px-8 py-3 rounded-full text-sm font-medium hover:bg-white transition">
+                        <a href="/features/model/models-gallery.html" class="btn btn-ghost">
                             Découvrir les modèles
                         </a>
                     </div>
@@ -423,16 +776,18 @@
     </section>
 
     <!-- ================= TEMOIGNAGES ================= -->
-    <section id="testimonials" class="py-24 bg-white">
+    <section id="testimonials" class="py-24 bg-softbg">
   <div class="max-w-6xl mx-auto px-6">
-    <div class="text-center mb-12">
-      <span class="text-primary text-sm font-semibold uppercase tracking-wide">Témoignages</span>
-      <h2 class="text-4xl font-black text-gray-900 mt-2 mb-4">La confiance de nos clients et investisseurs</h2>
-      <p class="text-gray-500">Des retours authentiques de clients qui ont trouvé la solution idéale avec Chalet Mobile.</p>
-      <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-top:20px;flex-wrap:wrap">
-        <div style="background:#fef9c3;border:1px solid #fde68a;border-radius:99px;padding:8px 20px;font-weight:800;color:#92400e;font-size:15px" id="avgRating">5.0★</div>
-        <div style="color:#9ca3af;font-size:14px" id="totalReviews">3 avis</div>
-        <button onclick="openTestimonialModal()" style="background:#facc15;color:#111;border:none;padding:10px 24px;border-radius:99px;font-weight:700;font-size:14px;cursor:pointer;transition:.15s" onmouseover="this.style.background='#f59e0b'" onmouseout="this.style.background='#facc15'">✏️ Laisser un avis</button>
+    <div class="text-center mb-12 reveal">
+      <span class="eyebrow center">Témoignages</span>
+      <h2 class="text-3xl md:text-5xl font-bold text-gray-900 mt-4 mb-4">La confiance de nos clients</h2>
+      <p class="text-muted max-w-2xl mx-auto">Des retours authentiques de clients qui ont trouvé la solution idéale avec Chalet Mobile.</p>
+      <div class="flex items-center justify-center gap-4 mt-7 flex-wrap">
+        <div class="inline-flex items-center gap-2 bg-amber-50 border border-amber-200 rounded-full px-5 py-2 font-extrabold text-amber-700" id="avgRating">5.0★</div>
+        <div class="text-sm text-muted" id="totalReviews">3 avis</div>
+        <button onclick="openTestimonialModal()" class="btn btn-primary" style="padding:.7rem 1.5rem">
+          <i class="fa-solid fa-pen"></i> Laisser un avis
+        </button>
       </div>
     </div>
     <div id="dynamicTestimonials" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px"></div>
@@ -440,62 +795,82 @@
 </section>
 
     <!-- ================= CTA ================= -->
-    <section id="contact" class="py-32 bg-sand relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-tr from-white/40 to-transparent pointer-events-none"></div>
+    <section id="contact" class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="relative overflow-hidden rounded-[2.5rem] bg-darktext text-white px-6 py-16 sm:px-12 sm:py-20 text-center reveal">
+                <!-- decorative glows -->
+                <div class="pointer-events-none absolute -top-20 -left-20 w-72 h-72 rounded-full bg-primary/25 blur-3xl"></div>
+                <div class="pointer-events-none absolute -bottom-24 -right-16 w-80 h-80 rounded-full bg-primary/15 blur-3xl"></div>
 
-        <div class="relative max-w-6xl mx-auto px-6 text-center">
-            <h2 class="text-3xl md:text-5xl font-bold leading-tight">
-                Votre prochain projet <br class="hidden md:block" />
-                commence ici.
-            </h2>
+                <div class="relative">
+                    <span class="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-4 py-1.5 text-xs font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                        Accompagnement gratuit &amp; personnalisé
+                    </span>
 
-            <p class="text-muted mt-6 max-w-2xl mx-auto text-lg">
-                Que vous souhaitiez acheter, louer ou investir, nos experts vous accompagnent pour trouver la solution adaptée.
-            </p>
+                    <h2 class="text-3xl md:text-5xl font-bold leading-tight mt-6">
+                        Votre prochain projet <br class="hidden md:block" />
+                        commence <span class="bg-gradient-to-r from-primary to-amber-400 bg-clip-text text-transparent">ici</span>.
+                    </h2>
 
-            <div class="mt-12 flex flex-col sm:flex-row justify-center gap-6">
-                <a href="/features/model/models-gallery.html"
-                    class="bg-primary text-white px-10 py-4 rounded-full text-sm font-semibold hover:scale-105 transition">
-                    Voir les modèles
-                </a>
+                    <p class="text-gray-300 mt-6 max-w-2xl mx-auto text-lg">
+                        Que vous souhaitiez acheter, louer ou investir, nos experts vous accompagnent pour trouver la solution adaptée.
+                    </p>
 
-                <a href="#contactForm"
-                    class="bg-white border border-gray-300 px-10 py-4 rounded-full text-sm font-semibold hover:bg-gray-50 transition">
-                    Contacter un conseiller
-                </a>
+                    <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4">
+                        <a href="/features/model/models-gallery.html" class="btn btn-primary">
+                            Voir les modèles
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#contactForm" class="btn border-white/30 text-white hover:bg-white hover:text-darktext" style="background:rgba(255,255,255,.06)">
+                            <i class="fa-solid fa-headset"></i>
+                            Contacter un conseiller
+                        </a>
+                    </div>
+
+                    <p class="mt-10 text-sm text-gray-400">
+                        Déjà choisi par <strong class="text-white">de nombreux clients</strong> à travers l’Algérie
+                    </p>
+                </div>
             </div>
-
-            <p class="mt-10 text-sm text-muted">
-                Déjà choisi par <strong>de nombreux clients</strong> à travers l’Algérie
-            </p>
         </div>
     </section>
 
     <!-- ================= FORMULAIRE ================= -->
-    <section id="contactForm" class="py-32 bg-softbg">
-        <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-                <span class="text-primary text-sm font-semibold uppercase tracking-wide">
-                    Contactez-nous
-                </span>
+    <section id="contactForm" class="py-24 bg-softbg">
+        <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div class="reveal">
+                <span class="eyebrow">Contactez-nous</span>
                 <h2 class="text-3xl md:text-5xl font-bold mt-4">
                     Parlons de votre prochain projet.
                 </h2>
                 <p class="text-muted mt-6 max-w-md">
                     Vous avez des questions ou souhaitez obtenir plus d’informations ? Notre équipe est là pour vous accompagner à chaque étape.
                 </p>
+
+                <ul class="mt-8 space-y-4">
+                    <li class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-clock"></i></span>
+                        <span class="text-sm text-darktext font-medium">Réponse sous 24h ouvrées</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-truck-fast"></i></span>
+                        <span class="text-sm text-darktext font-medium">Livraison &amp; montage partout en Algérie</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-shield-halved"></i></span>
+                        <span class="text-sm text-darktext font-medium">Devis gratuit, sans engagement</span>
+                    </li>
+                </ul>
             </div>
 
-            <form id="contactForm" class="bg-white p-10 rounded-3xl shadow-soft space-y-6" onsubmit="sendContact(event)">
+            <form id="contactForm" class="bg-white p-8 sm:p-10 rounded-3xl shadow-soft border border-black/5 space-y-5 reveal" onsubmit="sendContact(event)">
                 <div id="contactAlert" class="hidden p-4 rounded-xl text-sm font-semibold"></div>
-                <input type="text" id="cf-name" placeholder="Votre nom complet *"
-                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-primary" required/>
-                <input type="email" id="cf-email" placeholder="Adresse email *"
-                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-primary" required/>
-                <div class="grid grid-cols-2 gap-4">
-                  <input type="tel" id="cf-phone" placeholder="Téléphone (optionnel)"
-                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-primary"/>
-                  <select id="cf-wilaya" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-primary bg-white">
+                <input type="text" id="cf-name" placeholder="Votre nom complet *" class="form-input" required/>
+                <input type="email" id="cf-email" placeholder="Adresse email *" class="form-input" required/>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <input type="tel" id="cf-phone" placeholder="Téléphone (optionnel)" class="form-input"/>
+                  <select id="cf-wilaya" class="form-input">
                     <option value="">Wilaya (optionnel)</option>
                     <option>Alger</option><option>Oran</option><option>Constantine</option><option>Annaba</option>
                     <option>Blida</option><option>Sétif</option><option>Tizi Ouzou</option><option>Béjaïa</option>
@@ -503,11 +878,9 @@
                     <option>Médéa</option><option>Mostaganem</option><option>Autre wilaya</option>
                   </select>
                 </div>
-                <textarea id="cf-message" rows="4" placeholder="Votre message *"
-                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-primary" required></textarea>
-                <button type="submit" id="cf-btn"
-                    class="bg-primary text-white w-full py-3 rounded-xl font-semibold hover:scale-105 transition">
-                    <i class="fa-solid fa-paper-plane mr-2"></i>Envoyer le message
+                <textarea id="cf-message" rows="4" placeholder="Votre message *" class="form-input" style="resize:vertical" required></textarea>
+                <button type="submit" id="cf-btn" class="btn btn-primary w-full">
+                    <i class="fa-solid fa-paper-plane"></i>Envoyer le message
                 </button>
                 <p class="text-xs text-gray-400 text-center">Un agent vous répondra dans les plus brefs délais.</p>
             </form>
@@ -561,31 +934,34 @@ async function sendContact(e){
     </section>
 
     <!-- ================= FOOTER ================= -->
-    <footer class="bg-white border-t border-gray-200">
-        <div class="max-w-7xl mx-auto px-6 py-20">
-            <div class="grid md:grid-cols-4 gap-12">
-                <div>
-                    <h3 class="text-2xl font-bold text-black">
+    <footer class="bg-darktext text-gray-300">
+        <div class="max-w-7xl mx-auto px-6 py-16">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+                <div class="lg:pr-6">
+                    <h3 class="text-2xl font-bold text-white">
                         Chalet <span class="text-primary">Mobile</span>
                     </h3>
-                    <p class="text-muted mt-4 text-sm leading-relaxed">
+                    <p class="mt-4 text-sm leading-relaxed text-gray-400">
                         Chalet Mobile conçoit et propose des solutions de chalets modernes, élégantes et fonctionnelles pour un mode de vie confortable.
                     </p>
+                    <a href="/features/quote/simulate-quote.html" onclick="checkAuthDevis(event)" class="btn btn-primary mt-6" style="padding:.7rem 1.5rem">
+                        Demander un devis <i class="fa-solid fa-arrow-right"></i>
+                    </a>
                 </div>
 
                 <div>
-                    <h4 class="font-semibold mb-4">Explorer</h4>
-                    <ul class="space-y-3 text-sm text-muted">
-                        <li><a href="#home" class="hover:text-primary">Accueil</a></li>
-                        <li><a href="#properties" class="hover:text-primary">Équipements</a></li>
-                        <li><a href="/features/model/models-gallery.html" class="hover:text-primary">Modèles</a></li>
-                        <li><a href="#featured" class="hover:text-primary">Chalet vedette</a></li>
+                    <h4 class="font-semibold mb-4 text-white">Explorer</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#home" class="hover:text-primary transition">Accueil</a></li>
+                        <li><a href="#properties" class="hover:text-primary transition">Équipements</a></li>
+                        <li><a href="/features/model/models-gallery.html" class="hover:text-primary transition">Modèles</a></li>
+                        <li><a href="#featured" class="hover:text-primary transition">Chalet vedette</a></li>
                     </ul>
                 </div>
 
                 <div>
-                    <h4 class="font-semibold mb-4">Services</h4>
-                    <ul class="space-y-3 text-sm text-muted">
+                    <h4 class="font-semibold mb-4 text-white">Services</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
                         <li>Achat de chalet</li>
                         <li>Location de chalet</li>
                         <li>Conseil en investissement</li>
@@ -594,23 +970,23 @@ async function sendContact(e){
                 </div>
 
                 <div>
-                    <h4 class="font-semibold mb-4">Contact</h4>
-                    <ul class="space-y-3 text-sm text-muted">
-                        <li><i class="fa-solid fa-phone mr-2"></i> +213 XX XX XX XX XX</li>
-                        <li><i class="fa-solid fa-envelope mr-2"></i> contact@chaletmobile.dz</li>
-                        <li><i class="fa-solid fa-location-dot mr-2"></i> Algérie</li>
+                    <h4 class="font-semibold mb-4 text-white">Contact</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-primary"></i> +213 XX XX XX XX XX</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-envelope text-primary"></i> contact@chaletmobile.dz</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-primary"></i> Algérie</li>
                     </ul>
                 </div>
             </div>
 
-            <div class="mt-12 pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted">
+            <div class="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
                 <p>© 2026 Chalet Mobile. Tous droits réservés.</p>
 
-                <div class="flex gap-4 text-lg">
-                    <a href="#" class="hover:text-primary"><i class="fa-brands fa-facebook"></i></a>
-                    <a href="#" class="hover:text-primary"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#" class="hover:text-primary"><i class="fa-brands fa-twitter"></i></a>
-                    <a href="#" class="hover:text-primary"><i class="fa-brands fa-linkedin"></i></a>
+                <div class="flex gap-3">
+                    <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-darktext transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-darktext transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-darktext transition"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-darktext transition"><i class="fa-brands fa-linkedin-in"></i></a>
                 </div>
             </div>
         </div>
@@ -623,16 +999,18 @@ document.addEventListener('DOMContentLoaded', function(){
   const tok = Auth.getToken();
   const user = Auth.getUser();
   
-  const bell       = document.getElementById('notifBell');
-  const userZone   = document.getElementById('navUserZone');
-  const loginLink  = document.getElementById('navLoginLink');
-  const mobileLink = document.getElementById('mobileLoginLink');
-  
+  const bell         = document.getElementById('notifBell');
+  const userZone     = document.getElementById('navUserZone');
+  const loginLink    = document.getElementById('navLoginLink');
+  const mobileLink   = document.getElementById('mobileLoginLink');
+  const mobileLogout = document.getElementById('mobileLogoutLink');
+
   if(tok && user){
     // Connecté
-    if(loginLink)  loginLink.style.display='none';
-    if(mobileLink) mobileLink.style.display='none';
-    if(bell)       bell.style.display='flex';
+    if(loginLink)    loginLink.style.display='none';
+    if(mobileLink)   mobileLink.style.display='none';
+    if(mobileLogout) mobileLogout.style.display='block';
+    if(bell)         bell.style.display='flex';
     // Update notif footer link on show
     const nfl=document.getElementById('notifFooterLink');
     if(nfl){
@@ -931,8 +1309,8 @@ document.addEventListener('DOMContentLoaded', ()=>{
     <script src="/features/home/home.js"></script>
     <script src="/features/chatbot/chatbot.js"></script>
 <div id="scrollBar" style="position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#facc15,#f59e0b);width:0%;z-index:9999;pointer-events:none;transition:width .1s"></div>
-<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed;bottom:96px;right:24px;width:44px;height:44px;background:#111827;color:#facc15;border:none;border-radius:50%;font-size:20px;cursor:pointer;z-index:9000;opacity:0;transform:translateY(10px);transition:.3s;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.25)">↑</button>
-<a href="https://wa.me/213000000000?text=Bonjour%20Chalet%20Mobile" target="_blank" style="position:fixed;bottom:150px;right:24px;width:50px;height:50px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:9000;box-shadow:0 4px 18px rgba(37,211,102,.5);text-decoration:none;transition:transform .2s" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform=''">
+<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Haut de page" style="position:fixed;bottom:222px;right:32px;width:52px;height:52px;background:#1E1E1E;color:#FFC107;border:none;border-radius:50%;font-size:18px;cursor:pointer;z-index:9000;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s,box-shadow .2s;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.28)" onmouseover="this.style.boxShadow='0 10px 26px rgba(0,0,0,.4)'" onmouseout="this.style.boxShadow='0 6px 20px rgba(0,0,0,.28)'"><i class="fa-solid fa-arrow-up"></i></button>
+<a href="https://wa.me/213000000000?text=Bonjour%20Chalet%20Mobile" target="_blank" title="Discuter sur WhatsApp" style="position:fixed;bottom:160px;right:32px;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:9000;box-shadow:0 6px 20px rgba(37,211,102,.45);text-decoration:none;transition:transform .2s,box-shadow .2s" onmouseover="this.style.transform='scale(1.08)';this.style.boxShadow='0 10px 26px rgba(37,211,102,.6)'" onmouseout="this.style.transform='';this.style.boxShadow='0 6px 20px rgba(37,211,102,.45)'">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M11.929 1.5C6.166 1.5 1.5 6.166 1.5 11.929c0 1.853.48 3.632 1.396 5.197L1.5 22.5l5.555-1.376a10.402 10.402 0 005.007 1.278C17.83 22.402 22.5 17.733 22.5 11.929S17.693 1.5 11.929 1.5z"/></svg>
 </a>
 <script>

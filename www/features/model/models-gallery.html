@@ -37,6 +37,12 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
     <style>
       html {
@@ -45,8 +51,77 @@
       body {
         background: #f8f8f8;
         color: #1e1e1e;
-        font-family: Arial, Helvetica, sans-serif;
+        font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
       }
+      h1, h2, h3, .font-display {
+        font-family: 'Sora', 'Inter', system-ui, sans-serif;
+        letter-spacing: -0.02em;
+      }
+
+      /* ───── DESIGN SYSTEM (aligné sur l'accueil) ───── */
+      :root {
+        --primary: #FFC107;
+        --primary-600: #E0A800;
+        --primary-700: #B88600;
+        --ink: #1E1E1E;
+        --muted: #6B7280;
+      }
+      .eyebrow {
+        display: inline-flex; align-items: center; gap: 10px;
+        color: var(--primary-700); font-size: .78rem; font-weight: 700;
+        text-transform: uppercase; letter-spacing: .12em;
+      }
+      .eyebrow::before { content: ""; width: 26px; height: 2px; border-radius: 2px; background: var(--primary); }
+      .eyebrow.center { justify-content: center; }
+
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+        border-radius: 9999px; font-weight: 700; font-size: .9rem; line-height: 1;
+        padding: .95rem 2rem; cursor: pointer; text-decoration: none; white-space: nowrap;
+        border: 1px solid transparent;
+        transition: transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+      }
+      .btn-primary { background: var(--primary); color: var(--ink); box-shadow: 0 10px 26px rgba(255,193,7,.42); }
+      .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(255,193,7,.55); }
+      .btn-ghost { background: #fff; color: var(--ink); border-color: #e5e7eb; }
+      .btn-ghost:hover { transform: translateY(-2px); border-color: #d1d5db; box-shadow: 0 12px 28px rgba(0,0,0,.08); }
+      .btn-glass { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.4); }
+      .btn-glass:hover { background: #fff; color: var(--ink); transform: translateY(-2px); }
+      .btn-sm { padding: .62rem 1.2rem; font-size: .82rem; }
+      .btn .fa-arrow-right { transition: transform .2s ease; }
+      .btn:hover .fa-arrow-right { transform: translateX(4px); }
+
+      /* Header */
+      .site-header {
+        background: rgba(255,255,255,.85);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(0,0,0,.06);
+        transition: box-shadow .3s ease, background .3s ease;
+      }
+      .site-header.scrolled { background: rgba(255,255,255,.96); box-shadow: 0 6px 24px rgba(0,0,0,.07); }
+      .brand-name { font-family: 'Sora','Inter',sans-serif; font-weight: 800; font-size: 20px; color: #111; white-space: nowrap; letter-spacing: -.02em; }
+      .brand-name span { color: var(--primary-700); }
+      .nav-link { position: relative; color: #374151; text-decoration: none; padding: 6px 2px; transition: color .2s ease; }
+      .nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px; border-radius: 2px; background: var(--primary); transform: scaleX(0); transition: transform .25s ease; }
+      .nav-link:hover { color: var(--ink); }
+      .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+      .nav-link.active { color: var(--primary-700); }
+      .icon-btn { position: relative; width: 40px; height: 40px; border-radius: 12px; background: #f8fafc; border: 1px solid #e5e7eb; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #374151; transition: background .2s, border-color .2s, color .2s; }
+      .icon-btn:hover { background: #fef3c7; border-color: #fde68a; color: #92400e; }
+      .user-pill { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 999px; padding: 4px 14px 4px 4px; transition: border-color .2s, background .2s; }
+      .user-pill:hover { border-color: #fde68a; background: #fffbeb; }
+      .user-av { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg,#FFD54A,#FFC107); color: #1E1E1E; font-weight: 800; font-size: 13px; display: grid; place-items: center; flex-shrink: 0; }
+      .logout-btn { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: 1px solid #e5e7eb; color: #6b7280; padding: 8px 13px; border-radius: 999px; font-weight: 600; font-size: 12.5px; cursor: pointer; font-family: inherit; transition: .2s; }
+      .logout-btn:hover { background: #fef2f2; border-color: #fecaca; color: #dc2626; }
+      .mobile-link { padding: 12px 24px; font-size: 14.5px; font-weight: 600; color: #374151; text-decoration: none; transition: background .15s, color .15s; }
+      .mobile-link:hover { background: #fffbeb; color: #92400e; }
+
+      /* Reveal on scroll */
+      .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+      .reveal.in { opacity: 1; transform: none; }
+      @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
       .no-scrollbar::-webkit-scrollbar {
         display: none;
       }
@@ -353,290 +428,61 @@
     <script src="/shared/core/auth.js"></script>
   </head>
   <body class="bg-softbg text-darktext">
-    <header
-      id="navbar"
-      class="fixed top-0 left-0 w-full z-50 bg-white shadow-sm"
-      style="height: 64px"
-    >
-      <div
-        class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between gap-4"
-      >
+    <header id="navbar" class="site-header fixed top-0 left-0 w-full z-50" style="height: 64px">
+      <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between gap-4">
         <!-- Logo -->
-        <a
-          href="/index.html"
-          class="flex items-center gap-2 flex-shrink-0"
-          style="text-decoration: none"
-        >
-          <img
-            src="/shared/images/logo.png"
-            alt="Logo Chalet Mobile"
-            class="h-9"
-            onerror="this.style.display = 'none'"
-          />
-          <span
-            style="
-              font-size: 20px;
-              font-weight: 900;
-              color: #111;
-              white-space: nowrap;
-            "
-            >Chalet <span style="color: #d97706">Mobile</span></span
-          >
+        <a href="/index.html" class="flex items-center gap-2 flex-shrink-0 no-underline">
+          <img src="/shared/images/logo.png" alt="Logo Chalet Mobile" class="h-9" onerror="this.style.display='none'" />
+          <span class="brand-name">Chalet <span>Mobile</span></span>
         </a>
+
         <!-- Nav links -->
-        <nav
-          class="hidden md:flex items-center gap-6 text-sm font-semibold flex-1 justify-center"
-        >
-          <a
-            href="/index.html"
-            style="color: #374151; text-decoration: none"
-            onmouseover="this.style.color = '#d97706'"
-            onmouseout="this.style.color = '#374151'"
-            >Accueil</a
-          >
-          <a
-            href="/features/model/models-gallery.html"
-            style="color: #d97706; text-decoration: none; font-weight: 800"
-            >Modèles</a
-          >
-          <a
-            href="/index.html#contactForm"
-            style="color: #374151; text-decoration: none"
-            onmouseover="this.style.color = '#d97706'"
-            onmouseout="this.style.color = '#374151'"
-            >Contact</a
-          >
-          <a
-            href="/features/auth/login.html"
-            id="navLoginLink"
-            style="color: #374151; text-decoration: none"
-            onmouseover="this.style.color = '#d97706'"
-            onmouseout="this.style.color = '#374151'"
-            >Connexion</a
-          >
+        <nav class="hidden md:flex items-center gap-7 text-sm font-semibold flex-1 justify-center">
+          <a href="/index.html" class="nav-link">Accueil</a>
+          <a href="/features/model/models-gallery.html" class="nav-link active">Modèles</a>
+          <a href="/index.html#contactForm" class="nav-link">Contact</a>
+          <a href="/features/auth/login.html" id="navLoginLink" class="nav-link">Connexion</a>
         </nav>
+
         <!-- Right zone -->
-        <div class="hidden md:flex items-center gap-2 flex-shrink-0">
+        <div class="hidden md:flex items-center gap-2.5 flex-shrink-0">
           <!-- Bell -->
-          <div
-            id="notifBell"
-            onclick="toggleNotifPanel()"
-            style="
-              display: none;
-              position: relative;
-              cursor: pointer;
-              width: 36px;
-              height: 36px;
-              border-radius: 10px;
-              background: #f9fafb;
-              border: 1px solid #e5e7eb;
-              align-items: center;
-              justify-content: center;
-            "
-            onmouseover="this.style.background = '#fef3c7'"
-            onmouseout="this.style.background = '#f9fafb'"
-          >
-            <svg
-              style="width: 18px; height: 18px; color: #374151"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
-              />
+          <div id="notifBell" onclick="toggleNotifPanel()" class="icon-btn" style="display:none" aria-label="Notifications">
+            <svg style="width:18px;height:18px" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
             </svg>
-            <span
-              id="notifCount"
-              style="
-                display: none;
-                position: absolute;
-                top: -4px;
-                right: -4px;
-                background: #ef4444;
-                color: #fff;
-                border-radius: 50%;
-                min-width: 16px;
-                height: 16px;
-                font-size: 9px;
-                font-weight: 900;
-                align-items: center;
-                justify-content: center;
-                padding: 0 3px;
-              "
-              >0</span
-            >
+            <span id="notifCount" style="display:none;position:absolute;top:-5px;right:-5px;background:#ef4444;color:#fff;border-radius:50%;min-width:17px;height:17px;font-size:9px;font-weight:900;align-items:center;justify-content:center;padding:0 3px;line-height:17px;text-align:center">0</span>
           </div>
-          <!-- User zone -->
-          <div
-            id="navUserZone"
-            style="display: none; align-items: center; gap: 6px"
-          >
-            <a
-              href="/features/client-tracking/suivi-client.html"
-              style="
-                display: inline-flex;
-                align-items: center;
-                gap: 6px;
-                text-decoration: none;
-                background: #f9fafb;
-                border: 1px solid #e5e7eb;
-                border-radius: 99px;
-                padding: 4px 12px 4px 4px;
-              "
-            >
-              <div
-                id="navUserAv"
-                style="
-                  width: 28px;
-                  height: 28px;
-                  border-radius: 50%;
-                  background: #facc15;
-                  color: #111;
-                  font-weight: 900;
-                  font-size: 12px;
-                  display: grid;
-                  place-items: center;
-                  flex-shrink: 0;
-                "
-              >
-                ?
-              </div>
-              <span
-                id="navUserName"
-                style="
-                  font-size: 13px;
-                  font-weight: 700;
-                  color: #111;
-                  white-space: nowrap;
-                "
-                >—</span
-              >
+
+          <!-- User pill + logout -->
+          <div id="navUserZone" style="display:none;align-items:center;gap:8px">
+            <a href="/features/client-tracking/suivi-client.html" class="user-pill">
+              <span id="navUserAv" class="user-av">?</span>
+              <span id="navUserName" style="font-size:13px;font-weight:700;color:#111;white-space:nowrap">—</span>
             </a>
-            <button
-              onclick="Auth.logout()"
-              style="
-                background: #fee2e2;
-                border: 1px solid #fca5a5;
-                color: #dc2626;
-                padding: 4px 12px;
-                border-radius: 99px;
-                font-weight: 700;
-                font-size: 12px;
-                cursor: pointer;
-                font-family: inherit;
-                white-space: nowrap;
-              "
-            >
-              Déconnexion
+            <button onclick="Auth.logout()" class="logout-btn" title="Se déconnecter">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i>
             </button>
           </div>
+
           <!-- CTA -->
-          <a
-            href="/features/quote/simulate-quote.html"
-            style="
-              background: #facc15;
-              color: #111;
-              padding: 8px 16px;
-              border-radius: 99px;
-              font-weight: 700;
-              font-size: 13px;
-              text-decoration: none;
-              white-space: nowrap;
-            "
-            >Demander un devis</a
-          >
+          <a href="/features/quote/simulate-quote.html" class="btn btn-primary btn-sm">Demander un devis</a>
         </div>
-        <button
-          id="menuBtn"
-          class="md:hidden text-xl"
-          style="background: none; border: none; cursor: pointer; padding: 6px"
-        >
-          <i class="fa-solid fa-bars"></i>
-        </button>
+
+        <button id="menuBtn" class="md:hidden icon-btn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
       </div>
+
       <!-- Mobile menu -->
-      <div
-        id="mobileMenu"
-        class="hidden md:hidden bg-white border-t"
-        style="border-color: #f0f0f0"
-      >
-        <nav style="display: flex; flex-direction: column; padding: 8px 0">
-          <a
-            href="/index.html"
-            style="
-              padding: 11px 24px;
-              font-size: 14px;
-              font-weight: 600;
-              color: #374151;
-              text-decoration: none;
-            "
-            >Accueil</a
-          >
-          <a
-            href="/features/model/models-gallery.html"
-            style="
-              padding: 11px 24px;
-              font-size: 14px;
-              font-weight: 700;
-              color: #d97706;
-              text-decoration: none;
-            "
-            >Modèles</a
-          >
-          <a
-            href="/index.html#contactForm"
-            style="
-              padding: 11px 24px;
-              font-size: 14px;
-              font-weight: 600;
-              color: #374151;
-              text-decoration: none;
-            "
-            >Contact</a
-          >
-          <a
-            href="/features/client-tracking/suivi-client.html"
-            style="
-              padding: 11px 24px;
-              font-size: 14px;
-              font-weight: 600;
-              color: #d97706;
-              text-decoration: none;
-            "
-            >📦 Mes devis</a
-          >
-          <a
-            href="/features/auth/login.html"
-            id="mobileLoginLink"
-            style="
-              padding: 11px 24px;
-              font-size: 14px;
-              font-weight: 600;
-              color: #374151;
-              text-decoration: none;
-            "
-            >Connexion</a
-          >
-          <div style="padding: 12px 24px">
-            <a
-              href="/features/quote/simulate-quote.html"
-              style="
-                background: #facc15;
-                color: #111;
-                padding: 10px;
-                border-radius: 99px;
-                font-weight: 700;
-                font-size: 13px;
-                text-decoration: none;
-                display: block;
-                text-align: center;
-              "
-              >Demander un devis</a
-            >
+      <div id="mobileMenu" class="hidden md:hidden bg-white border-t shadow-sm" style="border-color:#f0f0f0">
+        <nav class="flex flex-col py-2">
+          <a href="/index.html" class="mobile-link">Accueil</a>
+          <a href="/features/model/models-gallery.html" class="mobile-link" style="color:#B88600">Modèles</a>
+          <a href="/index.html#contactForm" class="mobile-link">Contact</a>
+          <a href="/features/client-tracking/suivi-client.html" class="mobile-link" style="color:#B88600">📦 Mes devis</a>
+          <a href="/features/auth/login.html" id="mobileLoginLink" class="mobile-link">Connexion</a>
+          <a href="#" id="mobileLogoutLink" onclick="Auth.logout();return false;" class="mobile-link" style="display:none;color:#dc2626"><i class="fa-solid fa-arrow-right-from-bracket mr-2"></i>Déconnexion</a>
+          <div class="px-6 py-3">
+            <a href="/features/quote/simulate-quote.html" class="btn btn-primary w-full">Demander un devis</a>
           </div>
         </nav>
       </div>
@@ -647,6 +493,7 @@
         const user = Auth.getUser();
         const navLoginLink = document.getElementById("navLoginLink");
         const mobileLoginLink = document.getElementById("mobileLoginLink");
+        const mobileLogoutLink = document.getElementById("mobileLogoutLink");
         const navUserZone = document.getElementById("navUserZone");
         const notifBell = document.getElementById("notifBell");
         const navUserAv = document.getElementById("navUserAv");
@@ -654,9 +501,8 @@
         if (tok && user) {
           if (navLoginLink) navLoginLink.style.display = "none";
           if (mobileLoginLink) mobileLoginLink.style.display = "none";
-          if (notifBell) {
-            notifBell.style.display = "flex";
-          }
+          if (mobileLogoutLink) mobileLogoutLink.style.display = "block";
+          if (notifBell) notifBell.style.display = "flex";
           if (navUserZone) navUserZone.style.display = "flex";
           const name = user.full_name || user.email || "";
           if (navUserAv) navUserAv.textContent = name[0]?.toUpperCase() || "?";
@@ -665,19 +511,19 @@
         // Mobile hamburger
         const menuBtn = document.getElementById("menuBtn");
         const mobileMenu = document.getElementById("mobileMenu");
-        if (menuBtn && mobileMenu)
+        if (menuBtn && mobileMenu) {
           menuBtn.addEventListener("click", () =>
             mobileMenu.classList.toggle("hidden"),
           );
-        // Scroll shadow
-        window.addEventListener("scroll", () => {
-          const nav = document.getElementById("navbar");
-          if (nav)
-            nav.style.boxShadow =
-              window.scrollY > 10
-                ? "0 4px 20px rgba(0,0,0,.1)"
-                : "0 1px 3px rgba(0,0,0,.06)";
-        });
+          mobileMenu.querySelectorAll("a").forEach((l) =>
+            l.addEventListener("click", () => mobileMenu.classList.add("hidden")),
+          );
+        }
+        // Scroll state
+        const nav = document.getElementById("navbar");
+        const onScroll = () => nav && nav.classList.toggle("scrolled", window.scrollY > 20);
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
       })();
 
       function toggleNotifPanel() {}
@@ -696,7 +542,7 @@
       <div
         class="relative max-w-7xl mx-auto px-6 py-16 grid lg:grid-cols-[1.2fr_.8fr] gap-14 items-center min-h-[76vh]"
       >
-        <div class="text-white">
+        <div class="text-white reveal">
           <span
             class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur border border-white/20 text-sm font-semibold"
           >
@@ -714,17 +560,13 @@
             démonstration académique et professionnelle.
           </p>
 
-          <div class="mt-10 flex flex-wrap gap-5">
-            <a
-              href="#modeles"
-              class="bg-primary text-white px-8 py-3 rounded-full text-sm hover:scale-105 transition"
-            >
+          <div class="mt-10 flex flex-wrap gap-4">
+            <a href="#modeles" class="btn btn-primary">
               Explorer les modèles
+              <i class="fa-solid fa-arrow-right"></i>
             </a>
-            <a
-              href="/index.html"
-              class="border border-white/40 text-white px-8 py-3 rounded-full text-sm hover:bg-white hover:text-black transition"
-            >
+            <a href="/index.html" class="btn btn-glass">
+              <i class="fa-solid fa-house"></i>
               Accueil
             </a>
           </div>
@@ -752,7 +594,7 @@
         </div>
 
         <div
-          class="bg-white/92 backdrop-blur-xl rounded-[2rem] shadow-premium p-6 lg:p-8"
+          class="bg-white/95 backdrop-blur-xl rounded-[2rem] shadow-premium p-6 lg:p-8 reveal"
         >
           <div class="flex items-center justify-between mb-5">
             <h2 class="text-2xl font-bold">Sélection rapide</h2>
@@ -766,7 +608,7 @@
             <div class="rounded-2xl border border-gray-200 p-4 bg-gold-fade">
               <div class="flex items-start gap-4">
                 <div
-                  class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center text-white"
+                  class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center text-darktext"
                 >
                   <i class="fa-solid fa-house"></i>
                 </div>
@@ -814,8 +656,9 @@
 
           <a
             href="/features/quote/simulate-quote.html"
-            class="mt-6 block text-center bg-primary text-white py-3 rounded-2xl font-semibold hover:scale-[1.02] transition"
+            class="btn btn-primary w-full mt-6"
           >
+            <i class="fa-solid fa-calculator"></i>
             Générer un devis estimatif
           </a>
         </div>
@@ -824,9 +667,9 @@
 
     <section id="categories" class="py-24 bg-white">
       <div class="max-w-7xl mx-auto px-6">
-        <div class="max-w-3xl mb-14">
+        <div class="max-w-3xl mb-14 reveal">
           <span
-            class="text-primary text-sm font-semibold uppercase tracking-wide"
+            class="eyebrow"
             >Catégories</span
           >
           <h2 class="text-3xl md:text-5xl font-bold mt-4">
@@ -845,7 +688,7 @@
             class="bg-softbg rounded-[2rem] p-7 shadow-soft hover:-translate-y-2 transition"
           >
             <div
-              class="w-14 h-14 rounded-2xl bg-primary text-white flex items-center justify-center text-xl mb-5"
+              class="w-14 h-14 rounded-2xl bg-primary text-darktext flex items-center justify-center text-xl mb-5"
             >
               <i class="fa-solid fa-house-chimney"></i>
             </div>
@@ -858,7 +701,7 @@
             class="bg-softbg rounded-[2rem] p-7 shadow-soft hover:-translate-y-2 transition"
           >
             <div
-              class="w-14 h-14 rounded-2xl bg-primary text-white flex items-center justify-center text-xl mb-5"
+              class="w-14 h-14 rounded-2xl bg-primary text-darktext flex items-center justify-center text-xl mb-5"
             >
               <i class="fa-solid fa-mountain-sun"></i>
             </div>
@@ -872,7 +715,7 @@
             class="bg-softbg rounded-[2rem] p-7 shadow-soft hover:-translate-y-2 transition"
           >
             <div
-              class="w-14 h-14 rounded-2xl bg-primary text-white flex items-center justify-center text-xl mb-5"
+              class="w-14 h-14 rounded-2xl bg-primary text-darktext flex items-center justify-center text-xl mb-5"
             >
               <i class="fa-solid fa-building"></i>
             </div>
@@ -886,7 +729,7 @@
             class="bg-softbg rounded-[2rem] p-7 shadow-soft hover:-translate-y-2 transition"
           >
             <div
-              class="w-14 h-14 rounded-2xl bg-primary text-white flex items-center justify-center text-xl mb-5"
+              class="w-14 h-14 rounded-2xl bg-primary text-darktext flex items-center justify-center text-xl mb-5"
             >
               <i class="fa-solid fa-gem"></i>
             </div>
@@ -901,13 +744,9 @@
 
     <section id="modeles" class="py-24 bg-softbg">
       <div class="max-w-7xl mx-auto px-6">
-        <div class="text-center max-w-3xl mx-auto mb-16">
-          <span
-            class="inline-block px-5 py-2 border rounded-full text-yellow-700 border-yellow-300 mb-6 bg-yellow-50"
-          >
-            Nos modèles
-          </span>
-          <h2 class="text-4xl md:text-5xl font-bold mb-4">
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+          <span class="eyebrow center">Nos modèles</span>
+          <h2 class="text-3xl md:text-5xl font-bold mt-4 mb-4">
             Nos Modèles de Chalets
           </h2>
           <p class="text-muted text-lg">
@@ -922,9 +761,9 @@
 
     <section id="processus" class="py-24 bg-sand">
       <div class="max-w-7xl mx-auto px-6">
-        <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal">
           <span
-            class="text-primary text-sm font-semibold uppercase tracking-wide"
+            class="eyebrow center"
             >Nos points forts</span
           >
           <h2 class="text-3xl md:text-5xl font-bold mt-4">
@@ -934,7 +773,7 @@
         <div class="grid md:grid-cols-3 gap-8">
           <div class="bg-white rounded-[2rem] p-8 shadow-soft">
             <div
-              class="w-14 h-14 rounded-2xl bg-primary text-white flex items-center justify-center text-xl mb-5"
+              class="w-14 h-14 rounded-2xl bg-primary text-darktext flex items-center justify-center text-xl mb-5"
             >
               1
             </div>
@@ -946,7 +785,7 @@
           </div>
           <div class="bg-white rounded-[2rem] p-8 shadow-soft">
             <div
-              class="w-14 h-14 rounded-2xl bg-primary text-white flex items-center justify-center text-xl mb-5"
+              class="w-14 h-14 rounded-2xl bg-primary text-darktext flex items-center justify-center text-xl mb-5"
             >
               2
             </div>
@@ -958,7 +797,7 @@
           </div>
           <div class="bg-white rounded-[2rem] p-8 shadow-soft">
             <div
-              class="w-14 h-14 rounded-2xl bg-primary text-white flex items-center justify-center text-xl mb-5"
+              class="w-14 h-14 rounded-2xl bg-primary text-darktext flex items-center justify-center text-xl mb-5"
             >
               3
             </div>
@@ -973,61 +812,61 @@
     </section>
 
     <section class="py-24 bg-white">
-      <div class="max-w-6xl mx-auto px-6 text-center">
-        <h2 class="text-3xl md:text-5xl font-bold leading-tight">
-          Passez de la découverte au devis en quelques clics
-        </h2>
-        <p class="text-muted mt-6 max-w-2xl mx-auto text-lg">
-          Explorez nos modèles de chalets et passez facilement à une demande de
-          devis grâce à une présentation claire, élégante et professionnelle.
-        </p>
-        <div class="mt-10 flex flex-col sm:flex-row justify-center gap-5">
-          <a
-            href="/features/quote/simulate-quote.html"
-            class="bg-primary text-white px-10 py-4 rounded-full text-sm font-semibold hover:scale-105 transition"
-            >Demander un devis</a
-          >
-          <a
-            href="/index.html"
-            class="bg-white border border-gray-300 px-10 py-4 rounded-full text-sm font-semibold hover:bg-gray-50 transition"
-            >Accueil</a
-          >
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="relative overflow-hidden rounded-[2.5rem] bg-darktext text-white px-6 py-16 sm:px-12 sm:py-20 text-center reveal">
+          <div class="pointer-events-none absolute -top-20 -left-20 w-72 h-72 rounded-full bg-primary/25 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-24 -right-16 w-80 h-80 rounded-full bg-primary/15 blur-3xl"></div>
+          <div class="relative">
+            <h2 class="text-3xl md:text-5xl font-bold leading-tight">
+              Passez de la découverte au devis <br class="hidden md:block" />
+              en quelques clics
+            </h2>
+            <p class="text-gray-300 mt-6 max-w-2xl mx-auto text-lg">
+              Explorez nos modèles de chalets et passez facilement à une demande de
+              devis grâce à une présentation claire, élégante et professionnelle.
+            </p>
+            <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4">
+              <a href="/features/quote/simulate-quote.html" class="btn btn-primary">
+                Demander un devis
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+              <a href="/index.html" class="btn btn-glass">
+                <i class="fa-solid fa-house"></i>
+                Accueil
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <footer class="bg-white border-t border-gray-200">
-      <div class="max-w-7xl mx-auto px-6 py-20">
-        <div class="grid md:grid-cols-4 gap-12">
-          <div>
-            <h3 class="text-2xl font-bold text-black">
+    <footer class="bg-darktext text-gray-300">
+      <div class="max-w-7xl mx-auto px-6 py-16">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+          <div class="lg:pr-6">
+            <h3 class="text-2xl font-bold text-white">
               Chalet <span class="text-primary">Mobile</span>
             </h3>
-            <p class="text-muted mt-4 text-sm leading-relaxed">
+            <p class="mt-4 text-sm leading-relaxed text-gray-400">
               Chalet Mobile propose des solutions de chalets modernes, élégantes
               et fonctionnelles pour l’habitation, les vacances et l’entreprise.
             </p>
+            <a href="/features/quote/simulate-quote.html" class="btn btn-primary btn-sm mt-6">
+              Demander un devis <i class="fa-solid fa-arrow-right"></i>
+            </a>
           </div>
           <div>
-            <h4 class="font-semibold mb-4">Explorer</h4>
-            <ul class="space-y-3 text-sm text-muted">
-              <li>
-                <a href="/index.html" class="hover:text-primary">Accueil</a>
-              </li>
-              <li><a href="#modeles" class="hover:text-primary">Modèles</a></li>
-              <li>
-                <a href="#categories" class="hover:text-primary">Catégories</a>
-              </li>
-              <li>
-                <a href="#processus" class="hover:text-primary"
-                  >Pourquoi nous</a
-                >
-              </li>
+            <h4 class="font-semibold mb-4 text-white">Explorer</h4>
+            <ul class="space-y-3 text-sm text-gray-400">
+              <li><a href="/index.html" class="hover:text-primary transition">Accueil</a></li>
+              <li><a href="#modeles" class="hover:text-primary transition">Modèles</a></li>
+              <li><a href="#categories" class="hover:text-primary transition">Catégories</a></li>
+              <li><a href="#processus" class="hover:text-primary transition">Pourquoi nous</a></li>
             </ul>
           </div>
           <div>
-            <h4 class="font-semibold mb-4">Services</h4>
-            <ul class="space-y-3 text-sm text-muted">
+            <h4 class="font-semibold mb-4 text-white">Services</h4>
+            <ul class="space-y-3 text-sm text-gray-400">
               <li>Achat de chalet</li>
               <li>Location de chalet</li>
               <li>Conseil en investissement</li>
@@ -1035,36 +874,21 @@
             </ul>
           </div>
           <div>
-            <h4 class="font-semibold mb-4">Contact</h4>
-            <ul class="space-y-3 text-sm text-muted">
-              <li>
-                <i class="fa-solid fa-phone mr-2"></i> +213 XX XX XX XX XX
-              </li>
-              <li>
-                <i class="fa-solid fa-envelope mr-2"></i>
-                contact@chaletmobile.dz
-              </li>
-              <li><i class="fa-solid fa-location-dot mr-2"></i> Algérie</li>
+            <h4 class="font-semibold mb-4 text-white">Contact</h4>
+            <ul class="space-y-3 text-sm text-gray-400">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-primary"></i> +213 XX XX XX XX XX</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-envelope text-primary"></i> contact@chaletmobile.dz</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-primary"></i> Algérie</li>
             </ul>
           </div>
         </div>
-        <div
-          class="mt-12 pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted"
-        >
+        <div class="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
           <p>© 2026 Chalet Mobile. Tous droits réservés.</p>
-          <div class="flex gap-4 text-lg">
-            <a href="#" class="hover:text-primary"
-              ><i class="fa-brands fa-facebook"></i
-            ></a>
-            <a href="#" class="hover:text-primary"
-              ><i class="fa-brands fa-instagram"></i
-            ></a>
-            <a href="#" class="hover:text-primary"
-              ><i class="fa-brands fa-twitter"></i
-            ></a>
-            <a href="#" class="hover:text-primary"
-              ><i class="fa-brands fa-linkedin"></i
-            ></a>
+          <div class="flex gap-3">
+            <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-darktext transition"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-darktext transition"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-darktext transition"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-darktext transition"><i class="fa-brands fa-linkedin-in"></i></a>
           </div>
         </div>
       </div>
@@ -1446,49 +1270,6 @@
       });
     </script>
 
-    <script>
-      // Smart nav — affiche nom + déconnexion si connecté
-      (function () {
-        const tok = Auth.getToken();
-        var user = null;
-        try {
-          user = JSON.parse(
-            localStorage.getItem("cm_user") ||
-              sessionStorage.getItem("cm_user"),
-          );
-        } catch (e) {}
-        if (!tok || !user) return;
-        document.addEventListener("DOMContentLoaded", function () {
-          // Hide login links, show user badge + logout
-          var loginLinks = document.querySelectorAll(
-            'a[href="/features/auth/login.html"]',
-          );
-          loginLinks.forEach(function (link) {
-            link.style.display = "none";
-            var wrap = document.createElement("div");
-            wrap.style.cssText = "display:flex;align-items:center;gap:8px";
-            var dest =
-              user.role === "admin"
-                ? "/features/admin/ADMIN-dashboard.html"
-                : user.role === "agent"
-                  ? "/features/agent/AGENT.html"
-                  : "/index.html";
-            wrap.innerHTML =
-              '<a href="' +
-              dest +
-              '" style="display:flex;align-items:center;gap:6px;text-decoration:none;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:5px 10px">' +
-              '<div style="width:28px;height:28px;border-radius:50%;background:#facc15;color:#111;font-weight:900;font-size:12px;display:grid;place-items:center">' +
-              (user.full_name || "?")[0].toUpperCase() +
-              "</div>" +
-              '<span style="font-size:13px;font-weight:700;color:#111">' +
-              (user.full_name || "").split(" ")[0] +
-              "</span></a>" +
-              '<button onclick="doLogout()" style="background:#fee2e2;border:1px solid #fca5a5;color:#dc2626;padding:5px 10px;border-radius:8px;font-weight:700;font-size:11px;cursor:pointer;font-family:inherit">Déco.</button>';
-            link.parentNode.insertBefore(wrap, link.nextSibling);
-          });
-        });
-      })();
-    </script>
     <script src="/features/chatbot/chatbot.js"></script>
   <script>
 /* Modèles rendus depuis la base (source de vérité) — /api/models */
@@ -1504,7 +1285,7 @@
       +'<p class="text-muted my-4">'+esc(m.description)+'</p><div class="mb-5">'+tags+'</div>'
       +'<div class="flex items-end justify-between gap-4"><div><p class="text-sm text-muted">À partir de</p>'
       +'<p class="text-3xl font-bold">'+esc(m.base_price)+' M DA</p></div>'
-      +'<a href="/features/model/model.html?id='+encodeURIComponent(m.slug)+'" class="bg-primary text-white px-5 py-3 rounded-2xl font-semibold hover:scale-105 transition">Détails</a></div></div></div>';
+      +'<a href="/features/model/model.html?id='+encodeURIComponent(m.slug)+'" class="bg-primary text-darktext px-5 py-3 rounded-2xl font-bold hover:scale-105 transition inline-flex items-center gap-2">Détails <i class="fa-solid fa-arrow-right"></i></a></div></div></div>';
   }
   async function load(){
     var grid=document.getElementById('modelsGrid'); if(!grid) return;
@@ -1514,6 +1295,23 @@
     }catch(e){ grid.innerHTML='<p class="text-red-600 text-center" style="grid-column:1/-1">Erreur de chargement des modèles.</p>'; }
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',load); else load();
+})();
+</script>
+<!-- Reveal-on-scroll (isolated & fail-safe: content can never stay hidden) -->
+<script>
+(function(){
+  function initReveal(){
+    var els = document.querySelectorAll('.reveal');
+    if(!els.length) return;
+    function showAll(){ els.forEach(function(el){ el.classList.add('in'); }); }
+    if(!('IntersectionObserver' in window)){ showAll(); return; }
+    var io = new IntersectionObserver(function(entries, obs){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function(el){ io.observe(el); });
+    setTimeout(showAll, 1500); // safety net
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', initReveal); else initReveal();
 })();
 </script>
 </body>

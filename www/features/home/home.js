@@ -8,16 +8,16 @@ if (menuBtn && mobileMenu) {
   menuBtn.addEventListener("click", () => {
     mobileMenu.classList.toggle("hidden");
   });
+  // Close the mobile menu after tapping any link inside it
+  mobileMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+  });
 }
 
 if (navbar) {
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 20) {
-      navbar.classList.add("bg-white/80", "backdrop-blur", "shadow-sm");
-    } else {
-      navbar.classList.remove("bg-white/80", "backdrop-blur", "shadow-sm");
-    }
-  });
+  const onScroll = () => navbar.classList.toggle("scrolled", window.scrollY > 20);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 }
 
 /* Hero Background Slider */
@@ -91,8 +91,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!scroller || !prevBtn || !nextBtn) return;
 
   function getScrollAmount() {
-    const card = scroller.querySelector(".property-card");
-    const gap = 32; // gap-8
+    const card = scroller.querySelector(".feature-card");
+    const gap = 24; // gap-6
     return card ? card.offsetWidth + gap : 0;
   }
 
@@ -114,6 +114,28 @@ document.addEventListener("DOMContentLoaded", () => {
       behavior: "smooth",
     });
   });
+});
+
+/* Generic reveal-on-scroll for .reveal elements */
+document.addEventListener("DOMContentLoaded", () => {
+  const items = document.querySelectorAll(".reveal");
+  if (!items.length) return;
+  if (!("IntersectionObserver" in window)) {
+    items.forEach((el) => el.classList.add("in")); // fallback: show all
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15, rootMargin: "0px 0px -40px 0px" },
+  );
+  items.forEach((el) => io.observe(el));
 });
 
 /* Brand Story Scroll Animation */
