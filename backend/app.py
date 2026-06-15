@@ -3,7 +3,7 @@ from flask import Flask, send_from_directory, jsonify, request
 from config import Config
 from extensions import db, jwt
 from flask_cors import CORS
-from routes import auth_bp, quote_bp, contact_bp, internal_bp
+from routes import auth_bp, quote_bp, contact_bp, internal_bp, catalog_bp, chat_bp
 from models.user import User
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -11,11 +11,22 @@ WWW_DIR  = os.path.join(BASE_DIR, '..', 'www')
 
 
 def _init_db_safe(app):
-    """Init DB — SQLite si MySQL indisponible."""
+    """Init migration-safe : la base MySQL existe déjà (importée depuis le dump).
+    On ne crée/supprime JAMAIS de tables — on vérifie la connexion puis on seed
+    les comptes par défaut s'ils manquent (idempotent)."""
     with app.app_context():
         try:
-            db.create_all()
+            from sqlalchemy import text
+            db.session.execute(text("SELECT 1"))   # sanity check (pas de create_all global)
+            # Créer UNIQUEMENT les nouvelles tables catalogue si absentes
+            # (checkfirst=True → ne touche jamais les tables existantes).
+            from models.catalog_model import CatalogModel
+            from models.catalog_option import CatalogOption
+            from models.testimonial import Testimonial
+            for _m in (CatalogModel, CatalogOption, Testimonial):
+                _m.__table__.create(bind=db.engine, checkfirst=True)
             _seed_admin(app)
+            _seed_catalog(app)
             print(f"[DB] OK ({getattr(Config,'DB_ENGINE','?')})")
         except Exception as e:
             print(f"[DB] Erreur: {e}")
@@ -42,6 +53,35 @@ def _seed_admin(app):
         print(f"[Seed] {e}")
 
 
+def _seed_catalog(app):
+    """Insère le catalogue initial (modèles, options, avis) depuis catalog_seed.json
+    UNIQUEMENT si les tables sont vides. Idempotent — la base reste la source de vérité."""
+    import json
+    from models.catalog_model import CatalogModel
+    from models.catalog_option import CatalogOption
+    from models.testimonial import Testimonial
+    seed_path = os.path.join(BASE_DIR, "catalog_seed.json")
+    if not os.path.exists(seed_path):
+        return
+    try:
+        with app.app_context():
+            data = json.load(open(seed_path, encoding="utf-8"))
+            if CatalogModel.query.count() == 0:
+                for m in data.get("models", []):
+                    db.session.add(CatalogModel(**m))
+            if CatalogOption.query.count() == 0:
+                for o in data.get("options", []):
+                    db.session.add(CatalogOption(**o))
+            if Testimonial.query.count() == 0:
+                for t in data.get("testimonials", []):
+                    db.session.add(Testimonial(**t))
+            db.session.commit()
+    except Exception as e:
+        try: db.session.rollback()
+        except: pass
+        print(f"[SeedCatalog] {e}")
+
+
 def create_app():
     app = Flask(__name__, static_folder=None)
     app.config.from_object(Config)
@@ -57,6 +97,8 @@ def create_app():
     app.register_blueprint(quote_bp)
     app.register_blueprint(contact_bp)
     app.register_blueprint(internal_bp)
+    app.register_blueprint(catalog_bp)
+    app.register_blueprint(chat_bp)
 
     @app.after_request
     def cors_fix(resp):
@@ -96,29 +138,27 @@ def create_app():
 
     @app.route("/init-db")
     def init_db():
+        # Migration-safe : ne crée plus les tables (importées). Seed idempotent.
         try:
-            db.create_all()
             _seed_admin(app)
-            engine = getattr(Config, 'DB_ENGINE', 'sqlite')
+            engine = getattr(Config, 'DB_ENGINE', 'mysql')
             return jsonify({
                 "success": True,
-                "message": f"✅ Base initialisée ({engine})",
-                "db_engine": engine,
-                "logins": {
-                    "admin": {"email": "admin@chaletmobile.dz", "password": "Admin123!"},
-                    "agent": {"email": "agent@chaletmobile.dz", "password": "Agent123!"}
-                }
+                "message": f"✅ Comptes par défaut vérifiés ({engine}). Tables gérées via le dump SQL.",
+                "db_engine": engine
             }), 200
         except Exception as e:
             return jsonify({"success": False, "message": str(e)}), 500
 
     @app.route("/reset-db")
     def reset_db():
-        try:
-            db.drop_all(); db.create_all(); _seed_admin(app)
-            return jsonify({"success": True, "message": "✅ Base réinitialisée."}), 200
-        except Exception as e:
-            return jsonify({"success": False, "message": str(e)}), 500
+        # DÉSACTIVÉ : la base MySQL est la source de vérité. On ne drop/recrée plus
+        # les tables (cela détruirait les données réelles). Voir AUDIT_REPORT.md C1.
+        return jsonify({
+            "success": False,
+            "message": "Réinitialisation désactivée : MySQL est la source de vérité. "
+                       "Restaurez via le dump SQL si nécessaire."
+        }), 403
 
     @app.errorhandler(404)
     def not_found(_): return jsonify({"success": False, "message": "Route introuvable."}), 404

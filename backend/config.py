@@ -11,32 +11,31 @@ class Config:
 
     DB_USER     = os.getenv("DB_USER",     "root")
     DB_PASSWORD = os.getenv("DB_PASSWORD", "")
-    DB_HOST     = os.getenv("DB_HOST",     "localhost")
+    DB_HOST     = os.getenv("DB_HOST",     "127.0.0.1")
     DB_PORT     = int(os.getenv("DB_PORT", "3306"))
     DB_NAME     = os.getenv("DB_NAME",     "chalet_mobile_db")
 
-    # Tester MySQL — basculer sur SQLite si indisponible
-    _mysql_ok = False
+    # ── MySQL / MariaDB est la source de vérité ──
+    # Plus de bascule SQLite. Si MySQL est injoignable on échoue immédiatement
+    # (fail-fast) pour éviter de travailler sur une base fantôme.
+    DB_ENGINE = "mysql"
+    SQLALCHEMY_DATABASE_URI = (
+        f"mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}?charset=utf8mb4"
+    )
+
+    # Vérification de connectivité au démarrage (fail-fast, pas de fallback).
     try:
         import pymysql
         _c = pymysql.connect(
             host=DB_HOST, user=DB_USER, password=DB_PASSWORD,
-            port=DB_PORT, connect_timeout=2
+            port=DB_PORT, database=DB_NAME, connect_timeout=4
         )
         _c.close()
-        _mysql_ok = True
-    except Exception:
-        pass
-
-    if _mysql_ok:
-        SQLALCHEMY_DATABASE_URI = (
-            f"mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
+    except Exception as _e:
+        raise RuntimeError(
+            f"[DB] MySQL injoignable sur {DB_HOST}:{DB_PORT}/{DB_NAME}. "
+            f"Démarrez MySQL dans XAMPP et vérifiez backend/.env. Détail: {_e}"
         )
-        DB_ENGINE = "mysql"
-    else:
-        _db_path = os.path.join(BASE_DIR, "chalet_mobile.db")
-        SQLALCHEMY_DATABASE_URI = f"sqlite:///{_db_path}"
-        DB_ENGINE = "sqlite"
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     JSON_AS_ASCII = False

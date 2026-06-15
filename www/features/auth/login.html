@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Connexion — Chalet Mobile</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#facc15;--gold2:#d4a017;--bg:#111827;
+  --card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);
+  --text:#fff;--sub:rgba(255,255,255,.55);--r:16px;
+}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:44px 16px 64px}
+body::before{
+  content:'';position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 10%,rgba(250,204,21,.12),transparent),
+    radial-gradient(ellipse 50% 60% at 80% 90%,rgba(250,204,21,.08),transparent);
+  pointer-events:none;z-index:0;
+}
+.back{position:fixed;top:22px;left:22px;color:var(--gold);font-size:14px;font-weight:700;text-decoration:none;display:flex;align-items:center;gap:6px;z-index:10;transition:.2s}
+.back:hover{color:#fff;transform:translateX(-3px)}
+/* LOGO */
+.brand{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;margin-bottom:28px}
+.logo-ring{width:96px;height:96px;border-radius:50%;border:3px solid var(--gold);background:rgba(255,255,255,.06);display:grid;place-items:center;margin-bottom:14px;overflow:hidden}
+.logo-ring img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.logo-ring span{font-size:40px}
+.brand-name{font-size:30px;font-weight:800;letter-spacing:-.5px}
+.brand-name b{color:var(--gold);font-weight:900}
+.brand-tag{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-top:5px}
+/* CARD */
+.card{position:relative;z-index:1;width:100%;max-width:480px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;backdrop-filter:blur(20px)}
+/* TABS */
+.tabs{display:grid;grid-template-columns:1fr 1fr}
+.tab{padding:18px;text-align:center;font-size:15px;font-weight:800;color:var(--sub);background:none;border:none;border-bottom:3px solid transparent;cursor:pointer;font-family:inherit;transition:.15s}
+.tab.on{color:var(--gold);border-bottom-color:var(--gold)}
+/* PANES */
+.pane{display:none;padding:28px 30px 34px}
+.pane.on{display:block}
+.ph{font-size:22px;font-weight:800;margin-bottom:4px}
+.ps{font-size:14px;color:var(--sub);margin-bottom:22px}
+/* ALERTS */
+.al{display:none;padding:13px 15px;border-radius:12px;font-size:13.5px;font-weight:700;margin-bottom:16px;line-height:1.5}
+.al.on{display:block}
+.al.err{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);color:#fca5a5}
+.al.ok{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);color:#86efac}
+.al.info{background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.25);color:#fde68a}
+/* FIELDS */
+.fld{margin-bottom:16px}
+.fld label{display:block;font-size:14px;font-weight:700;color:rgba(255,255,255,.8);margin-bottom:8px}
+.fld input,.fld select{width:100%;padding:14px 18px;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:14px;font-family:inherit;font-size:15px;color:#fff;outline:none;transition:.15s}
+.fld input::placeholder{color:rgba(255,255,255,.3)}
+.fld input:focus,.fld select:focus{border-color:var(--gold);background:rgba(250,204,21,.06)}
+.fld select option{background:#1f2937;color:#fff}
+.pw{position:relative}
+.pw input{padding-right:90px}
+.pw-btn{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:800;color:var(--gold);background:none;border:none;cursor:pointer;font-family:inherit}
+/* ROW */
+.row-m{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.ck{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--sub);cursor:pointer}
+.ck input{accent-color:var(--gold);width:16px;height:16px}
+.lnk{font-size:13.5px;font-weight:800;color:var(--gold);background:none;border:none;cursor:pointer;font-family:inherit}
+/* TYPE CARDS */
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.tc{padding:15px 10px;text-align:center;border:1.5px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);cursor:pointer;transition:.14s}
+.tc.on{border-color:var(--gold);background:rgba(250,204,21,.09)}
+.tc-ico{font-size:22px;margin-bottom:6px}
+.tc-nm{font-size:14px;font-weight:800}
+.tc-ht{font-size:11.5px;color:var(--sub);margin-top:3px}
+/* BTN */
+.btn{width:100%;padding:15px;background:var(--gold);color:#111;border:none;border-radius:14px;font-family:inherit;font-size:16px;font-weight:900;cursor:pointer;letter-spacing:.2px;transition:.15s}
+.btn:hover{background:var(--gold2)}
+.btn:active{transform:scale(.99)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.foot{margin-top:16px;text-align:center;font-size:13.5px;color:var(--sub)}
+.foot button{background:none;border:none;font-family:inherit;font-size:13.5px;font-weight:800;color:var(--gold);cursor:pointer}
+/* FORGOT CARD */
+#fp-card{display:none;margin-top:0}
+.fp-head{padding:18px 28px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.fp-ttl{font-size:18px;font-weight:800}
+.fp-x{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.08);border:none;color:var(--sub);font-size:20px;cursor:pointer;display:grid;place-items:center;font-family:inherit}
+.dots{display:flex;gap:8px;margin-bottom:20px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line);transition:.2s}
+.dot.on{background:var(--gold)}
+.sp{display:none}.sp.on{display:block}
+.code-row{display:flex;gap:10px;justify-content:center;margin-bottom:14px}
+.cbox{width:56px;height:64px;background:rgba(255,255,255,.07);border:1.5px solid var(--line);border-radius:14px;font-family:inherit;font-size:28px;font-weight:900;color:#fff;text-align:center;outline:none;transition:.15s}
+.cbox:focus{border-color:var(--gold)}
+.ep{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:14px;font-size:13.5px;color:var(--sub);line-height:1.6}
+.ep b{color:#fff}
+.resend{text-align:center;font-size:13px;color:var(--sub);margin-bottom:14px}
+.resend button{background:none;border:none;color:var(--gold);font-weight:800;cursor:pointer;font-family:inherit;font-size:13px}
+</style>
+<script src="/shared/core/config.js"></script>
+<script src="/shared/core/auth.js"></script>
+<script src="/shared/core/api.js"></script>
+<script src="/shared/core/state.js"></script>
+<script src="/features/auth/authService.js"></script>
+</head>
+<body>
+
+<a href="/index.html" class="back"><i class="fa-solid fa-arrow-left"></i> Retour au site</a>
+
+<!-- LOGO -->
+<div class="brand">
+  <div class="logo-ring">
+    <img src="/shared/images/logo.png" alt="Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"/>
+    <span style="display:none">🏡</span>
+  </div>
+  <div class="brand-name">Chalet <b>Mobile</b></div>
+  <div class="brand-tag">Espace de connexion</div>
+</div>
+
+<!-- ══ MAIN CARD ══ -->
+<div class="card" id="mc">
+  <div class="tabs">
+    <button class="tab on" id="t-l" onclick="goTab('l')">Connexion</button>
+    <button class="tab"    id="t-r" onclick="goTab('r')">Inscription</button>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="pane on" id="p-l">
+    <div class="ph">Bienvenue 👋</div>
+    <div class="ps">Connectez-vous pour continuer.</div>
+    <div class="al" id="al-l"></div>
+    <div class="fld">
+      <label><i class="fa-solid fa-envelope" style="color:var(--gold);margin-right:6px"></i>Adresse Email</label>
+      <input type="email" id="l-em" placeholder="votre@email.com" autocomplete="email"/>
+    </div>
+    <div class="fld">
+      <label><i class="fa-solid fa-lock" style="color:var(--gold);margin-right:6px"></i>Mot de passe</label>
+      <div class="pw">
+        <input type="password" id="l-pw" placeholder="Saisir votre mot de passe" autocomplete="current-password"/>
+        <button class="pw-btn" onclick="eye('l-pw',this)">Afficher</button>
+      </div>
+    </div>
+    <div class="row-m">
+      <label class="ck"><input type="checkbox" id="rem"/> Se souvenir de moi</label>
+      <button class="lnk" onclick="openFP()">Mot de passe oublié ?</button>
+    </div>
+    <button class="btn" id="b-l" onclick="doLogin()"><i class="fa-solid fa-right-to-bracket mr-2"></i> Se connecter</button>
+    <div class="foot">Pas encore de compte ? <button onclick="goTab('r')">Créer un compte</button></div>
+  </div>
+
+  <!-- REGISTER -->
+  <div class="pane" id="p-r">
+    <div class="ph">Créer un compte</div>
+    <div class="ps">Rejoignez la plateforme Chalet Mobile.</div>
+    <div class="al" id="al-r"></div>
+    <div class="fld">
+      <label>Nom complet</label>
+      <input type="text" id="r-nm" placeholder="Prénom Nom"/>
+    </div>
+    <div class="fld">
+      <label>Adresse Email</label>
+      <input type="email" id="r-em" placeholder="votre@email.com"/>
+    </div>
+    <div class="fld">
+      <label>Téléphone</label>
+      <input type="tel" id="r-ph" placeholder="05XX XX XX XX"/>
+    </div>
+    <div class="fld">
+      <label>Mot de passe <span style="color:var(--sub);font-weight:400">(6 car. min.)</span></label>
+      <div class="pw">
+        <input type="password" id="r-pw" placeholder="Choisir un mot de passe"/>
+        <button class="pw-btn" onclick="eye('r-pw',this)">Afficher</button>
+      </div>
+    </div>
+    <div class="fld">
+      <label>Type de compte</label>
+      <div class="tgrid">
+        <div class="tc on" id="tc-c" onclick="setT('client')">
+          <div class="tc-ico">👤</div>
+          <div class="tc-nm">Client</div>
+          <div class="tc-ht">Simuler et demander un devis</div>
+        </div>
+        <div class="tc" id="tc-a" onclick="setT('agent')">
+          <div class="tc-ico">🏢</div>
+          <div class="tc-nm">Agent</div>
+          <div class="tc-ht">Gérer les demandes clients</div>
+        </div>
+      </div>
+    </div>
+    <button class="btn" id="b-r" onclick="doRegister()">Créer mon compte</button>
+    <div class="foot">Déjà inscrit ? <button onclick="goTab('l')">Se connecter</button></div>
+  </div>
+</div>
+
+<!-- ══ FORGOT PASSWORD CARD ══ -->
+<div class="card" id="fp-card">
+  <div class="fp-head">
+    <div class="fp-ttl">Mot de passe oublié ?</div>
+    <button class="fp-x" onclick="closeFP()">×</button>
+  </div>
+  <div class="pane on" style="padding-top:26px">
+    <div class="dots">
+      <div class="dot on" id="sd1"></div>
+      <div class="dot" id="sd2"></div>
+      <div class="dot" id="sd3"></div>
+    </div>
+    <div class="al" id="al-fp"></div>
+
+    <!-- Étape 1 -->
+    <div class="sp on" id="fp1">
+      <div class="ph" style="font-size:18px">Trouvez votre compte</div>
+      <div class="ps">Entrez votre email pour recevoir un code de vérification.</div>
+      <div class="fld"><label>Adresse Email</label><input type="email" id="fp-em" placeholder="votre@email.com"/></div>
+      <button class="btn" id="b-fp1" onclick="step1()">Envoyer le code</button>
+      <div class="foot" style="margin-top:14px"><button onclick="closeFP()">← Retour à la connexion</button></div>
+    </div>
+
+    <!-- Étape 2 -->
+    <div class="sp" id="fp2">
+      <div class="ph" style="font-size:18px">Vérifiez votre email</div>
+      <div class="ps">Entrez le code à 4 chiffres envoyé à votre adresse.</div>
+      <div class="ep">Code envoyé à : <b id="fp-to">—</b><br/><span style="font-size:12px">Pensez à vérifier vos spams.</span></div>
+      <div class="code-row">
+        <input class="cbox" type="text" id="c1" maxlength="1" oninput="nc(this,'c2')"/>
+        <input class="cbox" type="text" id="c2" maxlength="1" oninput="nc(this,'c3')"/>
+        <input class="cbox" type="text" id="c3" maxlength="1" oninput="nc(this,'c4')"/>
+        <input class="cbox" type="text" id="c4" maxlength="1" oninput="nc(this,null)"/>
+      </div>
+      <div class="resend">Pas reçu ? <button onclick="resend()">Renvoyer le code</button></div>
+      <button class="btn" onclick="step2()">Vérifier le code</button>
+    </div>
+
+    <!-- Étape 3 -->
+    <div class="sp" id="fp3">
+      <div class="ph" style="font-size:18px">Nouveau mot de passe</div>
+      <div class="ps">Identité confirmée. Définissez votre nouveau mot de passe.</div>
+      <div class="fld"><label>Nouveau mot de passe</label>
+        <div class="pw"><input type="password" id="fp-pw1" placeholder="Nouveau mot de passe"/><button class="pw-btn" onclick="eye('fp-pw1',this)">Afficher</button></div>
+      </div>
+      <div class="fld"><label>Confirmer</label>
+        <div class="pw"><input type="password" id="fp-pw2" placeholder="Confirmer le mot de passe"/><button class="pw-btn" onclick="eye('fp-pw2',this)">Afficher</button></div>
+      </div>
+      <button class="btn" id="b-fp3" onclick="step3()">Enregistrer le mot de passe</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// API base now comes from CONFIG (relative /api) via the shared api.js layer.
+let acType='client',fpEmail='',fpCode='';
+
+function goTab(t){
+  ['l','r'].forEach(id=>{document.getElementById('t-'+id).classList.remove('on');document.getElementById('p-'+id).classList.remove('on');});
+  document.getElementById('t-'+t).classList.add('on');
+  document.getElementById('p-'+t).classList.add('on');
+}
+function eye(id,btn){const el=document.getElementById(id);el.type=el.type==='password'?'text':'password';btn.textContent=el.type==='password'?'Afficher':'Masquer';}
+function setT(t){acType=t;document.getElementById('tc-c').classList.toggle('on',t==='client');document.getElementById('tc-a').classList.toggle('on',t==='agent');}
+function al(id,msg,type){const e=document.getElementById(id);e.textContent=msg;e.className='al on '+type;}
+function clr(id){document.getElementById(id).className='al';}
+function save(token,user){const remember=document.getElementById('rem')?.checked||true;Auth.saveSession(token,user,remember);}
+function go(role){Auth.redirectAfterLogin(role);}
+// Single communication point — delegates to the shared api.js layer (relative /api).
+// On HTTP error or {success:false} this throws, which each caller catches and
+// handles with its existing localStorage fallback.
+async function post(path,body){
+  return api.post(path, body);
+}
+
+async function doLogin(){
+  clr('al-l');
+  const email=document.getElementById('l-em').value.trim();
+  const pw=document.getElementById('l-pw').value;
+  if(!email||!pw){al('al-l','Remplissez tous les champs.','err');return;}
+  const btn=document.getElementById('b-l');btn.disabled=true;btn.textContent='Connexion…';
+
+  // Authentification via le backend (la base est la source de vérité).
+  // Plus de comptes hardcodés : ils délivraient un faux token qui faisait
+  // échouer les appels API authentifiés (messagerie, etc.).
+
+  // ── Essayer l'API Flask ──────────────────────────────────────
+  try{
+    const d = await post('/api/auth/login', {email, password:pw});
+    if(!d.success) throw new Error(d.message||'Identifiants incorrects');
+    save(d.access_token, d.user);
+    go(d.user.role);
+    return;
+  }catch(apiErr){
+    // API indisponible ou identifiants incorrects via API
+    // → essayer en local
+  }
+
+  // ── Fallback localStorage ────────────────────────────────────
+  const users = JSON.parse(localStorage.getItem('cm_registered_users')||'[]');
+  const u = users.find(u => u.email === email);
+  if(u){
+    let match = false;
+    // Mot de passe stocké en btoa()
+    try{ match = (atob(u.password_hash||'') === pw); }catch(e){}
+    // Ou en clair (anciens comptes)
+    if(!match) match = (u.password_hash === pw);
+    if(match){
+      if((u.role==='pending_agent')||(u.role==='agent'&&u.account_status==='pending')){
+        al('al-l',"⏳ Votre compte agent est en attente de validation par l'administrateur.",'info');
+        btn.disabled=false;btn.textContent='Se connecter';return;
+      }
+      save('local_'+Date.now(), u);
+      go(u.role||'client');
+      return;
+    }
+  }
+
+  // ── Rien ne correspond ───────────────────────────────────────
+  al('al-l','❌ Identifiants incorrects. Vérifiez votre email et mot de passe.','err');
+  btn.disabled=false;btn.textContent='Se connecter';
+}
+
+async function doRegister(){
+  clr('al-r');
+  const name=document.getElementById('r-nm').value.trim(),
+        email=document.getElementById('r-em').value.trim(),
+        phone=document.getElementById('r-ph').value.trim(),
+        pw=document.getElementById('r-pw').value;
+
+  if(!name||!email||!pw){al('al-r','Remplissez tous les champs obligatoires.','err');return;}
+  if(pw.length<6){al('al-r','Mot de passe trop court (6 car. min.).','err');return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){al('al-r','Adresse email invalide.','err');return;}
+
+  const btn=document.getElementById('b-r');btn.disabled=true;btn.textContent='Création…';
+
+  // ── Sauvegarder localement (toujours) ──────────────────────
+  function saveLocally(){
+    const users=JSON.parse(localStorage.getItem('cm_registered_users')||'[]');
+    if(users.find(u=>u.email===email)){
+      al('al-r','Cet email est déjà utilisé.','err');
+      btn.disabled=false;btn.textContent='Créer mon compte';return false;
+    }
+    const newUser={
+      id:Date.now(),full_name:name,email,phone:phone||'',
+      role:acType==='agent'?'agent':'client',
+      account_status:acType==='agent'?'pending':'approved',
+      password_hash:btoa(pw),
+      created_at:new Date().toISOString()
+    };
+    users.push(newUser);
+    localStorage.setItem('cm_registered_users',JSON.stringify(users));
+    // Notifier l'admin des nouveaux agents
+    if(acType==='agent'){
+      try{
+        const notifs=JSON.parse(localStorage.getItem('cm_admin_notifs')||'[]');
+        notifs.unshift({type:'new_agent',name,email,phone,date:new Date().toISOString(),read:false});
+        localStorage.setItem('cm_admin_notifs',JSON.stringify(notifs));
+      }catch(e){}
+    }
+    return true;
+  }
+
+  try{
+    // Essayer l'API Flask d'abord
+    const d=await post('/api/auth/register',{full_name:name,email,phone,password:pw,account_type:acType});
+    if(!d.success)throw new Error(d.message||'Erreur API');
+    saveLocally(); // Sauvegarder aussi en local
+    if(acType==='agent')al('al-r',"✅ Demande agent envoyée ! En attente de validation.",'info');
+    else{al('al-r','✅ Compte créé ! Redirection…','ok');setTimeout(()=>goTab('l'),1600);}
+  }catch(e){
+    // Fallback localStorage si Flask indisponible
+    if(saveLocally()){
+      if(acType==='agent')al('al-r',"✅ Demande agent envoyée ! En attente de validation par l'administrateur.",'info');
+      else{al('al-r','✅ Compte créé avec succès ! Redirection…','ok');setTimeout(()=>goTab('l'),1600);}
+    }
+  }
+  finally{btn.disabled=false;btn.textContent='Créer mon compte';}
+}
+
+/* ── FORGOT PASSWORD ── */
+function openFP(){document.getElementById('mc').style.display='none';document.getElementById('fp-card').style.display='block';clr('al-fp');toStep(1);}
+function closeFP(){document.getElementById('fp-card').style.display='none';document.getElementById('mc').style.display='block';}
+function toStep(n){[1,2,3].forEach(i=>{document.getElementById('fp'+i).classList.toggle('on',i===n);document.getElementById('sd'+i).classList.toggle('on',i<=n);});}
+async function step1(){
+  clr('al-fp');
+  const email=document.getElementById('fp-em').value.trim();
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){al('al-fp','Entrez un email valide.','err');return;}
+  const btn=document.getElementById('b-fp1');btn.disabled=true;btn.textContent='Envoi…';
+  fpEmail=email;fpCode=String(Math.floor(1000+Math.random()*9000));
+  console.info('%c[Chalet Mobile] Code de vérification : '+fpCode,'color:#facc15;font-weight:900;font-size:16px;background:#111;padding:4px 8px;border-radius:4px');
+  document.getElementById('fp-to').textContent=email;
+  toStep(2);al('al-fp','Code envoyé ! En mode démo, ouvrez la console (F12) pour le voir.','info');
+  btn.disabled=false;btn.textContent='Envoyer le code';
+}
+function nc(el,nid){el.value=el.value.replace(/\D/g,'');if(el.value&&nid)document.getElementById(nid)?.focus();}
+function getCode(){return['c1','c2','c3','c4'].map(id=>document.getElementById(id).value).join('');}
+function resend(){fpCode=String(Math.floor(1000+Math.random()*9000));console.info('%c[Chalet Mobile] Nouveau code : '+fpCode,'color:#facc15;font-weight:900;font-size:16px;background:#111;padding:4px 8px;border-radius:4px');al('al-fp','Nouveau code généré. Consultez la console (F12).','info');}
+function step2(){clr('al-fp');if(getCode().length<4){al('al-fp','Entrez les 4 chiffres.','err');return;}if(getCode()!==fpCode){al('al-fp','Code incorrect.','err');return;}toStep(3);clr('al-fp');}
+async function step3(){
+  clr('al-fp');
+  const pw1=document.getElementById('fp-pw1').value,pw2=document.getElementById('fp-pw2').value;
+  if(!pw1||pw1.length<6){al('al-fp','Minimum 6 caractères.','err');return;}
+  if(pw1!==pw2){al('al-fp','Les mots de passe ne correspondent pas.','err');return;}
+  const btn=document.getElementById('b-fp3');btn.disabled=true;btn.textContent='Enregistrement…';
+  try{
+    try{const d=await post('/api/auth/forgot-password',{email:fpEmail,new_password:pw1});if(!d.success)throw new Error(d.message);}
+    catch(apiErr){
+      // Fallback local
+      const users=JSON.parse(localStorage.getItem('cm_registered_users')||'[]');
+      const idx=users.findIndex(u=>u.email===fpEmail);
+      if(idx<0){al('al-fp','Email introuvable.','err');return;}
+      users[idx].password_hash=btoa(pw1);
+      localStorage.setItem('cm_registered_users',JSON.stringify(users));
+    }
+    al('al-fp','✓ Mot de passe mis à jour ! Redirection…','ok');setTimeout(()=>{closeFP();goTab('l');},2000);}
+  catch(e){al('al-fp',e.message,'err');}
+  finally{btn.disabled=false;btn.textContent='Enregistrer le mot de passe';}
+}
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(document.getElementById('p-l').classList.contains('on'))doLogin();else if(document.getElementById('p-r').classList.contains('on'))doRegister();});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  // Validation email
+  document.querySelectorAll('input[type="email"]').forEach(inp=>{
+    inp.addEventListener('blur',function(){if(this.value)this.style.borderColor=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.value)?'#22c55e':'#ef4444';});
+    inp.addEventListener('focus',function(){this.style.borderColor='';});
+  });
+  // Force mot de passe
+  document.querySelectorAll('input[type="password"]').forEach(inp=>{
+    const bar=document.createElement('div');bar.style.cssText='height:3px;border-radius:3px;margin-top:4px;transition:all .3s;background:#e5e7eb;width:0%';
+    inp.parentElement.appendChild(bar);
+    inp.addEventListener('input',function(){
+      const v=this.value;let s=0;
+      if(v.length>=8)s++;if(/[A-Z]/.test(v))s++;if(/[0-9]/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;
+      const W=['0%','33%','66%','100%'];const C=['#e5e7eb','#ef4444','#f59e0b','#22c55e'];
+      bar.style.width=W[s]||'0%';bar.style.background=C[s]||'#e5e7eb';
+    });
+  });
+});
+</script>
+<script src="/features/chatbot/chatbot.js"></script>
+</body>
+</html>

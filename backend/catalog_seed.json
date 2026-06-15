@@ -1,0 +1,369 @@
+{
+  "models": [
+    {
+      "slug": "compact",
+      "name": "Chalet Compact",
+      "size_m2": "40m²",
+      "base_price": 135,
+      "type": "habitation",
+      "image": "/shared/images/wh_compact.jpeg",
+      "description": "Idéal pour une personne seule ou un jeune couple. Compact et fonctionnel.",
+      "rooms": 1,
+      "bathrooms": 1,
+      "rating": 4.6,
+      "tags": [
+        "économique",
+        "studio",
+        "solo",
+        "couple"
+      ],
+      "active": true,
+      "sort_order": 0
+    },
+    {
+      "slug": "classique",
+      "name": "Chalet Classique",
+      "size_m2": "60m²",
+      "base_price": 180,
+      "type": "habitation",
+      "image": "/shared/images/wh_collection.jpeg",
+      "description": "Le meilleur rapport qualité-prix. Parfait pour une petite famille.",
+      "rooms": 2,
+      "bathrooms": 1,
+      "rating": 4.8,
+      "tags": [
+        "standard",
+        "couple",
+        "famille"
+      ],
+      "active": true,
+      "sort_order": 1
+    },
+    {
+      "slug": "mer",
+      "name": "Chalet Bord de Mer",
+      "size_m2": "55m²",
+      "base_price": 269,
+      "type": "vacances",
+      "image": "/shared/images/wh_mer.jpeg",
+      "description": "Design côtier moderne. Idéal pour la location saisonnière au bord de mer.",
+      "rooms": 2,
+      "bathrooms": 1,
+      "rating": 4.9,
+      "tags": [
+        "mer",
+        "tourisme",
+        "été",
+        "location"
+      ],
+      "active": true,
+      "sort_order": 2
+    },
+    {
+      "slug": "familial",
+      "name": "Chalet Familial",
+      "size_m2": "80m²",
+      "base_price": 315,
+      "type": "habitation",
+      "image": "/shared/images/wh_collection2.jpeg",
+      "description": "Grand espace pour toute la famille. 3 chambres avec double salle de bain.",
+      "rooms": 3,
+      "bathrooms": 2,
+      "rating": 4.7,
+      "tags": [
+        "famille",
+        "spacieux",
+        "enfants"
+      ],
+      "active": true,
+      "sort_order": 3
+    },
+    {
+      "slug": "luxe",
+      "name": "Chalet Luxe Montagne",
+      "size_m2": "100m²",
+      "base_price": 450,
+      "type": "vacances",
+      "image": "/shared/images/wh_luxe.jpeg",
+      "description": "Le summum du confort. Finitions premium, salon panoramique, tout équipé.",
+      "rooms": 4,
+      "bathrooms": 2,
+      "rating": 5.0,
+      "tags": [
+        "luxe",
+        "premium",
+        "montagne",
+        "4 étoiles"
+      ],
+      "active": true,
+      "sort_order": 4
+    },
+    {
+      "slug": "bureau",
+      "name": "Bureau Modulaire Pro",
+      "size_m2": "50m²",
+      "base_price": 220,
+      "type": "bureau",
+      "image": "/shared/images/wh_bureaux.jpeg",
+      "description": "Espace professionnel clé en main. Open space + bureau privé + salle de réunion.",
+      "rooms": 0,
+      "bathrooms": 1,
+      "rating": 4.7,
+      "tags": [
+        "bureau",
+        "commerce",
+        "startup",
+        "pro"
+      ],
+      "active": true,
+      "sort_order": 5
+    }
+  ],
+  "options": [
+    {
+      "category": "Fenêtres",
+      "name": "Fenêtre coulissante sans rideau",
+      "price": 21000,
+      "description": "Ouverture moderne avec finition simple.",
+      "image": "/shared/images/fenetre-coulissante-sans-rideau.jpg",
+      "active": true,
+      "sort_order": 0
+    },
+    {
+      "category": "Fenêtres",
+      "name": "Fenêtre coulissante avec rideau",
+      "price": 26000,
+      "description": "Confort visuel et meilleure intimité.",
+      "image": "/shared/images/fenetre-coulissante-avec-rideau.jpg",
+      "active": true,
+      "sort_order": 1
+    },
+    {
+      "category": "Fenêtres",
+      "name": "Fenêtre ouvrante sans rideau",
+      "price": 23000,
+      "description": "Aération pratique et design épuré.",
+      "image": "/shared/images/fenetre-ouvrante-sans-rideau.jpg",
+      "active": true,
+      "sort_order": 2
+    },
+    {
+      "category": "Fenêtres",
+      "name": "Fenêtre ouvrante avec rideau",
+      "price": 28000,
+      "description": "Finition élégante avec habillage intérieur.",
+      "image": "/shared/images/fenetre-ouvrante-avec-rideau.png",
+      "active": true,
+      "sort_order": 3
+    },
+    {
+      "category": "Fenêtres",
+      "name": "Changement couleur effet bois",
+      "price": 10000,
+      "description": "Aspect bois plus chaleureux et premium.",
+      "image": "/shared/images/changement-couleur-effet-bois.png",
+      "active": true,
+      "sort_order": 4
+    },
+    {
+      "category": "Fenêtres",
+      "name": "Moustiquaire 1x1m",
+      "price": 4000,
+      "description": "Protection simple contre les insectes.",
+      "image": "/shared/images/moustiquaire-1x1.jpg",
+      "active": true,
+      "sort_order": 5
+    },
+    {
+      "category": "Portes",
+      "name": "Porte principale sans rideau",
+      "price": 77000,
+      "description": "Entrée sobre et résistante.",
+      "image": "/shared/images/porte-principale-sans-rideau",
+      "active": true,
+      "sort_order": 6
+    },
+    {
+      "category": "Portes",
+      "name": "Porte principale avec rideau",
+      "price": 90000,
+      "description": "Version plus confortable avec finition rideau.",
+      "image": "/shared/images/porte-principale-avec-rideau.jpg",
+      "active": true,
+      "sort_order": 7
+    },
+    {
+      "category": "Portes",
+      "name": "Porte chambre effet bois",
+      "price": 42000,
+      "description": "Style chaleureux pour l’intérieur.",
+      "image": "/shared/images/porte-chambre-effet-bois.jpg",
+      "active": true,
+      "sort_order": 8
+    },
+    {
+      "category": "Sécurité",
+      "name": "Barreaudage métallique basique",
+      "price": 200000,
+      "description": "Protection essentielle pour ouvertures.",
+      "image": "/shared/images/barreaudage-metallique-basique.jpg",
+      "active": true,
+      "sort_order": 9
+    },
+    {
+      "category": "Sécurité",
+      "name": "Barreaudage acier renforcé",
+      "price": 180000,
+      "description": "Niveau de sécurité supérieur et durable.",
+      "image": "/shared/images/barreaudage-acier-renforce.jpg",
+      "active": true,
+      "sort_order": 10
+    },
+    {
+      "category": "Sanitaire",
+      "name": "Bloc sanitaire complet",
+      "price": 88000,
+      "description": "Installation pratique et prête à l’usage.",
+      "image": "/shared/images/bloc-sanitaire-complet.jpg",
+      "active": true,
+      "sort_order": 11
+    },
+    {
+      "category": "Sanitaire",
+      "name": "Cumulus 50L",
+      "price": 25000,
+      "description": "Eau chaude adaptée à un usage quotidien.",
+      "image": "/shared/images/cumulus.jpg",
+      "active": true,
+      "sort_order": 12
+    },
+    {
+      "category": "Électroménager & Confort",
+      "name": "Climatiseur 12000 BTU",
+      "price": 75000,
+      "description": "Confort thermique pour un espace plus grand.",
+      "image": "/shared/images/climatiseur-12000-btu.webp",
+      "active": true,
+      "sort_order": 13
+    },
+    {
+      "category": "Électroménager & Confort",
+      "name": "Climatiseur 9000 BTU",
+      "price": 65000,
+      "description": "Solution compacte et efficace.",
+      "image": "/shared/images/climatiseur-9000-btu.jpg",
+      "active": true,
+      "sort_order": 14
+    },
+    {
+      "category": "Électroménager & Confort",
+      "name": "Bain d'huile 13 éléments",
+      "price": 11000,
+      "description": "Chauffage d’appoint pratique et mobile.",
+      "image": "/shared/images/bain-huile-13-elements.jpg",
+      "active": true,
+      "sort_order": 15
+    },
+    {
+      "category": "Électroménager & Confort",
+      "name": "TV 43 pouces",
+      "price": 30000,
+      "description": "Équipement multimédia pour plus de confort.",
+      "image": "/shared/images/tv-43-pouces.jpg",
+      "active": true,
+      "sort_order": 16
+    },
+    {
+      "category": "Électroménager & Confort",
+      "name": "Plaque cuisson 4 feux",
+      "price": 45000,
+      "description": "Cuisine plus pratique au quotidien.",
+      "image": "/shared/images/plaque-cuisson-4-feux.jpg",
+      "active": true,
+      "sort_order": 17
+    },
+    {
+      "category": "Électroménager & Confort",
+      "name": "Réfrigérateur 360L",
+      "price": 49000,
+      "description": "Capacité confortable pour un usage prolongé.",
+      "image": "/shared/images/refrigerateur-360l.jpg",
+      "active": true,
+      "sort_order": 18
+    },
+    {
+      "category": "Électroménager & Confort",
+      "name": "Micro-ondes",
+      "price": 20000,
+      "description": "Pratique pour réchauffer rapidement.",
+      "image": "/shared/images/micro-ondes.jpg",
+      "active": true,
+      "sort_order": 19
+    },
+    {
+      "category": "Finitions",
+      "name": "Plancher panneaux 18mm",
+      "price": 2600,
+      "description": "Base solide pour la finition intérieure.",
+      "image": "/shared/images/plancher-panneaux-18mm.png",
+      "active": true,
+      "sort_order": 20
+    },
+    {
+      "category": "Finitions",
+      "name": "Revêtement sol Jerflex",
+      "price": 1600,
+      "description": "Finition moderne et facile d’entretien.",
+      "image": "/shared/images/revetement-sol-jerflex.jpg",
+      "active": true,
+      "sort_order": 21
+    },
+    {
+      "category": "Finitions",
+      "name": "Casquette métallique",
+      "price": 50000,
+      "description": "Protection supplémentaire en façade extérieure.",
+      "image": "/shared/images/casquette-metallique.jpg",
+      "active": true,
+      "sort_order": 22
+    },
+    {
+      "category": "Finitions",
+      "name": "Habillage extérieur décoratif",
+      "price": 600000,
+      "description": "Aspect extérieur plus premium et attractif.",
+      "image": "/shared/images/habillage-exterieur-decoratif.jpg",
+      "active": true,
+      "sort_order": 23
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Sonia B.",
+      "role": "Cliente",
+      "text": "Nous avons trouvé rapidement le chalet adapté à notre famille. Le processus était clair, fluide et rassurant.",
+      "rating": 5,
+      "date": "Mars 2026",
+      "active": true,
+      "sort_order": 0
+    },
+    {
+      "name": "Karim M.",
+      "role": "Investisseur",
+      "text": "J'ai pu investir dans un chalet moderne avec un excellent accompagnement. Très bonne expérience du début à la fin.",
+      "rating": 5,
+      "date": "Fév. 2026",
+      "active": true,
+      "sort_order": 1
+    },
+    {
+      "name": "Nadia A.",
+      "role": "Propriétaire",
+      "text": "Design moderne, service sérieux et réponse rapide. Je recommande vraiment Chalet Mobile.",
+      "rating": 4,
+      "date": "Janv. 2026",
+      "active": true,
+      "sort_order": 2
+    }
+  ]
+}

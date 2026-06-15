@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Secrets / local config
+.env
+
+# Local databases — MySQL/MariaDB is the source of truth.
+# (The SQL dump backend/chalet_mobile_dump.sql is kept for backup/restore.)
+*.db
+*.sqlite
+*.sqlite3
+
+# OS / editor
+.DS_Store
+Thumbs.db

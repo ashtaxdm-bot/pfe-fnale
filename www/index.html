@@ -97,7 +97,11 @@
 
 
         </style>
-<script src="js/auth.js"></script>
+<script src="/shared/core/config.js"></script>
+<script src="/shared/core/auth.js"></script>
+<script src="/shared/core/api.js"></script>
+<script src="/shared/core/state.js"></script>
+<script src="/features/contact/contactService.js"></script>
 </head>
 
 <body class="bg-softbg text-darktext">
@@ -107,8 +111,8 @@
         <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between gap-4">
 
             <!-- Logo -->
-            <a href="index.html" class="flex items-center gap-2 flex-shrink-0 text-decoration-none" style="text-decoration:none">
-                <img src="images/logo.png" alt="Logo Chalet Mobile" class="h-9" onerror="this.style.display='none'">
+            <a href="/index.html" class="flex items-center gap-2 flex-shrink-0 text-decoration-none" style="text-decoration:none">
+                <img src="/shared/images/logo.png" alt="Logo Chalet Mobile" class="h-9" onerror="this.style.display='none'">
                 <span style="font-size:20px;font-weight:900;color:#111;white-space:nowrap">Chalet <span style="color:#d97706">Mobile</span></span>
             </a>
 
@@ -116,10 +120,10 @@
             <nav class="hidden md:flex items-center gap-6 text-sm font-semibold flex-1 justify-center">
                 <a href="#home"     style="color:#374151;text-decoration:none" onmouseover="this.style.color='#d97706'" onmouseout="this.style.color='#374151'">Accueil</a>
                 <a href="#properties" style="color:#374151;text-decoration:none" onmouseover="this.style.color='#d97706'" onmouseout="this.style.color='#374151'">Équipements</a>
-                <a href="chalet-m1-duo-final.html" style="color:#374151;text-decoration:none" onmouseover="this.style.color='#d97706'" onmouseout="this.style.color='#374151'">Modèles</a>
+                <a href="/features/model/models-gallery.html" style="color:#374151;text-decoration:none" onmouseover="this.style.color='#d97706'" onmouseout="this.style.color='#374151'">Modèles</a>
                 <a href="#featured"   style="color:#374151;text-decoration:none" onmouseover="this.style.color='#d97706'" onmouseout="this.style.color='#374151'">Chalet vedette</a>
                 <a href="#contact"    style="color:#374151;text-decoration:none" onmouseover="this.style.color='#d97706'" onmouseout="this.style.color='#374151'">Contact</a>
-                <a href="login.html" id="navLoginLink" style="color:#374151;text-decoration:none" onmouseover="this.style.color='#d97706'" onmouseout="this.style.color='#374151'">Connexion</a>
+                <a href="/features/auth/login.html" id="navLoginLink" style="color:#374151;text-decoration:none" onmouseover="this.style.color='#d97706'" onmouseout="this.style.color='#374151'">Connexion</a>
             </nav>
 
             <!-- Right zone: bell + user + CTA — all on same line -->
@@ -138,20 +142,20 @@
                             <div style="text-align:center;color:#9ca3af;padding:20px;font-size:13px">Aucune notification.</div>
                         </div>
                         <div style="padding:10px 14px;border-top:1px solid #f0f0f0;text-align:center">
-                            <a id="notifFooterLink" href="suivi-client.html" onclick="toggleNotifPanel()" style="color:#d97706;font-weight:700;font-size:12px;text-decoration:none">📦 Mes devis & suivi →</a>
+                            <a id="notifFooterLink" href="/features/client-tracking/suivi-client.html" onclick="toggleNotifPanel()" style="color:#d97706;font-weight:700;font-size:12px;text-decoration:none">📦 Mes devis & suivi →</a>
                         </div>
                     </div>
                 </div>
                 <!-- User badge + suivi link (affiché si connecté) -->
                 <div id="navUserZone" style="display:none;align-items:center;gap:6px">
-                    <a id="navUserLink" href="suivi-client.html" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:#f9fafb;border:1px solid #e5e7eb;border-radius:99px;padding:4px 12px 4px 4px">
+                    <a id="navUserLink" href="/features/client-tracking/suivi-client.html" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:#f9fafb;border:1px solid #e5e7eb;border-radius:99px;padding:4px 12px 4px 4px">
                         <div id="navUserAv" style="width:28px;height:28px;border-radius:50%;background:#facc15;color:#111;font-weight:900;font-size:12px;display:grid;place-items:center;flex-shrink:0">?</div>
                         <span id="navUserName" style="font-size:13px;font-weight:700;color:#111;white-space:nowrap">—</span>
                     </a>
                     <button onclick="doLogoutIndex()" style="background:#fee2e2;border:1px solid #fca5a5;color:#dc2626;padding:4px 12px;border-radius:99px;font-weight:700;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap">Déconnexion</button>
                 </div>
                 <!-- CTA -->
-                <a href="simulate-quote.html" onclick="checkAuthDevis(event)" style="background:#facc15;color:#111;padding:8px 16px;border-radius:99px;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap">Demander un devis</a>
+                <a href="/features/quote/simulate-quote.html" onclick="checkAuthDevis(event)" style="background:#facc15;color:#111;padding:8px 16px;border-radius:99px;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap">Demander un devis</a>
             </div>
 
             <button id="menuBtn" class="md:hidden text-xl" style="background:none;border:none;cursor:pointer;padding:6px"><i class="fa-solid fa-bars"></i></button>
@@ -162,13 +166,13 @@
             <nav style="display:flex;flex-direction:column;padding:8px 0">
                 <a href="#home"       style="padding:11px 24px;font-size:14px;font-weight:600;color:#374151;text-decoration:none">Accueil</a>
                 <a href="#properties" style="padding:11px 24px;font-size:14px;font-weight:600;color:#374151;text-decoration:none">Équipements</a>
-                <a href="chalet-m1-duo-final.html" style="padding:11px 24px;font-size:14px;font-weight:600;color:#374151;text-decoration:none">Modèles</a>
+                <a href="/features/model/models-gallery.html" style="padding:11px 24px;font-size:14px;font-weight:600;color:#374151;text-decoration:none">Modèles</a>
                 <a href="#featured"   style="padding:11px 24px;font-size:14px;font-weight:600;color:#374151;text-decoration:none">Chalet vedette</a>
                 <a href="#contact"    style="padding:11px 24px;font-size:14px;font-weight:600;color:#374151;text-decoration:none">Contact</a>
-                <a href="suivi-client.html" style="padding:11px 24px;font-size:14px;font-weight:600;color:#d97706;text-decoration:none">📦 Mes devis</a>
-                <a href="login.html" id="mobileLoginLink" style="padding:11px 24px;font-size:14px;font-weight:600;color:#374151;text-decoration:none">Connexion</a>
+                <a href="/features/client-tracking/suivi-client.html" style="padding:11px 24px;font-size:14px;font-weight:600;color:#d97706;text-decoration:none">📦 Mes devis</a>
+                <a href="/features/auth/login.html" id="mobileLoginLink" style="padding:11px 24px;font-size:14px;font-weight:600;color:#374151;text-decoration:none">Connexion</a>
                 <div style="padding:12px 24px">
-                    <a href="simulate-quote.html" onclick="checkAuthDevis(event)" style="background:#facc15;color:#111;padding:10px;border-radius:99px;font-weight:700;font-size:13px;text-decoration:none;display:block;text-align:center">Demander un devis</a>
+                    <a href="/features/quote/simulate-quote.html" onclick="checkAuthDevis(event)" style="background:#facc15;color:#111;padding:10px;border-radius:99px;font-weight:700;font-size:13px;text-decoration:none;display:block;text-align:center">Demander un devis</a>
                 </div>
             </nav>
         </div>
@@ -177,7 +181,7 @@
     <!-- ================= HERO ================= -->
     <section id="home" class="relative min-h-screen pt-32 overflow-hidden">
         <div class="absolute inset-0">
-            <img id="heroBg" src="images/k.jpeg" class="w-full h-full object-cover transition-opacity duration-1000" />
+            <img id="heroBg" src="/shared/images/k.jpeg" class="w-full h-full object-cover transition-opacity duration-1000" />
             <div class="absolute inset-0 bg-black/40"></div>
         </div>
 
@@ -373,7 +377,7 @@
 
             <div class="grid lg:grid-cols-2 gap-16 items-center">
                 <div class="relative group overflow-hidden rounded-[2rem] shadow-soft">
-                    <img src="images/bb.jpeg" alt="Chalet Mobile Premium"
+                    <img src="/shared/images/bb.jpeg" alt="Chalet Mobile Premium"
                         class="w-full h-[520px] object-cover transition-transform duration-700 group-hover:scale-110" />
                     <div class="absolute top-6 left-6 bg-white/90 backdrop-blur px-5 py-3 rounded-full font-semibold shadow">
                         À partir de 6 800 000 DA
@@ -403,12 +407,12 @@
                     </div>
 
                     <div class="flex flex-wrap gap-5 pt-4">
-                        <a href="simulate-quote.html" onclick="checkAuthDevis(event)"
+                        <a href="/features/quote/simulate-quote.html" onclick="checkAuthDevis(event)"
                             class="bg-primary text-white px-8 py-3 rounded-full text-sm font-medium hover:scale-105 transition">
                             Demander un devis
                         </a>
 
-                        <a href="chalet-m1-duo-final.html"
+                        <a href="/features/model/models-gallery.html"
                             class="border border-gray-300 px-8 py-3 rounded-full text-sm font-medium hover:bg-white transition">
                             Découvrir les modèles
                         </a>
@@ -450,7 +454,7 @@
             </p>
 
             <div class="mt-12 flex flex-col sm:flex-row justify-center gap-6">
-                <a href="chalet-m1-duo-final.html"
+                <a href="/features/model/models-gallery.html"
                     class="bg-primary text-white px-10 py-4 rounded-full text-sm font-semibold hover:scale-105 transition">
                     Voir les modèles
                 </a>
@@ -527,13 +531,7 @@ async function sendContact(e){
   btn.disabled=true;
   btn.innerHTML='<i class="fa-solid fa-spinner fa-spin mr-2"></i>Envoi en cours...';
   try{
-    const r=await fetch('http://127.0.0.1:5000/api/contact',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({name,email,phone,wilaya,message})
-    });
-    const d=await r.json();
-    if(!d.success)throw new Error(d.message||'Erreur serveur');
+    await ContactService.send({name,email,phone,wilaya,message});
     al.className='p-4 rounded-xl text-sm font-semibold bg-green-100 border border-green-300 text-green-700';
     al.innerHTML='✅ <strong>Message envoyé avec succès !</strong> Un agent Chalet Mobile vous contactera'
       +(phone?' par téléphone au <strong>'+phone+'</strong> ou':'')+' par email à <strong>'+email+'</strong> dans les plus brefs délais.';
@@ -580,7 +578,7 @@ async function sendContact(e){
                     <ul class="space-y-3 text-sm text-muted">
                         <li><a href="#home" class="hover:text-primary">Accueil</a></li>
                         <li><a href="#properties" class="hover:text-primary">Équipements</a></li>
-                        <li><a href="chalet-m1-duo-final.html" class="hover:text-primary">Modèles</a></li>
+                        <li><a href="/features/model/models-gallery.html" class="hover:text-primary">Modèles</a></li>
                         <li><a href="#featured" class="hover:text-primary">Chalet vedette</a></li>
                     </ul>
                 </div>
@@ -639,9 +637,9 @@ document.addEventListener('DOMContentLoaded', function(){
     const nfl=document.getElementById('notifFooterLink');
     if(nfl){
       const r=Auth.getRole();
-      if(r==='admin'){nfl.href='ADMIN-dashboard.html';nfl.textContent='🏛️ Dashboard admin →';}
-      else if(r==='agent'){nfl.href='AGENT.html';nfl.textContent='👤 Mon espace agent →';}
-      else{nfl.href='suivi-client.html';nfl.textContent='📦 Mes devis & suivi →';}
+      if(r==='admin'){nfl.href='/features/admin/ADMIN-dashboard.html';nfl.textContent='🏛️ Dashboard admin →';}
+      else if(r==='agent'){nfl.href='/features/agent/AGENT.html';nfl.textContent='👤 Mon espace agent →';}
+      else{nfl.href='/features/client-tracking/suivi-client.html';nfl.textContent='📦 Mes devis & suivi →';}
     }
     if(userZone)   userZone.style.display='flex';
     
@@ -655,7 +653,7 @@ document.addEventListener('DOMContentLoaded', function(){
     if(nm) nm.textContent = name.split(' ')[0];
     
     // Set destination link based on role
-    const dest = user.role==='admin'?'ADMIN-dashboard.html':user.role==='agent'?'AGENT.html':'suivi-client.html';
+    const dest = user.role==='admin'?'/features/admin/ADMIN-dashboard.html':user.role==='agent'?'/features/agent/AGENT.html':'/features/client-tracking/suivi-client.html';
     if(lk) lk.href = dest;
     
     // Load notifications
@@ -683,8 +681,8 @@ function checkAuthDevis(e){
     <h3 style="font-size:22px;font-weight:800;margin-bottom:8px;color:#111827">Connexion requise</h3>
     <p style="color:#6b7280;margin-bottom:24px;font-size:14px">Connectez-vous pour accéder au simulateur de devis et voir les tarifs complets.</p>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <a href="login.html" style="background:#facc15;color:#111;padding:12px 24px;border-radius:12px;font-weight:700;text-decoration:none;font-size:14px">Se connecter</a>
-      <a href="simulate-quote.html" style="background:#f3f4f6;color:#374151;padding:12px 24px;border-radius:12px;font-weight:700;text-decoration:none;font-size:14px">Continuer en invité</a>
+      <a href="/features/auth/login.html" style="background:#facc15;color:#111;padding:12px 24px;border-radius:12px;font-weight:700;text-decoration:none;font-size:14px">Se connecter</a>
+      <a href="/features/quote/simulate-quote.html" style="background:#f3f4f6;color:#374151;padding:12px 24px;border-radius:12px;font-weight:700;text-decoration:none;font-size:14px">Continuer en invité</a>
     </div>
     <button onclick="this.closest('[style*=fixed]').remove()" style="margin-top:16px;background:none;border:none;color:#9ca3af;cursor:pointer;font-size:13px">Annuler</button>
   </div>`;
@@ -710,7 +708,7 @@ function doLogoutIndex(){ Auth.logout(); }
 
 <script>
 // ── NOTIFICATIONS CLIENT ──
-const API_URL = 'http://127.0.0.1:5000';
+// API base now comes from CONFIG (relative /api) — see /shared/core/config.js.
 let notifPanelOpen = false;
 
 function toggleNotifPanel() {
@@ -749,35 +747,32 @@ async function loadClientNotifications() {
     const dvNum = 'DV-'+String(q.id).padStart(4,'0');
     // Changement de statut
     if(extra.status && extra.status !== q.status) {
-      notifs.push({icon:'📦',title:`${dvNum} — Statut mis à jour`,text:`Nouveau statut : ${stLabel(curStatus)}`,bg:'#fffbeb',link:'suivi-client.html'});
+      notifs.push({icon:'📦',title:`${dvNum} — Statut mis à jour`,text:`Nouveau statut : ${stLabel(curStatus)}`,bg:'#fffbeb',link:'/features/client-tracking/suivi-client.html'});
     }
     // Versements reçus
     const vers = extra.versements||[];
     if(vers.length > 0) {
       const last = vers[vers.length-1];
-      notifs.push({icon:'💳',title:dvNum+' — Versement confirmé',text:'Montant reçu : '+fmtP(last.montant),bg:'#f0fdf4',link:'suivi-client.html'});
+      notifs.push({icon:'💳',title:dvNum+' — Versement confirmé',text:'Montant reçu : '+fmtP(last.montant),bg:'#f0fdf4',link:'/features/client-tracking/suivi-client.html'});
     }
     // Construction démarrée
     if(extra.date_debut_construction) {
-      notifs.push({icon:'🏗️',title:dvNum+' — Construction démarrée',text:'Avancement : '+(extra.construction_progress||0)+'%',bg:'#e0f2fe',link:'suivi-client.html'});
+      notifs.push({icon:'🏗️',title:dvNum+' — Construction démarrée',text:'Avancement : '+(extra.construction_progress||0)+'%',bg:'#e0f2fe',link:'/features/client-tracking/suivi-client.html'});
     }
     // Messages agent
     const msgs = JSON.parse(localStorage.getItem('cm_q_msgs_'+q.id)||'[]');
     msgs.filter(m=>m.from==='agent').forEach(m=>{
       const qNum='DV-'+String(q.id).padStart(4,'0');
-      notifs.push({icon:'💬',title:`${qNum} — Message de votre agent`,text:(m.text||'').substring(0,70),bg:'#ede9fe',link:'suivi-client.html'});
+      notifs.push({icon:'💬',title:`${qNum} — Message de votre agent`,text:(m.text||'').substring(0,70),bg:'#ede9fe',link:'/features/client-tracking/suivi-client.html'});
     });
   });
 
   // ── Aussi essayer l'API (si backend lancé) ──
   try {
-    const r = await fetch(API_URL+'/api/contact/my-replies?email='+encodeURIComponent(user.email||''));
-    if(r.ok){
-      const d = await r.json();
-      (d.messages||[]).filter(m=>m.agent_reply).forEach(m=>{
-        notifs.push({icon:'💬',title:'Réponse agent',text:m.agent_reply.substring(0,70),bg:'#f0fdf4',link:'suivi-client.html'});
-      });
-    }
+    const d = await ContactService.myReplies(user.email||'');
+    (d.messages||[]).filter(m=>m.agent_reply).forEach(m=>{
+      notifs.push({icon:'💬',title:'Réponse agent',text:m.agent_reply.substring(0,70),bg:'#f0fdf4',link:'/features/client-tracking/suivi-client.html'});
+    });
   } catch(e) {}
 
   if(notifs.length > 0) {
@@ -795,14 +790,14 @@ async function loadClientNotifications() {
     const footer = document.getElementById('notifFooterLink');
     if(footer){
       const role=Auth.getRole();
-      if(role==='admin'){footer.href='ADMIN-dashboard.html';footer.textContent='🏛️ Aller au dashboard admin →';}
-      else if(role==='agent'){footer.href='AGENT.html';footer.textContent='👤 Aller à mon espace agent →';}
-      else{footer.href='suivi-client.html';footer.textContent='📦 Voir mes devis & suivi →';}
+      if(role==='admin'){footer.href='/features/admin/ADMIN-dashboard.html';footer.textContent='🏛️ Aller au dashboard admin →';}
+      else if(role==='agent'){footer.href='/features/agent/AGENT.html';footer.textContent='👤 Aller à mon espace agent →';}
+      else{footer.href='/features/client-tracking/suivi-client.html';footer.textContent='📦 Voir mes devis & suivi →';}
     }
   } else {
     cnt.style.display = 'none';
     const _role=Auth.getRole();
-    const _link=_role==='admin'?'ADMIN-dashboard.html':_role==='agent'?'AGENT.html':'suivi-client.html';
+    const _link=_role==='admin'?'/features/admin/ADMIN-dashboard.html':_role==='agent'?'/features/agent/AGENT.html':'/features/client-tracking/suivi-client.html';
     const _label=_role==='admin'?'🏛️ Dashboard admin':_role==='agent'?'👤 Mon espace agent':'📦 Voir mes devis';
     lst.innerHTML = `<div style="text-align:center;color:#9ca3af;padding:16px;font-size:13px">
       <div style="font-size:28px;margin-bottom:8px">🔔</div>
@@ -815,16 +810,22 @@ async function loadClientNotifications() {
 // ── TEMOIGNAGES DYNAMIQUES ──
 let testimonialStorage = JSON.parse(localStorage.getItem('cm_testimonials')||'[]');
 
-function renderTestimonials() {
+async function renderTestimonials() {
   const container = document.getElementById('dynamicTestimonials');
   if(!container) return;
   
-  const combined = [
-    {name:"Sonia B.",role:"Cliente",text:"Nous avons trouvé rapidement le chalet adapté à notre famille. Le processus était clair, fluide et rassurant.",rating:5,avatar:"S",date:"Mars 2026"},
-    {name:"Karim M.",role:"Investisseur",text:"J'ai pu investir dans un chalet moderne avec un excellent accompagnement. Très bonne expérience du début à la fin.",rating:5,avatar:"K",date:"Fév. 2026"},
-    {name:"Nadia A.",role:"Propriétaire",text:"Design moderne, service sérieux et réponse rapide. Je recommande vraiment Chalet Mobile.",rating:4,avatar:"N",date:"Janv. 2026"},
-    ...testimonialStorage
-  ];
+  let combined = [];
+  try {
+    const r = await fetch('/api/testimonials');
+    const d = await r.json();
+    combined = (d && d.testimonials) || [];
+  } catch(e) { combined = testimonialStorage; }
+  if(!combined.length){
+    container.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#9ca3af">Aucun avis pour le moment.</p>';
+    const a=document.getElementById('avgRating'); if(a) a.textContent='—';
+    const c=document.getElementById('totalReviews'); if(c) c.textContent='0 avis';
+    return;
+  }
 
   const avgRating = combined.reduce((s,t)=>s+t.rating,0)/combined.length;
   const totalRev = combined.length;
@@ -853,7 +854,7 @@ function renderTestimonials() {
 
 function openTestimonialModal() {
   const user = Auth.getUser();
-  if(!user) { alert('Connectez-vous pour laisser un avis.'); location.href='login.html'; return; }
+  if(!user) { alert('Connectez-vous pour laisser un avis.'); location.href='/features/auth/login.html'; return; }
   document.getElementById('testimonialModal').classList.add('open');
 }
 
@@ -927,7 +928,8 @@ document.addEventListener('DOMContentLoaded', ()=>{
   </div>
 </div>
 
-    <script src="js/chatbot.js"></script>
+    <script src="/features/home/home.js"></script>
+    <script src="/features/chatbot/chatbot.js"></script>
 <div id="scrollBar" style="position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#facc15,#f59e0b);width:0%;z-index:9999;pointer-events:none;transition:width .1s"></div>
 <button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed;bottom:96px;right:24px;width:44px;height:44px;background:#111827;color:#facc15;border:none;border-radius:50%;font-size:20px;cursor:pointer;z-index:9000;opacity:0;transform:translateY(10px);transition:.3s;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.25)">↑</button>
 <a href="https://wa.me/213000000000?text=Bonjour%20Chalet%20Mobile" target="_blank" style="position:fixed;bottom:150px;right:24px;width:50px;height:50px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:9000;box-shadow:0 4px 18px rgba(37,211,102,.5);text-decoration:none;transition:transform .2s" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform=''">

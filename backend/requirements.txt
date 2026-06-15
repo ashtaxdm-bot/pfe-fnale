@@ -7,4 +7,5 @@ werkzeug==3.0.3
 python-dotenv==1.0.1
 # MySQL (optionnel — si MySQL Server est installé)
 PyMySQL==1.1.0
+# Assistant IA (chatbot) — proxy Groq côté serveur via urllib (stdlib), aucune dépendance requise
 # SQLite est inclus dans Python — pas besoin d'installation
