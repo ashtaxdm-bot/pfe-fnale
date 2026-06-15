@@ -249,6 +249,10 @@ const Auth = (function () {
   };
 })();
 
+// Exposer le module sur window pour les autres scripts (chatbot, api.js, include.js).
+// Un `const` global n'est PAS attaché à window — sans ça, window.Auth est undefined.
+window.Auth = Auth;
+
 // Auto-update navbar on load
 document.addEventListener("DOMContentLoaded", function () {
   Auth.updateNavbar();

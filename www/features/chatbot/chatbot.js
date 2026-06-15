@@ -1517,6 +1517,24 @@
   }
 
   // ══════════════════════════════════════════════════════════════
+  // AUTHENTIFICATION REQUISE (devis / contact agent)
+  // ══════════════════════════════════════════════════════════════
+  // Ces actions envoient des données réelles aux agents : on exige une
+  // connexion pour disposer d'un nom + email vérifiés (l'agent peut répondre).
+  function ensureLoggedIn(introMsg) {
+    if (window.Auth && Auth.isLoggedIn()) return true;
+    addMsg(
+      introMsg ||
+        "🔐 Pour cette action, connectez-vous à votre compte. C'est rapide ! 🙂",
+    );
+    addChips([
+      { label: "🔐 Se connecter", value: "__login" },
+      { label: "📝 Créer un compte", value: "__register" },
+    ]);
+    return false;
+  }
+
+  // ══════════════════════════════════════════════════════════════
   // FLUX DEVIS
   // ══════════════════════════════════════════════════════════════
   const DEVIS_STEPS = [
@@ -1542,6 +1560,12 @@
   ];
 
   function startDevis() {
+    if (
+      !ensureLoggedIn(
+        "📋 Pour demander un devis et le suivre dans votre espace, connectez-vous d'abord — c'est rapide ! 🙂",
+      )
+    )
+      return;
     STATE.flow = "devis";
     STATE.devis = {};
     STATE.devisStep = 0;
@@ -1611,8 +1635,10 @@
   async function submitDevis() {
     setProgress(100);
     const d = STATE.devis;
+    const est = estimateModelPrice(d.modele);
+    const estTxt = est ? est.toLocaleString("fr-FR") + " DA" : "Sur devis";
     addMsg(
-      `✅ <b>Récapitulatif :</b><br><table class="cm-table"><tr><td>👤 Nom</td><td style="font-weight:700">${esc(d.nom || "—")}</td></tr><tr><td>📞 Tél</td><td style="font-weight:700">${esc(d.tel || "—")}</td></tr><tr><td>📍 Wilaya</td><td style="font-weight:700">${esc(d.wilaya || "—")}</td></tr><tr><td>🏡 Modèle</td><td style="font-weight:700">${esc(d.modele || "—")}</td></tr><tr><td>📅 Visite</td><td style="font-weight:700">${esc(d.visite || "Non")}</td></tr></table>`,
+      `✅ <b>Récapitulatif :</b><br><table class="cm-table"><tr><td>👤 Nom</td><td style="font-weight:700">${esc(d.nom || "—")}</td></tr><tr><td>📞 Tél</td><td style="font-weight:700">${esc(d.tel || "—")}</td></tr><tr><td>📍 Wilaya</td><td style="font-weight:700">${esc(d.wilaya || "—")}</td></tr><tr><td>🏡 Modèle</td><td style="font-weight:700">${esc(d.modele || "—")}</td></tr><tr><td>💰 Devis estimé</td><td class="cm-price">${estTxt}</td></tr><tr><td>📅 Visite</td><td style="font-weight:700">${esc(d.visite || "Non")}</td></tr></table><div style="font-size:11px;color:#7A8BA0;margin-top:6px">Estimation indicative basée sur le modèle. L'agent confirmera le montant final avec les options.</div>`,
     );
     addChips([
       { label: "✅ Confirmer et envoyer", value: "__confirm_devis" },
@@ -1621,16 +1647,30 @@
     ]);
   }
 
+  // Estime le prix (en DA) à partir du modèle choisi : base_price est en millions.
+  function estimateModelPrice(modelName) {
+    if (!modelName || !CATALOG.length) return 0;
+    const n = String(modelName).toLowerCase().trim();
+    let c = CATALOG.find((x) => n.includes(String(x.name).toLowerCase()));
+    if (!c) c = CATALOG.find((x) => String(x.name).toLowerCase().includes(n));
+    return c && c.price ? Math.round(Number(c.price) * 1000000) : 0;
+  }
+
   async function confirmDevis() {
-    showTyping();
-    await sleep(900);
-    hideTyping();
-    const d = STATE.devis;
-    const user = window.Auth ? Auth.getUser() : null;
-    const email = user?.email || d.email || "client@chaletmobile.dz";
     const tok = window.Auth ? Auth.getToken() : null;
+    const user = window.Auth ? Auth.getUser() : null;
+    if (!tok || !user) {
+      ensureLoggedIn(
+        "⚠️ Votre session a expiré. Reconnectez-vous pour envoyer votre demande.",
+      );
+      return;
+    }
+    showTyping();
+    const d = STATE.devis;
+    const email = (user.email || d.email || "").toLowerCase();
+    const estPrice = estimateModelPrice(d.modele);
     const payload = {
-      client_name: d.nom || user?.full_name || "Client",
+      client_name: d.nom || user.full_name || "Client",
       phone: d.tel || "",
       email,
       wilaya: d.wilaya || "",
@@ -1638,57 +1678,57 @@
       chalet_type: "mobile",
       message:
         (d.message || "") + (d.visite === "Oui" ? " [VISITE DEMANDÉE]" : ""),
-      total_price: 0,
+      total_price: estPrice,
       status: "Nouveau",
-      visite_requested: d.visite === "Oui",
       source: "chatbot",
-      created_at: new Date().toISOString(),
     };
-    const newQ = { ...payload, id: Date.now() };
+    // Envoi RÉEL au backend — on vérifie la réponse avant d'annoncer un succès.
+    let ok = false,
+      quote = null,
+      errMsg = "";
     try {
-      const key = "cm_my_quotes_" + email;
-      const saved = JSON.parse(localStorage.getItem(key) || "[]");
-      saved.push(newQ);
-      localStorage.setItem(key, JSON.stringify(saved));
-    } catch (e) {}
-    try {
-      await fetch("/api/quotes/submit", {
+      const r = await fetch("/api/quotes/submit", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: "Bearer " + (tok || ""),
+          Authorization: "Bearer " + tok,
         },
         body: JSON.stringify(payload),
       });
+      const j = await r.json().catch(() => ({}));
+      ok = r.ok && j.success;
+      quote = j.quote || null;
+      if (!ok) errMsg = j.message || "Erreur " + r.status;
+    } catch (e) {
+      errMsg = "Connexion au serveur impossible.";
+    }
+    hideTyping();
+    if (!ok) {
+      addMsg(
+        `<div style="background:#FEF2F2;border:1px solid #FCA5A5;border-radius:14px;padding:12px 14px;color:#991B1B;font-size:13px">⚠️ Votre demande n'a pas pu être envoyée.<br><span style="font-size:11.5px;opacity:.85">${esc(errMsg)}</span></div>`,
+      );
+      addChips([
+        { label: "🔄 Réessayer", value: "__confirm_devis" },
+        { label: "👤 Contacter un agent", value: "__agent" },
+      ]);
+      return;
+    }
+    // Succès — copie locale (le suivi client lit le localStorage, l'API étant réservée au staff)
+    const qid = quote && quote.id ? quote.id : Date.now();
+    try {
+      const key = "cm_my_quotes_" + email;
+      const saved = JSON.parse(localStorage.getItem(key) || "[]");
+      saved.push(
+        quote || { ...payload, id: qid, created_at: new Date().toISOString() },
+      );
+      localStorage.setItem(key, JSON.stringify(saved));
     } catch (e) {}
     try {
-      const notifs = JSON.parse(
-        localStorage.getItem("cm_agent_notifs") || "[]",
-      );
-      notifs.unshift({
-        type: "new_quote",
-        id: newQ.id,
-        dv: "DV-" + String(newQ.id).slice(-4).padStart(4, "0"),
-        client: payload.client_name,
-        email,
-        model: payload.model,
-        wilaya: payload.wilaya,
-        visite: d.visite === "Oui",
-        source: "chatbot",
-        date: new Date().toISOString(),
-        read: false,
-      });
-      localStorage.setItem(
-        "cm_agent_notifs",
-        JSON.stringify(notifs.slice(0, 100)),
-      );
-      try {
-        const bc = new BroadcastChannel("chalet_mobile_sync");
-        bc.postMessage({ type: "new_quote" });
-        bc.close();
-      } catch (e) {}
+      const bc = new BroadcastChannel("chalet_mobile_sync");
+      bc.postMessage({ type: "new_quote" });
+      bc.close();
     } catch (e) {}
-    const dvNum = "DV-" + String(newQ.id).slice(-4).padStart(4, "0");
+    const dvNum = "DV-" + String(qid).padStart(4, "0");
     addMsg(
       `<div class="cm-success"><div class="cm-si">🎉</div><p>Demande envoyée avec succès !</p><div class="cm-sub2">Numéro de dossier : <b>${dvNum}</b><br>Un agent vous contacte sous <b>24h</b> au <b>${esc(d.tel || "numéro fourni")}</b>.<br>${d.visite === "Oui" ? "📅 Une visite sera programmée avec vous." : ""}</div></div>`,
     );
@@ -1715,6 +1755,12 @@
   ];
 
   function startAgent() {
+    if (
+      !ensureLoggedIn(
+        "👤 Pour contacter un agent et recevoir sa réponse, connectez-vous d'abord 🙂",
+      )
+    )
+      return;
     STATE.flow = "agent";
     STATE.agent = {};
     STATE.agentStep = 0;
@@ -1761,61 +1807,61 @@
   }
 
   async function submitAgent() {
-    showTyping();
-    await sleep(700);
-    hideTyping();
-    const ag = STATE.agent;
+    const tok = window.Auth ? Auth.getToken() : null;
     const user = window.Auth ? Auth.getUser() : null;
-    const email = user?.email || ag.email || "";
+    if (!tok || !user) {
+      ensureLoggedIn(
+        "⚠️ Votre session a expiré. Reconnectez-vous pour contacter un agent.",
+      );
+      return;
+    }
+    showTyping();
+    const ag = STATE.agent;
+    const email = (user.email || ag.email || "").toLowerCase();
+    // ContactMessage n'a pas de champ "sujet" → on l'intègre au message.
+    const payload = {
+      name: ag.nom || user.full_name || "Client",
+      email,
+      phone: ag.tel || "",
+      wilaya: "",
+      message: "Sujet : " + (ag.sujet || "Question") + "\n\n" + (ag.message || ""),
+    };
+    // Envoi RÉEL au backend (/api/contact) — visible dans le tableau de bord agent.
+    let ok = false,
+      errMsg = "";
     try {
-      const contacts = JSON.parse(localStorage.getItem("cm_contacts") || "[]");
-      contacts.unshift({
-        id: Date.now(),
-        name: ag.nom,
-        email,
-        phone: ag.tel,
-        subject: ag.sujet,
-        message: ag.message,
-        source: "chatbot",
-        status: "non_lu",
-        created_at: new Date().toISOString(),
+      const r = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + tok,
+        },
+        body: JSON.stringify(payload),
       });
-      localStorage.setItem(
-        "cm_contacts",
-        JSON.stringify(contacts.slice(0, 200)),
+      const j = await r.json().catch(() => ({}));
+      ok = r.ok && j.success;
+      if (!ok) errMsg = j.message || "Erreur " + r.status;
+    } catch (e) {
+      errMsg = "Connexion au serveur impossible.";
+    }
+    hideTyping();
+    if (!ok) {
+      addMsg(
+        `<div style="background:#FEF2F2;border:1px solid #FCA5A5;border-radius:14px;padding:12px 14px;color:#991B1B;font-size:13px">⚠️ Votre message n'a pas pu être envoyé.<br><span style="font-size:11.5px;opacity:.85">${esc(errMsg)}</span></div>`,
       );
-    } catch (e) {}
+      addChips([
+        { label: "🔄 Réessayer", value: "__retry_agent" },
+        { label: "🏠 Retour", value: "__menu" },
+      ]);
+      return;
+    }
     try {
-      const notifs = JSON.parse(
-        localStorage.getItem("cm_agent_notifs") || "[]",
-      );
-      notifs.unshift({
-        type: "message",
-        id: Date.now(),
-        client: ag.nom || "—",
-        email,
-        tel: ag.tel || "—",
-        sujet: ag.sujet || "Sans sujet",
-        message: ag.message || "",
-        model: "—",
-        wilaya: "—",
-        dv: null,
-        source: "chatbot",
-        date: new Date().toISOString(),
-        read: false,
-      });
-      localStorage.setItem(
-        "cm_agent_notifs",
-        JSON.stringify(notifs.slice(0, 100)),
-      );
-      try {
-        const bc = new BroadcastChannel("chalet_mobile_sync");
-        bc.postMessage({ type: "new_message" });
-        bc.close();
-      } catch (e) {}
+      const bc = new BroadcastChannel("chalet_mobile_sync");
+      bc.postMessage({ type: "new_message" });
+      bc.close();
     } catch (e) {}
     addMsg(
-      `<div class="cm-success"><div class="cm-si">📨</div><p>Message transmis à notre équipe !</p><div class="cm-sub2">Sujet : <b>${esc(ag.sujet)}</b><br>Réponse sous 24h au <b>${esc(ag.tel || "numéro fourni")}</b>.</div></div>`,
+      `<div class="cm-success"><div class="cm-si">📨</div><p>Message transmis à notre équipe !</p><div class="cm-sub2">Sujet : <b>${esc(ag.sujet || "Question")}</b><br>Un agent traite votre demande et vous recontacte sous <b>24h</b> au <b>${esc(ag.tel || "numéro fourni")}</b>.</div></div>`,
     );
     addChips([
       { label: "🏠 Retour", value: "__menu" },
@@ -1911,6 +1957,24 @@ RÈGLES :
       __suivi: () => {
         STATE.busy = false;
         window.location.href = "/features/client-tracking/suivi-client.html";
+      },
+      __login: () => {
+        STATE.busy = false;
+        try {
+          sessionStorage.setItem("cm_redirect_after_login", location.href);
+        } catch (e) {}
+        window.location.href = "/features/auth/login.html";
+      },
+      __register: () => {
+        STATE.busy = false;
+        try {
+          sessionStorage.setItem("cm_redirect_after_login", location.href);
+        } catch (e) {}
+        window.location.href = "/features/auth/register.html";
+      },
+      __retry_agent: () => {
+        STATE.busy = false;
+        submitAgent();
       },
       __modeles: () => {
         STATE.busy = false;
