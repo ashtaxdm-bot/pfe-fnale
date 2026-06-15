@@ -25,8 +25,7 @@
     BOT_EMOJI: "🏡",
     USER_EMOJI: "👤",
     COMPANY: "Chalet Mobile 🇩🇿",
-    API_URL: "https://api.anthropic.com/v1/messages",
-    MODEL: "claude-sonnet-4-20250514",
+    // L'IA est appelée via le proxy serveur /api/chat (la clé reste côté serveur).
     MAX_TOKENS: 500,
     TYPING_MIN: 500,
     TYPING_MAX: 1200,
@@ -2017,7 +2016,25 @@ RÈGLES :
       return;
     }
 
-    // Détection NLP
+    // ── IA D'ABORD : Nour répond comme une vraie IA à TOUT message libre ──
+    // (les boutons __commandes et les formulaires devis/agent sont déjà gérés au-dessus)
+    showTyping();
+    const aiReply = await askClaude(text);
+    hideTyping();
+    if (aiReply) {
+      addMsg(fmt(aiReply));
+      STATE.history.push({ r: "user", c: text }, { r: "assistant", c: aiReply });
+      _saveHistory(STATE.history);
+      addChips([
+        { label: "📋 Demander un devis", value: "__devis" },
+        { label: "🏡 Voir les modèles", value: "__modeles" },
+        { label: "👤 Parler à un agent", value: "__agent" },
+      ]);
+      STATE.busy = false;
+      return;
+    }
+
+    // ── IA indisponible → moteur de règles local (secours hors-ligne) ──
     const { intent, confidence, budget } = detect(text);
     const delay = Math.min(CFG.TYPING_MIN + text.length * 14, CFG.TYPING_MAX);
     showTyping();
@@ -2113,32 +2130,18 @@ RÈGLES :
       return;
     }
 
-    // Claude API fallback
-    showTyping();
-    const ai = await askClaude(text);
-    hideTyping();
-    if (ai) {
-      addMsg(fmt(ai));
-      STATE.history.push({ r: "user", c: text }, { r: "assistant", c: ai });
-      _saveHistory(STATE.history);
-      addChips([
-        { label: "📋 Demander un devis", value: "__devis" },
-        { label: "👤 Contacter un agent", value: "__agent" },
-        { label: "🏡 Voir les modèles", value: "__modeles" },
-      ]);
-    } else {
-      const fallbacks = [
-        "Je suis là pour vous aider à trouver le chalet parfait ! Dites-moi votre usage prévu. 😊",
-        "Bonne question ! Demandez un devis gratuit ou contactez notre équipe — réponse sous 24h. ⚡",
-        "Notre gamme : de 135M DA (Compact) à 450M DA (Luxe). Quel est votre projet ?",
-      ];
-      addMsg(fallbacks[Math.floor(Math.random() * fallbacks.length)]);
-      addChips([
-        { label: "🎯 Recommandation personnalisée", value: "__profil" },
-        { label: "🏡 Voir les modèles", value: "__modeles" },
-        { label: "📋 Devis gratuit", value: "__devis" },
-      ]);
-    }
+    // IA déjà tentée plus haut (indisponible) → réponse de secours locale
+    const fallbacks = [
+      "Je suis là pour vous aider à trouver le chalet parfait ! Dites-moi votre usage prévu. 😊",
+      "Bonne question ! Demandez un devis gratuit ou contactez notre équipe — réponse sous 24h. ⚡",
+      "Notre gamme : de 135M DA (Compact) à 450M DA (Luxe). Quel est votre projet ?",
+    ];
+    addMsg(fallbacks[Math.floor(Math.random() * fallbacks.length)]);
+    addChips([
+      { label: "🎯 Recommandation personnalisée", value: "__profil" },
+      { label: "🏡 Voir les modèles", value: "__modeles" },
+      { label: "📋 Devis gratuit", value: "__devis" },
+    ]);
     STATE.busy = false;
   }
 
@@ -2177,7 +2180,7 @@ RÈGLES :
       <div class="cm-av"><div class="cm-av-ring"></div>${CFG.BOT_EMOJI}</div>
       <div class="cm-info">
         <div class="cm-name">${CFG.BOT_NAME} — ${CFG.BOT_TITLE}</div>
-        <div class="cm-sub">Chalet Mobile 🇩🇿 · IA Claude</div>
+        <div class="cm-sub">Chalet Mobile 🇩🇿 · Assistant IA</div>
         <div class="cm-online"><div class="cm-dot"></div>En ligne · Répond instantanément</div>
       </div>
       <div id="cmHeadActions">
@@ -2192,7 +2195,7 @@ RÈGLES :
         <input id="cmIn" type="text" placeholder="Écrivez votre message…" autocomplete="off" maxlength="500" aria-label="Votre message"/>
         <button id="cmSend" aria-label="Envoyer">➤</button>
       </div>
-      <div id="cmPowered">${CFG.COMPANY} · Propulsé par <span>IA Claude</span></div>
+      <div id="cmPowered">${CFG.COMPANY} · Propulsé par <span>Assistant IA</span></div>
     </div>
   </div>`;
     document.body.appendChild(wrap);

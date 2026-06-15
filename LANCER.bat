@@ -14,7 +14,7 @@ echo.
 cd /d "%~dp0backend"
 
 echo  [1/2] Installation des dependances Python...
-pip install flask flask-sqlalchemy flask-jwt-extended flask-cors pymysql python-dotenv werkzeug anthropic -q
+pip install flask flask-sqlalchemy flask-jwt-extended flask-cors pymysql python-dotenv werkzeug -q
 echo       OK
 echo.
 

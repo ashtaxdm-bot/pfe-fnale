@@ -1,4 +1,4 @@
-import os
+import os, json, urllib.request, urllib.error
 from flask import Blueprint, request, jsonify
 from models.catalog_model import CatalogModel
 
@@ -6,8 +6,9 @@ chat_bp = Blueprint("chat", __name__, url_prefix="/api")
 
 def _c(v): return str(v or "").strip()
 
-# Modèle Claude utilisé par l'assistant (voir claude-api).
-CHAT_MODEL = "claude-opus-4-8"
+# Assistant IA via Groq (gratuit, compatible OpenAI). Clé: GROQ_API_KEY (console.groq.com).
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_MODEL = "llama-3.3-70b-versatile"   # modèle gratuit, bon niveau
 MAX_TOKENS = 500
 
 def _system_prompt():
@@ -15,7 +16,7 @@ def _system_prompt():
     try:
         models = (CatalogModel.query.filter_by(active=True)
                   .order_by(CatalogModel.sort_order.asc(), CatalogModel.id.asc()).all())
-        lignes = [f"- {m.name} {m.size_m2 or ''} → {m.base_price}M DA "
+        lignes = [f"- {m.name} {m.size_m2 or ''} -> {m.base_price}M DA "
                   f"({(m.type or 'chalet')}, {m.rooms or 0}ch)" for m in models]
         catalogue = "\n".join(lignes) if lignes else "(catalogue indisponible)"
     except Exception:
@@ -36,7 +37,7 @@ def _system_prompt():
 
 @chat_bp.route("/chat", methods=["POST"])
 def chat():
-    """Proxy IA (Claude) côté serveur : la clé API reste sur le serveur.
+    """Proxy IA (Groq) côté serveur : la clé reste sur le serveur.
     Renvoie toujours 200 ; le frontend retombe sur ses réponses locales si reply est absent."""
     d = request.get_json() or {}
     message = _c(d.get("message"))
@@ -44,40 +45,43 @@ def chat():
     if not message:
         return jsonify({"success": False, "reply": None, "message": "Message requis."}), 400
 
-    key = (os.getenv("ANTHROPIC_API_KEY", "") or "").strip()
+    key = (os.getenv("GROQ_API_KEY", "") or "").strip()
     if not key:
         return jsonify({"success": False, "configured": False, "reply": None,
-                        "message": "Assistant IA non configuré (ANTHROPIC_API_KEY manquante dans backend/.env)."}), 200
+                        "message": "Assistant IA non configuré (GROQ_API_KEY manquante dans backend/.env)."}), 200
 
-    try:
-        import anthropic
-    except ImportError:
-        return jsonify({"success": False, "configured": False, "reply": None,
-                        "message": "SDK 'anthropic' non installé (pip install anthropic)."}), 200
-
-    # Historique : derniers messages {role: user|assistant, content}
-    msgs = []
+    # Messages au format OpenAI (system + historique + message courant)
+    msgs = [{"role": "system", "content": _system_prompt()}]
     if isinstance(history, list):
         for h in history[-8:]:
-            if not isinstance(h, dict):
-                continue
-            role = h.get("role")
-            content = _c(h.get("content"))
-            if role in ("user", "assistant") and content:
-                msgs.append({"role": role, "content": content})
+            if isinstance(h, dict):
+                role = h.get("role"); content = _c(h.get("content"))
+                if role in ("user", "assistant") and content:
+                    msgs.append({"role": role, "content": content})
     msgs.append({"role": "user", "content": message})
 
+    payload = json.dumps({
+        "model": GROQ_MODEL,
+        "messages": msgs,
+        "max_tokens": MAX_TOKENS,
+        "temperature": 0.6,
+    }).encode("utf-8")
+    req = urllib.request.Request(GROQ_URL, data=payload, method="POST", headers={
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + key,
+        # User-Agent explicite : Cloudflare (devant api.groq.com) bloque "Python-urllib" (erreur 1010).
+        "User-Agent": "ChaletMobile/1.0 (+flask)",
+        "Accept": "application/json",
+    })
     try:
-        client = anthropic.Anthropic(api_key=key)
-        resp = client.messages.create(
-            model=CHAT_MODEL,
-            max_tokens=MAX_TOKENS,
-            system=_system_prompt(),
-            messages=msgs,
-        )
-        reply = "".join(
-            getattr(b, "text", "") for b in resp.content if getattr(b, "type", "") == "text"
-        ).strip()
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = json.loads(r.read().decode("utf-8"))
+        reply = ((data.get("choices") or [{}])[0].get("message", {}) or {}).get("content", "").strip()
         return jsonify({"success": True, "configured": True, "reply": reply or None}), 200
+    except urllib.error.HTTPError as e:
+        try: detail = e.read().decode("utf-8")
+        except Exception: detail = str(e)
+        return jsonify({"success": False, "configured": True, "reply": None,
+                        "message": f"Groq {e.code}: {detail[:300]}"}), 200
     except Exception as e:
         return jsonify({"success": False, "configured": True, "reply": None, "message": str(e)}), 200
