@@ -2328,55 +2328,38 @@
         return (admin || staffContacts[0]).id;
       }
 
-      async function renderChat(qid) {
+      // Discussion liée au DOSSIER (devis) — même canal que l'espace agent :
+      // localStorage "cm_q_msgs_<id>" (shape {from,name,text,time,date}).
+      // L'agent répond via son dossier → la réponse s'affiche ici, et vice-versa.
+      function renderChat(qid) {
         const el = document.getElementById("mChat");
         if (!el) return;
-        if (!staffContacts.length) await loadStaffContacts();
-        const q = (allD || []).find((x) => x.id === qid) || curQ;
-        const rid = recipientFor(q);
-        if (!rid || !user || !user.id) {
-          el.innerHTML = '<div style="text-align:center;color:var(--muted);padding:24px;font-size:13px">Messagerie indisponible.</div>';
+        const ms = loadMs(qid);
+        if (!ms.length) {
+          el.innerHTML = '<div style="text-align:center;color:var(--muted);padding:24px;font-size:13px"><div style="font-size:28px;opacity:.3;margin-bottom:8px">💬</div>Aucun message pour l\'instant.<br><small>Envoyez un message, votre agent répondra rapidement.</small></div>';
           return;
         }
-        window._chatRecipient = rid;
-        let all = [];
-        try {
-          const d = await api.get("/internal/messages");
-          const me = user.id;
-          all = (d.messages || []).filter(
-            (m) => (m.sender_id === me && m.receiver_id === rid) ||
-                   (m.receiver_id === me && m.sender_id === rid));
-        } catch (e) {
-          el.innerHTML = '<div style="text-align:center;color:var(--muted);padding:24px;font-size:13px">Impossible de charger la messagerie.</div>';
-          return;
-        }
-        if (!all.length) {
-          el.innerHTML = '<div style="text-align:center;color:var(--muted);padding:24px;font-size:13px"><div style="font-size:28px;opacity:.3;margin-bottom:8px">💬</div>Aucun message pour l\'instant.<br><small>Envoyez un message, l\'équipe répondra rapidement.</small></div>';
-          return;
-        }
-        const me = user.id;
-        el.innerHTML = all.map((m) => {
-          const isMe = m.sender_id === me;
-          const ts = new Date(m.created_at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-          return `<div style="display:flex;flex-direction:column;align-items:${isMe ? "flex-end" : "flex-start"};margin:6px 0;gap:2px">
-      <div class="${isMe ? "msg-me" : "msg-ag"}">${esc(m.content)}</div>
-      <div class="msg-meta" style="text-align:${isMe ? "right" : "left"}">${isMe ? "<b>Vous</b>" : esc(m.sender_name || "Équipe")} · ${ts}</div>
+        el.innerHTML = ms
+          .map((m) => {
+            const isMe = m.from === "client";
+            return `<div style="display:flex;flex-direction:column;align-items:${isMe ? "flex-end" : "flex-start"};margin:6px 0;gap:2px">
+      <div class="${isMe ? "msg-me" : "msg-ag"}">${esc(m.text || "")}</div>
+      <div class="msg-meta" style="text-align:${isMe ? "right" : "left"}">${isMe ? "<b>Vous</b>" : esc(m.name || "Agent")} · ${m.time || ""}</div>
     </div>`;
-        }).join("");
+          })
+          .join("");
         el.scrollTop = el.scrollHeight;
       }
 
-      async function sendMsg() {
+      function sendMsg() {
         const inp = document.getElementById("mChatInput");
         const t = (inp?.value || "").trim();
-        if (!t) return;
-        const rid = window._chatRecipient || recipientFor(curQ);
-        if (!rid) { toast("Messagerie indisponible.", "err"); return; }
+        if (!t || !curQ) return;
         inp.value = "";
-        try {
-          await api.post("/internal/messages", { receiver_id: rid, content: t });
-          renderChat(curQ ? curQ.id : null);
-        } catch (e) { toast("Erreur d'envoi.", "err"); }
+        saveMs(curQ.id, "client", t);
+        // garder le cache local du dossier à jour (badge "messages")
+        if (curQ) curQ._ms = loadMs(curQ.id);
+        renderChat(curQ.id);
       }
 
       function goModifier() {

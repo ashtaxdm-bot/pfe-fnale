@@ -1330,11 +1330,14 @@ function doLogoutIndex(){ Auth.logout(); }
     const clientWilayaSelect = document.getElementById("clientWilaya");
     const formError = document.getElementById("formError");
 
-    const mobileModels = [
+    // Modèles de secours si l'API est indisponible — remplacés par le
+    // catalogue RÉEL (/api/models) au chargement (voir loadCatalogModels()).
+    let mobileModels = [
       {name:"Mobile Basic",price:239000000},
       {name:"Mobile Medium",price:269000000},
       {name:"Mobile Premium",price:289000000}
     ];
+    window.__modelsReady = false;
 
     let basePrice = 0;
     const pricePerM2 = 38000;
@@ -1401,7 +1404,32 @@ function doLogoutIndex(){ Auth.logout(); }
       if(e.target.classList.contains("optionCheckbox")) updateTotal();
     });
 
-    populateModels();
+    // Charge les modèles RÉELS depuis le catalogue (source de vérité MySQL)
+    // pour que le simulateur soit synchronisé avec la galerie et les devis.
+    // base_price est exprimé en MILLIONS de DA → ×1 000 000 pour le prix réel.
+    async function loadCatalogModels() {
+      try {
+        const r = await fetch('/api/models');
+        const d = await r.json();
+        const list = (d && d.models) || [];
+        const mapped = list
+          .filter(m => m && m.name)
+          .map(m => ({
+            name: String(m.name).trim(),
+            price: Math.round((Number(m.base_price) || 0) * 1000000),
+            slug: m.slug,
+          }));
+        if (mapped.length) mobileModels = mapped;
+      } catch (e) {
+        /* on garde les modèles de secours */
+      }
+      window.__modelsReady = true;
+      // Re-peupler le menu si l'on est en mode "mobile" (choix d'un modèle)
+      if (!typeSelect || typeSelect.value === 'mobile') populateModels();
+    }
+
+    populateModels();        // affichage immédiat (secours)
+    loadCatalogModels();     // remplace par le catalogue réel (async)
     updateCardStates();
 
     const imageModal = document.getElementById("imageModal");
@@ -2356,9 +2384,15 @@ function doLogoutIndex(){ Auth.logout(); }
 
       function doPrefill(attempt) {
         attempt = attempt || 0;
-        if (attempt > 25) return;
+        if (attempt > 40) return;
         const mEl = document.getElementById('modelSelect');
         if (!mEl || mEl.options.length === 0) {
+          return setTimeout(function() { doPrefill(attempt + 1); }, 100);
+        }
+        // Attendre que le catalogue RÉEL soit chargé, sinon on risque de
+        // sélectionner un modèle de secours (ex. "Mobile Basic") au lieu du
+        // vrai modèle du devis (ex. "Chalet Compact").
+        if (!window.__modelsReady) {
           return setTimeout(function() { doPrefill(attempt + 1); }, 100);
         }
         const typeEl = document.getElementById('typeSelect');

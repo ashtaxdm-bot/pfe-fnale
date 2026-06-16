@@ -2714,7 +2714,9 @@
           var notifs = [];
           CL.forEach(function (cl, i) {
             var prix = PX[i] * 1000000;
-            var id = 1700000000000 + i * 86400000;
+            // ID court (4 chiffres) → DV-9001…9012 ; cohérent avec openQ (padStart)
+            // et avec le n° affiché dans la cloche (slice(-4)). Évite les "DV-0000".
+            var id = 9001 + i;
             var st = ST[i];
             var created = d(i * 4 + 1);
             var q = {
@@ -3625,6 +3627,10 @@
         } catch (e) {
           fromLS();
         }
+        // Reconstruire la cloche depuis les données réelles chargées
+        try {
+          syncAgentNotifs();
+        } catch (e) {}
       }
 
       function _s(id, v) {
@@ -5486,6 +5492,138 @@ ${vers.length ? `<h3>Versements reçus</h3><table><tr><th>Date</th><th>Montant</
         localStorage.setItem("cm_agent_notifs", JSON.stringify(notifs));
         updateNotifBadge();
         renderNotifPanel();
+      }
+
+      // Focus + scroll-to a reply input (after the modal animation).
+      function focusReplyInput(id) {
+        const t = document.getElementById(id);
+        if (!t) return;
+        try {
+          t.focus();
+          t.scrollIntoView({ block: "center", behavior: "smooth" });
+        } catch (e) {}
+      }
+
+      // « Répondre » depuis la cloche : ouvre dynamiquement le bon dossier/contact
+      // selon le type de notification, et place l'agent sur la zone de réponse.
+      function replyFromNotif(idx, e) {
+        if (e) e.stopPropagation();
+        const notifs = JSON.parse(
+          localStorage.getItem("cm_agent_notifs") || "[]",
+        );
+        const n = notifs[idx];
+        if (!n) return;
+        // Marquer lu
+        n.read = true;
+        localStorage.setItem("cm_agent_notifs", JSON.stringify(notifs));
+        updateNotifBadge();
+        // Fermer le panneau
+        notifPanelOpen = false;
+        const panel = document.getElementById("notifPanel");
+        if (panel) panel.style.display = "none";
+
+        // ── Message de contact → modale contact + zone de réponse ──
+        if (n.type === "message") {
+          const cid = n.contactId != null ? n.contactId : n.id;
+          let c =
+            (allC || []).find((x) => x.id === cid) ||
+            (allC || []).find(
+              (x) =>
+                (x.email || "") === (n.email || "") &&
+                (x.subject || "") === (n.sujet || ""),
+            );
+          switchView("contacts");
+          setTimeout(() => {
+            if (c && typeof openC === "function") {
+              openC(c.id);
+              focusReplyInput("cmReply");
+            }
+          }, 250);
+          return;
+        }
+
+        // ── Devis (nouveau / modifié / annulé) → dossier sur l'onglet Messages ──
+        const q = (allQ || []).find((x) => x.id === n.id);
+        if (q && typeof openQ === "function") {
+          openQ(n.id);
+          if (typeof swQT === "function") swQT("messages");
+          focusReplyInput("qm-msg-input");
+        } else {
+          // Repli : aller à la liste des devis et rechercher le n° DV
+          goToQuoteFromNotif(null, idx);
+        }
+      }
+
+      // Reconstruit dynamiquement les notifications de la cloche à partir des
+      // données RÉELLES chargées (allQ = devis DB ou démo, allC = messages).
+      // Chaque notification pointe ainsi vers un devis/contact réellement
+      // ouvrable → « Répondre » et « Voir » fonctionnent toujours.
+      function syncAgentNotifs() {
+        // Préserver l'état "lu" précédent (clé type:id)
+        const prevRead = {};
+        try {
+          JSON.parse(localStorage.getItem("cm_agent_notifs") || "[]").forEach(
+            (n) => {
+              prevRead[(n.type || "new_quote") + ":" + n.id] = !!n.read;
+            },
+          );
+        } catch (e) {}
+
+        const notifs = [];
+
+        // 1) Devis « Nouveau » (à traiter) — id réel → openQ() résout toujours
+        (allQ || []).forEach((q) => {
+          if (!q || !q.id) return;
+          const st = loadQExtra(q.id).status || q.status || "Nouveau";
+          if (st !== "Nouveau") return;
+          const key = "new_quote:" + q.id;
+          notifs.push({
+            type: "new_quote",
+            id: q.id,
+            dv: "DV-" + String(q.id).padStart(4, "0"),
+            client: q.client_name || "—",
+            email: q.email || "",
+            model: q.model || q.chalet_type || "—",
+            wilaya: q.wilaya || "—",
+            source: q.source || "direct",
+            date: q.created_at || new Date().toISOString(),
+            read: prevRead[key] || false,
+          });
+        });
+
+        // 2) Messages de contact non lus — id réel → openC() résout toujours
+        (allC || []).forEach((c) => {
+          if (!c || !c.id) return;
+          if (c.status && c.status !== "non_lu") return;
+          const key = "message:" + c.id;
+          notifs.push({
+            type: "message",
+            id: c.id,
+            contactId: c.id,
+            client: c.name || "—",
+            email: c.email || "",
+            sujet: c.subject || c.sujet || "Message",
+            message: c.message || "",
+            date: c.created_at || new Date().toISOString(),
+            read: prevRead[key] || false,
+          });
+        });
+
+        // 3) Conserver les évènements client (modification / annulation) encore valides
+        try {
+          JSON.parse(localStorage.getItem("cm_agent_notifs") || "[]").forEach(
+            (n) => {
+              if (n.type === "modification" || n.type === "cancel") {
+                if ((allQ || []).some((q) => q.id === n.id)) notifs.push(n);
+              }
+            },
+          );
+        } catch (e) {}
+
+        notifs.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+        localStorage.setItem("cm_agent_notifs", JSON.stringify(notifs));
+        updateNotifBadge();
+        if (notifPanelOpen) renderNotifPanel();
       }
 
       function clearAllNotifs() {

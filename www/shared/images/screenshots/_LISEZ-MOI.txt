@@ -1,0 +1,22 @@
+CAPTURES D'ÉCRAN POUR LA SOUTENANCE
+====================================
+
+Dépose ici tes captures avec EXACTEMENT ces noms de fichiers, puis relance :
+    python build_pptx.py
+
+Le PowerPoint les insérera automatiquement à la bonne place.
+Tant qu'un fichier est absent, un cadre réservé stylé s'affiche à sa place.
+
+Fichiers attendus (format PNG ou JPG, idéalement 16:9 ou capture large) :
+
+  accueil.png        -> Page d'accueil / vitrine (diapo Démonstration)
+  simulateur.png     -> Simulateur de devis avec le total affiché (diapo Focus + Démo)
+  chatbot.png        -> Conversation avec l'assistant « Nour » (diapo Focus IA + Démo)
+  suivi-client.png   -> Espace de suivi client (diapo Démonstration)
+  agent.png          -> Tableau de bord agent / pipeline (diapo Démonstration)
+  admin.png          -> Tableau de bord administrateur / statistiques (diapo Démonstration)
+
+Conseils :
+ - Capture en plein écran, fenêtre maximisée, données réalistes visibles.
+ - Évite les informations sensibles (mots de passe, emails réels) si possible.
+ - Une résolution large (≥ 1280 px) rend mieux à la projection.
