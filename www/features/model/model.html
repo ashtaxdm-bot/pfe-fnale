@@ -15,6 +15,7 @@
   <script src="/shared/core/config.js"></script>
   <script src="/shared/core/auth.js"></script>
   <script src="/shared/core/api.js"></script>
+  <script src="/shared/core/include.js"></script>
 </head>
 <body>
   <!-- Navbar -->
@@ -90,6 +91,10 @@
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',load); else load();
   })();
   </script>
+
+  <!-- ================= FOOTER (shared partial) ================= -->
+  <div data-include="/shared/partials/footer.html"></div>
+
   <script src="/features/chatbot/chatbot.js"></script>
 </body>
 </html>

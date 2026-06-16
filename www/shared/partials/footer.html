@@ -1,0 +1,95 @@
+<!--
+  footer.html — Shared site footer (reusable partial).
+
+  Loaded by /shared/core/include.js wherever a placeholder is present:
+      <div data-include="/shared/partials/footer.html"></div>
+      <script src="/shared/core/include.js"></script>
+
+  Self-contained on purpose: it ships its own scoped styles (prefixed `.cmf-`)
+  and uses absolute links, so it renders identically on ANY page without
+  depending on that page's Tailwind config or custom CSS. Edit it once here.
+-->
+<footer class="cmf-footer">
+  <style>
+    .cmf-footer{background:#1E1E1E;color:#d1d5db;font-family:inherit}
+    .cmf-footer *{box-sizing:border-box}
+    .cmf-inner{max-width:80rem;margin:0 auto;padding:4rem 1.5rem}
+    .cmf-grid{display:grid;grid-template-columns:1fr;gap:2.5rem}
+    @media(min-width:768px){.cmf-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:1024px){.cmf-grid{grid-template-columns:repeat(4,1fr);gap:3rem}}
+    .cmf-brand h3{font-size:1.5rem;font-weight:700;color:#fff;margin:0}
+    .cmf-brand h3 span{color:#FFC107}
+    .cmf-brand p{margin:1rem 0 0;font-size:.875rem;line-height:1.6;color:#9ca3af}
+    .cmf-cta{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.5rem;
+      background:#FFC107;color:#111;padding:.7rem 1.5rem;border-radius:.75rem;
+      font-weight:700;font-size:.875rem;text-decoration:none;transition:filter .2s,transform .2s}
+    .cmf-cta:hover{filter:brightness(.95);transform:translateY(-1px)}
+    .cmf-col h4{font-weight:600;color:#fff;margin:0 0 1rem}
+    .cmf-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.75rem;
+      font-size:.875rem;color:#9ca3af}
+    .cmf-col a{color:#9ca3af;text-decoration:none;transition:color .2s}
+    .cmf-col a:hover{color:#FFC107}
+    .cmf-contact li{display:flex;align-items:center;gap:.5rem}
+    .cmf-contact i{color:#FFC107}
+    .cmf-bottom{margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.1);
+      display:flex;flex-direction:column;align-items:center;gap:1rem;
+      font-size:.875rem;color:#9ca3af}
+    .cmf-bottom p{margin:0}
+    @media(min-width:768px){.cmf-bottom{flex-direction:row;justify-content:space-between}}
+    .cmf-social{display:flex;gap:.75rem}
+    .cmf-social a{width:2.25rem;height:2.25rem;border-radius:9999px;background:rgba(255,255,255,.1);
+      display:flex;align-items:center;justify-content:center;color:#d1d5db;transition:background .2s,color .2s}
+    .cmf-social a:hover{background:#FFC107;color:#1E1E1E}
+  </style>
+
+  <div class="cmf-inner">
+    <div class="cmf-grid">
+      <div class="cmf-brand">
+        <h3>Chalet <span>Mobile</span></h3>
+        <p>Chalet Mobile conçoit et propose des solutions de chalets modernes, élégantes et fonctionnelles pour un mode de vie confortable.</p>
+        <a href="/features/quote/simulate-quote.html" class="cmf-cta" onclick="if(window.checkAuthDevis)return checkAuthDevis(event)">
+          Demander un devis <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="cmf-col">
+        <h4>Explorer</h4>
+        <ul>
+          <li><a href="/index.html">Accueil</a></li>
+          <li><a href="/index.html#properties">Équipements</a></li>
+          <li><a href="/features/model/models-gallery.html">Modèles</a></li>
+          <li><a href="/index.html#featured">Chalet vedette</a></li>
+        </ul>
+      </div>
+
+      <div class="cmf-col">
+        <h4>Services</h4>
+        <ul>
+          <li>Achat de chalet</li>
+          <li>Location de chalet</li>
+          <li>Conseil en investissement</li>
+          <li>Demande de devis</li>
+        </ul>
+      </div>
+
+      <div class="cmf-col cmf-contact">
+        <h4>Contact</h4>
+        <ul>
+          <li><i class="fa-solid fa-phone"></i> +213 XX XX XX XX XX</li>
+          <li><i class="fa-solid fa-envelope"></i> contact@chaletmobile.dz</li>
+          <li><i class="fa-solid fa-location-dot"></i> Algérie</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cmf-bottom">
+      <p>© 2026 Chalet Mobile. Tous droits réservés.</p>
+      <div class="cmf-social">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -426,6 +426,7 @@
       }
     </style>
     <script src="/shared/core/auth.js"></script>
+    <script src="/shared/core/include.js"></script>
   </head>
   <body class="bg-softbg text-darktext">
     <header id="navbar" class="site-header fixed top-0 left-0 w-full z-50" style="height: 64px">
@@ -840,59 +841,8 @@
       </div>
     </section>
 
-    <footer class="bg-darktext text-gray-300">
-      <div class="max-w-7xl mx-auto px-6 py-16">
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
-          <div class="lg:pr-6">
-            <h3 class="text-2xl font-bold text-white">
-              Chalet <span class="text-primary">Mobile</span>
-            </h3>
-            <p class="mt-4 text-sm leading-relaxed text-gray-400">
-              Chalet Mobile propose des solutions de chalets modernes, élégantes
-              et fonctionnelles pour l’habitation, les vacances et l’entreprise.
-            </p>
-            <a href="/features/quote/simulate-quote.html" class="btn btn-primary btn-sm mt-6">
-              Demander un devis <i class="fa-solid fa-arrow-right"></i>
-            </a>
-          </div>
-          <div>
-            <h4 class="font-semibold mb-4 text-white">Explorer</h4>
-            <ul class="space-y-3 text-sm text-gray-400">
-              <li><a href="/index.html" class="hover:text-primary transition">Accueil</a></li>
-              <li><a href="#modeles" class="hover:text-primary transition">Modèles</a></li>
-              <li><a href="#categories" class="hover:text-primary transition">Catégories</a></li>
-              <li><a href="#processus" class="hover:text-primary transition">Pourquoi nous</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4 class="font-semibold mb-4 text-white">Services</h4>
-            <ul class="space-y-3 text-sm text-gray-400">
-              <li>Achat de chalet</li>
-              <li>Location de chalet</li>
-              <li>Conseil en investissement</li>
-              <li>Demande de devis</li>
-            </ul>
-          </div>
-          <div>
-            <h4 class="font-semibold mb-4 text-white">Contact</h4>
-            <ul class="space-y-3 text-sm text-gray-400">
-              <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-primary"></i> +213 XX XX XX XX XX</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-envelope text-primary"></i> contact@chaletmobile.dz</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-primary"></i> Algérie</li>
-            </ul>
-          </div>
-        </div>
-        <div class="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
-          <p>© 2026 Chalet Mobile. Tous droits réservés.</p>
-          <div class="flex gap-3">
-            <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-darktext transition"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-darktext transition"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#" aria-label="Twitter" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-darktext transition"><i class="fa-brands fa-twitter"></i></a>
-            <a href="#" aria-label="LinkedIn" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-darktext transition"><i class="fa-brands fa-linkedin-in"></i></a>
-          </div>
-        </div>
-      </div>
-    </footer>
+    <!-- ================= FOOTER (shared partial) ================= -->
+    <div data-include="/shared/partials/footer.html"></div>
 
     <button id="chatbotButton" aria-label="Ouvrir le chatbot">💬</button>
     <div id="chatbotWindow">
