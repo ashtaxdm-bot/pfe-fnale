@@ -1141,3 +1141,4 @@ réellement industrialisable. »
 5. **Diagramme d'activité « Cycle de vie d'une affaire / pipeline commercial »** — *recommandé* (montre les transitions de statut).
 6. **Diagramme de déploiement** (Navigateur ↔ Flask ↔ MySQL ↔ API Groq) — *recommandé*.
 7. **Modèle relationnel (MCD/MLD)** de la base — *indispensable*.
+

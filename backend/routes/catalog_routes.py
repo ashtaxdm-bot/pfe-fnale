@@ -132,6 +132,23 @@ def list_testimonials():
     items = q.order_by(Testimonial.sort_order.asc(), Testimonial.id.asc()).all()
     return jsonify({"success": True, "testimonials": [t.to_dict() for t in items]}), 200
 
+@catalog_bp.route("/testimonials/submit", methods=["POST"])
+def submit_testimonial():
+    """Soumission PUBLIQUE d'un avis client (sans rôle admin). Persisté en base
+    (source de vérité) et visible immédiatement. L'admin peut ensuite modérer."""
+    d = request.get_json() or {}
+    name = _c(d.get("name")); text = _c(d.get("text"))
+    if not name or not text:
+        return jsonify({"success": False, "message": "Nom et avis obligatoires."}), 400
+    if len(text) < 5:
+        return jsonify({"success": False, "message": "Votre avis est trop court."}), 400
+    rating = max(1, min(5, _i(d.get("rating", 5))))
+    t = Testimonial(name=name, role=_c(d.get("role")) or "Client vérifié",
+                    text=text, rating=rating, date=_c(d.get("date")) or None,
+                    active=True, sort_order=0)
+    db.session.add(t); db.session.commit()
+    return jsonify({"success": True, "testimonial": t.to_dict()}), 201
+
 @catalog_bp.route("/testimonials", methods=["POST"])
 @role_required("admin")
 def create_testimonial():

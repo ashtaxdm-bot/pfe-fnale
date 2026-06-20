@@ -626,34 +626,32 @@
                 <div class="grid gap-4">
                     <div class="relative">
                         <i class="fa-solid fa-location-dot input-icon"></i>
-                        <input id="locationInput" class="input-field pl-11" placeholder="Entrez la wilaya" />
+                        <input id="locationInput" list="wilayaList" autocomplete="off" class="input-field pl-11" placeholder="Entrez la wilaya" />
+                        <datalist id="wilayaList"></datalist>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="relative">
                             <i class="fa-solid fa-house-chimney input-icon"></i>
-                            <select class="input-field pl-11 pr-9 appearance-none cursor-pointer">
-                                <option>Type de chalet</option>
-                                <option>Chalet mobile</option>
-                                <option>Chalet fixe</option>
-                                <option>Chalet familial</option>
+                            <select id="heroType" class="input-field pl-11 pr-9 appearance-none cursor-pointer">
+                                <option value="">Type de chalet</option>
                             </select>
                             <i class="fa-solid fa-chevron-down pointer-events-none" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#9CA3AF;font-size:12px"></i>
                         </div>
 
                         <div class="relative">
                             <i class="fa-solid fa-wallet input-icon"></i>
-                            <select class="input-field pl-11 pr-9 appearance-none cursor-pointer">
-                                <option>Budget</option>
-                                <option>Moins de 10 000 000 DA</option>
-                                <option>10 000 000 à 30 000 000 DA</option>
-                                <option>Plus de 30 000 000 DA</option>
+                            <select id="heroBudget" class="input-field pl-11 pr-9 appearance-none cursor-pointer">
+                                <option value="">Budget</option>
+                                <option value="0-200">Moins de 200 M DA</option>
+                                <option value="200-350">200 à 350 M DA</option>
+                                <option value="350-99999">Plus de 350 M DA</option>
                             </select>
                             <i class="fa-solid fa-chevron-down pointer-events-none" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#9CA3AF;font-size:12px"></i>
                         </div>
                     </div>
 
-                    <button class="group flex items-center justify-center gap-2 bg-primary text-darktext py-3.5 rounded-xl font-bold shadow-[0_8px_24px_rgba(255,193,7,0.4)] hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(255,193,7,0.55)] transition">
+                    <button id="heroSearchBtn" type="button" class="group flex items-center justify-center gap-2 bg-primary text-darktext py-3.5 rounded-xl font-bold shadow-[0_8px_24px_rgba(255,193,7,0.4)] hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(255,193,7,0.55)] transition">
                         <i class="fa-solid fa-magnifying-glass"></i>
                         Rechercher
                     </button>
@@ -1247,12 +1245,17 @@ async function renderTestimonials() {
   const container = document.getElementById('dynamicTestimonials');
   if(!container) return;
   
-  let combined = [];
+  let server = [];
   try {
     const r = await fetch('/api/testimonials');
     const d = await r.json();
-    combined = (d && d.testimonials) || [];
-  } catch(e) { combined = testimonialStorage; }
+    server = (d && d.testimonials) || [];
+  } catch(e) { server = []; }
+  // Fusionner les avis locaux (repli hors-ligne) non encore présents en base
+  const local = JSON.parse(localStorage.getItem('cm_testimonials')||'[]');
+  const seen = new Set(server.map(t => ((t.name||'')+'|'+(t.text||'')).toLowerCase()));
+  const localOnly = local.filter(t => !seen.has(((t.name||'')+'|'+(t.text||'')).toLowerCase()));
+  const combined = server.concat(localOnly);
   if(!combined.length){
     container.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#9ca3af">Aucun avis pour le moment.</p>';
     const a=document.getElementById('avgRating'); if(a) a.textContent='—';
@@ -1303,28 +1306,48 @@ function updateStars(r) {
   document.querySelectorAll('.star-btn').forEach((s,i)=>{ s.classList.toggle('active', i<r); });
 }
 
-function submitTestimonial() {
+async function submitTestimonial(ev) {
   const user = Auth.getUser();
   const txt = document.getElementById('testimonialText').value.trim();
   if(!selectedRating) { alert('Choisissez une note.'); return; }
   if(!txt || txt.length < 10) { alert('Écrivez au moins 10 caractères.'); return; }
-  
+
   const now = new Date();
   const months = ['Jan.','Fév.','Mars','Avr.','Mai','Juin','Juil.','Août','Sep.','Oct.','Nov.','Déc.'];
-  const t = {
-    name: user ? (user.full_name||'Client anonyme') : 'Client anonyme',
+  const payload = {
+    name: user ? (user.full_name||'Client') : 'Client',
     role: 'Client vérifié',
-    avatar: user ? (user.full_name||'C')[0].toUpperCase() : 'C',
     text: txt,
     rating: selectedRating,
     date: months[now.getMonth()]+' '+now.getFullYear(),
   };
-  testimonialStorage.push(t);
-  localStorage.setItem('cm_testimonials', JSON.stringify(testimonialStorage));
+
+  // État "en cours" sur le bouton
+  const btn = ev && ev.target ? ev.target.closest('button') : null;
+  let prev = '';
+  if(btn){ prev = btn.innerHTML; btn.disabled = true; btn.innerHTML = '⏳ Publication…'; }
+
+  // Persister en base (source de vérité) → visible par tous + côté admin
+  let ok = false;
+  try {
+    const r = await fetch('/api/testimonials/submit', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(payload)
+    });
+    const j = await r.json().catch(()=>({}));
+    ok = r.ok && j.success;
+  } catch(e){ ok = false; }
+
+  // Repli hors-ligne : conserver localement pour ne pas perdre l'avis
+  if(!ok){
+    testimonialStorage.push({ ...payload, avatar: (payload.name||'C')[0].toUpperCase() });
+    localStorage.setItem('cm_testimonials', JSON.stringify(testimonialStorage));
+  }
+
+  if(btn){ btn.disabled = false; btn.innerHTML = prev; }
   closeTestimonialModal();
-  renderTestimonials();
-  // Scroll to testimonials
-  document.getElementById('testimonialSection')?.scrollIntoView({behavior:'smooth'});
+  await renderTestimonials();
+  document.getElementById('testimonials')?.scrollIntoView({behavior:'smooth'});
 }
 
 document.addEventListener('DOMContentLoaded', ()=>{
@@ -1356,11 +1379,64 @@ document.addEventListener('DOMContentLoaded', ()=>{
     <textarea id="testimonialText" rows="4" placeholder="Partagez votre expérience avec Chalet Mobile..." style="width:100%;border:1.5px solid #e5e7eb;border-radius:12px;padding:12px;font-size:14px;resize:none;font-family:inherit;margin-bottom:16px;box-sizing:border-box"></textarea>
     <div style="display:flex;gap:10px">
       <button onclick="closeTestimonialModal()" style="flex:1;background:#f3f4f6;color:#374151;border:none;padding:12px;border-radius:12px;font-weight:700;cursor:pointer;font-size:14px">Annuler</button>
-      <button onclick="submitTestimonial()" style="flex:2;background:#facc15;color:#111;border:none;padding:12px;border-radius:12px;font-weight:700;cursor:pointer;font-size:14px">✅ Publier mon avis</button>
+      <button onclick="submitTestimonial(event)" style="flex:2;background:#facc15;color:#111;border:none;padding:12px;border-radius:12px;font-weight:700;cursor:pointer;font-size:14px">✅ Publier mon avis</button>
     </div>
   </div>
 </div>
 
+    <!-- Recherche du héros — dynamique : types depuis le catalogue, wilayas, redirection filtrée -->
+    <script>
+    (function(){
+      // 58 wilayas d'Algérie pour l'autocomplétion
+      var WILAYAS = ["Adrar","Chlef","Laghouat","Oum El Bouaghi","Batna","Béjaïa","Biskra","Béchar","Blida","Bouira","Tamanrasset","Tébessa","Tlemcen","Tiaret","Tizi Ouzou","Alger","Djelfa","Jijel","Sétif","Saïda","Skikda","Sidi Bel Abbès","Annaba","Guelma","Constantine","Médéa","Mostaganem","M'Sila","Mascara","Ouargla","Oran","El Bayadh","Illizi","Bordj Bou Arréridj","Boumerdès","El Tarf","Tindouf","Tissemsilt","El Oued","Khenchela","Souk Ahras","Tipaza","Mila","Aïn Defla","Naâma","Aïn Témouchent","Ghardaïa","Relizane","Timimoun","Bordj Badji Mokhtar","Ouled Djellal","Béni Abbès","In Salah","In Guezzam","Touggourt","Djanet","El M'Ghair","El Meniaa"];
+      function fillWilayas(){
+        var dl = document.getElementById('wilayaList'); if(!dl) return;
+        dl.innerHTML = WILAYAS.map(function(w){ return '<option value="'+w+'"></option>'; }).join('');
+      }
+      // Types réels depuis le catalogue (source de vérité MySQL)
+      function fillTypes(){
+        var sel = document.getElementById('heroType'); if(!sel) return;
+        fetch('/api/models').then(function(r){return r.json();}).then(function(d){
+          var labels = { habitation:'Habitation', vacances:'Vacances', bureau:'Bureau' };
+          var seen = {}, types = [];
+          (d && d.models || []).forEach(function(m){
+            var t = (m.type||'').trim().toLowerCase();
+            if(t && !seen[t]){ seen[t]=1; types.push(t); }
+          });
+          types.forEach(function(t){
+            var o = document.createElement('option');
+            o.value = t;
+            o.textContent = labels[t] || (t.charAt(0).toUpperCase()+t.slice(1));
+            sel.appendChild(o);
+          });
+        }).catch(function(){});
+      }
+      // Recherche → redirige vers la galerie avec les filtres
+      function doSearch(){
+        var wilaya = (document.getElementById('locationInput')||{}).value || '';
+        var type   = (document.getElementById('heroType')||{}).value || '';
+        var budget = (document.getElementById('heroBudget')||{}).value || '';
+        var modeBtn = document.querySelector('.tab-btn.text-primary');
+        var mode = modeBtn ? modeBtn.getAttribute('data-type') : 'buy';
+        var p = new URLSearchParams();
+        if(wilaya.trim()) p.set('wilaya', wilaya.trim());
+        if(type) p.set('type', type);
+        if(budget) p.set('budget', budget);
+        if(mode && mode !== 'buy') p.set('mode', mode);
+        var qs = p.toString();
+        window.location.href = '/features/model/models-gallery.html' + (qs ? '?'+qs : '') + '#modeles';
+      }
+      function init(){
+        fillWilayas();
+        fillTypes();
+        var btn = document.getElementById('heroSearchBtn');
+        if(btn) btn.addEventListener('click', doSearch);
+        var loc = document.getElementById('locationInput');
+        if(loc) loc.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); doSearch(); } });
+      }
+      if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else init();
+    })();
+    </script>
     <script src="/features/home/home.js"></script>
     <script src="/features/chatbot/chatbot.js"></script>
 <div id="scrollBar" style="position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#facc15,#f59e0b);width:0%;z-index:9999;pointer-events:none;transition:width .1s"></div>

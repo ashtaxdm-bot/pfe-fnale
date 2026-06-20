@@ -4539,6 +4539,9 @@ ${vers.length ? `<h3>Versements reçus</h3><table><tr><th>Date</th><th>Montant</
             method: "PUT",
             body: JSON.stringify({ visite_date: date, visite_heure: heure }),
           });
+          // Refléter aussi dans le cache partagé (localStorage) pour que le
+          // suivi client (même navigateur) voie immédiatement « Confirmée ».
+          saveQExtra(curQ.id, { status: "Visite programmee", visite_date: date, visite_heure: heure, visite_confirmed: true });
           toast("Visite confirmée ! ✅", "ok");
           closeMod("qModal");
           await loadAll();

@@ -65,6 +65,7 @@ BLANK = prs.slide_layouts[6]
 TOTAL = 21
 BAND = Inches(1.95)
 CT   = Inches(2.28)   # haut de la zone de contenu
+CURNUM = 1            # numéro de la diapo courante (pour la barre de progression)
 
 # ───────────────────────── helpers ─────────────────────────
 def add_slide(): return prs.slides.add_slide(BLANK)
@@ -131,16 +132,32 @@ def add_transition(slide):
     else: sld.append(el)
 
 def _effect(spid, delay, dur, base):
-    a, b, c = base, base+1, base+2
+    """Entrée moderne « rise + fade » : fondu + légère montée."""
+    a, b, c, d = base, base+1, base+2, base+3
     return (f'<p:par><p:cTn id="{a}" presetID="10" presetClass="entr" presetSubtype="0" '
-            f'fill="hold" nodeType="afterEffect"><p:stCondLst><p:cond delay="{delay}"/>'
-            f'</p:stCondLst><p:childTnLst><p:set><p:cBhvr><p:cTn id="{b}" dur="1" fill="hold">'
-            f'<p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn><p:tgtEl><p:spTgt spid="{spid}"/>'
-            f'</p:tgtEl><p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst>'
-            f'</p:cBhvr><p:to><p:strVal val="visible"/></p:to></p:set>'
+            f'fill="hold" grpId="0" nodeType="afterEffect"><p:stCondLst><p:cond delay="{delay}"/>'
+            f'</p:stCondLst><p:childTnLst>'
+            f'<p:set><p:cBhvr><p:cTn id="{b}" dur="1" fill="hold"><p:stCondLst>'
+            f'<p:cond delay="0"/></p:stCondLst></p:cTn><p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl>'
+            f'<p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr>'
+            f'<p:to><p:strVal val="visible"/></p:to></p:set>'
             f'<p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="{c}" dur="{dur}"/>'
-            f'<p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl></p:cBhvr></p:animEffect></p:childTnLst>'
-            f'</p:cTn></p:par>')
+            f'<p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl></p:cBhvr></p:animEffect>'
+            f'<p:anim calcmode="lin" valueType="num"><p:cBhvr additive="base"><p:cTn id="{d}" '
+            f'dur="{dur}" fill="hold"/><p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl>'
+            f'<p:attrNameLst><p:attrName>ppt_y</p:attrName></p:attrNameLst></p:cBhvr>'
+            f'<p:tavLst><p:tav tm="0"><p:val><p:fltVal val="0.055"/></p:val></p:tav>'
+            f'<p:tav tm="100000"><p:val><p:fltVal val="0"/></p:val></p:tav></p:tavLst></p:anim>'
+            f'</p:childTnLst></p:cTn></p:par>')
+
+def _spin(spid, base, dur=20000):
+    """Rotation continue (360°) en boucle infinie."""
+    a, b = base, base+1
+    return (f'<p:par><p:cTn id="{a}" presetClass="emph" repeatCount="indefinite" fill="hold" '
+            f'nodeType="afterEffect"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>'
+            f'<p:animRot by="21600000"><p:cBhvr><p:cTn id="{b}" dur="{dur}" '
+            f'repeatCount="indefinite" fill="hold"/><p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl>'
+            f'</p:cBhvr></p:animRot></p:childTnLst></p:cTn></p:par>')
 
 def _loop(spid, base, dur=2600):
     """Pulsation continue (emphasis grow/shrink), en boucle infinie."""
@@ -152,18 +169,19 @@ def _loop(spid, base, dur=2600):
             f'repeatCount="indefinite" fill="hold"/><p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl>'
             f'</p:cBhvr><p:by x="118000" y="118000"/></p:animScale></p:childTnLst></p:cTn></p:par>')
 
-def add_anim(slide, dur=380):
+def add_anim(slide, dur=420):
+    def nm(sp): return str(getattr(sp, 'name', ''))
     ent = [sp.shape_id for sp in slide.shapes
            if getattr(sp, 'top', None) is not None and sp.top >= Inches(1.9)
-           and not str(getattr(sp, 'name', '')).startswith('decoLoop')]
-    loops = [sp.shape_id for sp in slide.shapes
-             if str(getattr(sp, 'name', '')).startswith('decoLoop')]
-    if not ent and not loops: return
+           and not nm(sp).startswith('deco')]
+    pulses = [sp.shape_id for sp in slide.shapes if nm(sp).startswith('decoLoop')]
+    spins  = [sp.shape_id for sp in slide.shapes if nm(sp).startswith('decoSpin')]
+    if not ent and not pulses and not spins: return
     base = 10; effects = ""
     if ent:
-        step = max(60, min(150, int(1500 / len(ent))))
+        step = max(55, min(140, int(1400 / len(ent))))
         for i, spid in enumerate(ent):
-            effects += _effect(spid, i*step, dur, base); base += 3
+            effects += _effect(spid, i*step, dur, base); base += 4
     seq = ('<p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq">'
            '<p:childTnLst><p:par><p:cTn id="3" fill="hold"><p:stCondLst><p:cond delay="0"/>'
            '</p:stCondLst><p:childTnLst>%s</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn>'
@@ -171,8 +189,10 @@ def add_anim(slide, dur=380):
            '</p:prevCondLst><p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/>'
            '</p:tgtEl></p:cond></p:nextCondLst></p:seq>') % effects if ent else ""
     loop_pars = ""
-    for i, spid in enumerate(loops):
-        loop_pars += _loop(spid, base, 2400 + i*400); base += 2
+    for i, spid in enumerate(pulses):
+        loop_pars += _loop(spid, base, 2400 + i*500); base += 2
+    for i, spid in enumerate(spins):
+        loop_pars += _spin(spid, base, 22000 + i*4000); base += 2
     timing = ('<p:timing %s><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" '
               'nodeType="tmRoot"><p:childTnLst>%s%s</p:childTnLst></p:cTn></p:par></p:tnLst>'
               '</p:timing>') % (nsdecls('p'), seq, loop_pars)
@@ -182,7 +202,11 @@ def add_anim(slide, dur=380):
 
 # ── en-tête riche (style Canva) ──
 def hero(slide, num, kicker, title, context):
+    global CURNUM; CURNUM = num
     bg_grad(slide, BGTOP, BGBOT, 120)
+    # anneau décoratif qui tourne lentement (fond animé)
+    spin = slide.shapes.add_shape(MSO_SHAPE.BLOCK_ARC, W-Inches(3.3), Inches(3.6), Inches(4.6), Inches(4.6))
+    alpha_fill(spin, TEAL, 9); spin.name = "decoSpin"
     band = rect(slide, 0, 0, W, BAND, NAVY); grad(band, DEEP, NAVY2, 0)
     # décor : grand cercle + cercle turquoise translucide
     c1 = oval(slide, W-Inches(2.4), -Inches(1.2), Inches(3.6), Inches(3.6), NAVY2)
@@ -224,8 +248,12 @@ def hero(slide, num, kicker, title, context):
 
 def chips(slide, words):
     rect(slide, 0, Inches(6.98), W, Inches(0.52), DEEP)
-    rect(slide, 0, Inches(6.98), W, Inches(0.04), GOLD)
-    cb, cf = tbox(slide, Inches(0.55), Inches(7.0), Inches(12.3), Inches(0.5))
+    # barre de progression : portion dorée = position dans le diaporama
+    rect(slide, 0, Inches(6.96), W, Inches(0.05), GLASS2)
+    frac = max(0.04, CURNUM / TOTAL)
+    pbar = rect(slide, 0, Inches(6.96), Emu(int(W * frac)), Inches(0.05), GOLD)
+    grad(pbar, GOLD2, GOLD, 0)
+    cb, cf = tbox(slide, Inches(0.55), Inches(7.02), Inches(12.3), Inches(0.48))
     cf.vertical_anchor = MSO_ANCHOR.MIDDLE
     p = cf.paragraphs[0]
     run(p, "🔑  ", 12, GOLD)

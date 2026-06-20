@@ -1681,6 +1681,8 @@
       total_price: estPrice,
       status: "Nouveau",
       source: "chatbot",
+      // Drapeau de visite → visible côté agent dans « Visites demandées »
+      visite_requested: d.visite === "Oui",
     };
     // Envoi RÉEL au backend — on vérifie la réponse avant d'annoncer un succès.
     let ok = false,

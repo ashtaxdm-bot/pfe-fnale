@@ -2169,10 +2169,10 @@
         set("mGpct", gp + "%");
         document.getElementById("mGbar").style.width = gp + "%";
         const vb = document.getElementById("mVisiteBox");
-        if (q.visite_requested) {
+        if (q.visite_requested || ex.visite_confirmed) {
           vb.style.display = "block";
-          set("mVdate", q.visite_date || "—");
-          set("mVheure", q.visite_heure || "—");
+          set("mVdate", ex.visite_date || q.visite_date || "—");
+          set("mVheure", ex.visite_heure || q.visite_heure || "—");
           const c = ex.visite_confirmed || q.visite_confirmed;
           document.getElementById("mVstatus").innerHTML = c
             ? '<span style="color:var(--green);font-weight:700">✅ Visite confirmée — votre agent vous attend !</span>'

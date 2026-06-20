@@ -27,6 +27,13 @@ def create_quote():
         chalet_type=chalet_type,model=model or None,surface=surface_val,
         usage_type=_c(d.get("usage_type")) or None,priority=_c(d.get("priority")) or None,
         options=options,total_price=total_val,message=_c(d.get("message")) or None,status="Nouveau")
+    # Demande de visite formulée dès la soumission (ex. via le chatbot) →
+    # la rendre visible côté agent dans « Visites demandées ».
+    if d.get("visite_requested") in (True,"true","True",1,"1","oui","Oui","OUI","yes"):
+        q.visite_requested=True
+        vd=_c(d.get("visite_date")); vh=_c(d.get("visite_heure"))
+        if vd: q.visite_date=vd
+        if vh: q.visite_heure=vh
     db.session.add(q); db.session.commit()
     return jsonify({"success":True,"message":"Demande enregistrée.","quote":q.to_dict()}), 201
 
